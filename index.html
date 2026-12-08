@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cổng app Toán THCS — Tổ Toán THCS Vĩnh Thạnh Trung</title>
+<meta name="author" content="Nguyễn Văn Nhựt Bình — Tổ trưởng Tổ Toán, THCS Vĩnh Thạnh Trung">
 <meta name="description" content="Ứng dụng học Toán, công cụ giáo viên và phiếu học tập tương tác Toán 6–9 của Tổ Toán THCS Vĩnh Thạnh Trung.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
 <style>
@@ -25,6 +26,11 @@ header svg.hoa-van{position:absolute;inset:0;width:100%;height:100%;opacity:.13;
 h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.5px}
 h1 span{color:#fde68a}
 .loi-mo{max-width:640px;font-size:clamp(16px,2vw,18px);opacity:.93;margin:0}
+.tac-gia{display:inline-flex;align-items:center;gap:14px;margin-top:20px;background:rgba(255,255,255,.95);color:var(--chu);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.15);max-width:100%}
+.tac-gia .chan-dung{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:800;font-size:19px;letter-spacing:.5px}
+.tac-gia small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--cam);font-weight:700}
+.tac-gia b{display:block;font-size:19px;line-height:1.25}
+.tac-gia span:not(.chan-dung){display:block;font-size:14px;color:var(--phu)}
 .so-lieu{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .so-lieu div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 16px;min-width:120px}
 .so-lieu b{display:block;font-size:26px;line-height:1.1}
@@ -121,6 +127,10 @@ footer{padding:26px 0 40px;color:var(--phu);font-size:14px;text-align:center}
     <span class="to">📐 Tổ Toán · Trường THCS Vĩnh Thạnh Trung</span>
     <h1>Cổng app <span>Toán THCS</span></h1>
     <p class="loi-mo">Ứng dụng học Toán, công cụ cho giáo viên và phiếu học tập tương tác lớp 6–9. Bấm là mở, chạy trên máy tính, tivi và điện thoại, không cần cài đặt, không cần đăng nhập.</p>
+    <div class="tac-gia">
+      <span class="chan-dung">NB</span>
+      <div><small>Tác giả</small><b>Thầy Nguyễn Văn Nhựt Bình</b><span>Tổ trưởng Tổ Toán · Trường THCS Vĩnh Thạnh Trung · xã Vĩnh Thạnh Trung, tỉnh An Giang</span></div>
+    </div>
     <div class="so-lieu" id="soLieu"></div>
   </div>
 </header>
@@ -161,7 +171,7 @@ footer{padding:26px 0 40px;color:var(--phu);font-size:14px;text-align:center}
   </div>
 </main>
 
-<footer>Tổ Toán · Trường THCS Vĩnh Thạnh Trung, xã Vĩnh Thạnh Trung, tỉnh An Giang<br>Ứng dụng do thầy Nguyễn Văn Nhựt Bình xây dựng · Dữ liệu học sinh làm bài chỉ lưu trên máy đang dùng, không gửi đi đâu.</footer>
+<footer><b>Tác giả: Thầy Nguyễn Văn Nhựt Bình</b> — Tổ trưởng Tổ Toán, Trường THCS Vĩnh Thạnh Trung, xã Vĩnh Thạnh Trung, tỉnh An Giang<br>Toàn bộ ứng dụng và phiếu học tập trong cổng do tác giả xây dựng · Dữ liệu học sinh làm bài chỉ lưu trên máy đang dùng, không gửi đi đâu.</footer>
 <div class="bao" id="bao"></div>
 
 <script>
