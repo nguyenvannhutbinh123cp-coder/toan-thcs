@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cổng app Toán THCS — Tổ Toán THCS Vĩnh Thạnh Trung</title>
+<meta name="description" content="Ứng dụng học Toán, công cụ giáo viên và phiếu học tập tương tác Toán 6–9 của Tổ Toán THCS Vĩnh Thạnh Trung.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --nen:#f4f7f6; --the:#ffffff; --chu:#17302c; --phu:#5b6f6b; --vien:#dfe7e5;
+  --xanh:#0f766e; --xanh2:#14b8a6; --vang:#f59e0b; --cam:#ea580c; --tim:#6d28d9;
+  --bong:0 1px 2px rgba(16,40,36,.06),0 6px 20px rgba(16,40,36,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--nen);color:var(--chu);font-size:16px;line-height:1.5}
+a{color:inherit}
+.khung{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---- đầu trang ---- */
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b5d57 0%,#0f766e 45%,#0e9488 100%);color:#fff;padding:34px 0 86px}
+header svg.hoa-van{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none}
+.to{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:14px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.5px}
+h1 span{color:#fde68a}
+.loi-mo{max-width:640px;font-size:clamp(16px,2vw,18px);opacity:.93;margin:0}
+.so-lieu{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.so-lieu div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 16px;min-width:120px}
+.so-lieu b{display:block;font-size:26px;line-height:1.1}
+.so-lieu small{opacity:.85;font-size:13px}
+
+/* ---- thanh tìm, lọc ---- */
+.thanh{position:sticky;top:0;z-index:5;margin-top:-58px}
+.thanh .hop{background:var(--the);border-radius:18px;box-shadow:var(--bong);padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tim{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--vien);border-radius:12px;padding:0 12px;background:#fbfdfc}
+.tim:focus-within{border-color:var(--xanh2);box-shadow:0 0 0 3px rgba(20,184,166,.15)}
+.tim input{flex:1;border:0;outline:0;background:transparent;font:inherit;padding:11px 0;min-width:0}
+.chon{display:flex;flex-wrap:wrap;gap:6px}
+.chon button{font:inherit;font-size:15px;border:1.5px solid var(--vien);background:#fff;color:var(--chu);padding:8px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+.chon button:hover{border-color:var(--xanh2)}
+.chon button.bat{background:var(--xanh);border-color:var(--xanh);color:#fff}
+
+/* ---- mục ---- */
+section{padding:34px 0 6px}
+.dau-muc{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.dau-muc h2{margin:0;font-size:24px;display:flex;align-items:center;gap:10px}
+.dau-muc h2 i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;font-size:20px}
+.dau-muc p{margin:0;color:var(--phu);font-size:15px}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.the{background:var(--the);border-radius:18px;overflow:hidden;box-shadow:var(--bong);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;text-decoration:none;border:1px solid #edf2f1}
+.the:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(16,40,36,.06),0 14px 30px rgba(16,40,36,.12)}
+.anh{position:relative;aspect-ratio:16/10;background:#e6efed;overflow:hidden}
+.anh img{width:100%;height:100%;object-fit:cover;display:block}
+.anh .nhan{position:absolute;left:10px;top:10px;display:flex;gap:5px;flex-wrap:wrap}
+.nhan span{background:rgba(255,255,255,.94);color:var(--xanh);font-weight:600;font-size:12.5px;padding:3px 9px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.anh .nang{position:absolute;right:10px;bottom:10px;background:rgba(15,30,28,.72);color:#fff;font-size:12px;padding:3px 8px;border-radius:8px}
+.than{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.than h3{margin:0;font-size:18.5px;line-height:1.25}
+.than p{margin:0;color:var(--phu);font-size:14.5px;flex:1}
+.dung{font-size:13.5px;color:var(--chu);background:#f1f6f5;border-radius:10px;padding:7px 10px}
+.mo{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;background:var(--xanh);color:#fff;font-weight:600;border-radius:12px;padding:10px;font-size:15px}
+.the.gv .mo{background:var(--tim)}
+.the.gv .nhan span{color:var(--tim)}
+
+/* ---- phiếu ---- */
+.khoi-phieu{background:var(--the);border-radius:18px;box-shadow:var(--bong);margin-bottom:16px;overflow:hidden;border:1px solid #edf2f1}
+.khoi-phieu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 18px;font-weight:700;font-size:18px}
+.khoi-phieu summary::-webkit-details-marker{display:none}
+.khoi-phieu summary .so{margin-left:auto;font-weight:500;font-size:14px;color:var(--phu)}
+.khoi-phieu summary .mui{transition:transform .2s;color:var(--phu)}
+.khoi-phieu[open] summary .mui{transform:rotate(90deg)}
+.huy{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff;font-size:19px;flex:none}
+.ds-phieu{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;padding:0 18px 18px}
+.phieu{display:flex;gap:12px;align-items:flex-start;text-decoration:none;border:1.5px solid var(--vien);border-radius:14px;padding:11px 13px;transition:.15s;background:#fff}
+.phieu:hover{border-color:var(--xanh2);background:#f6fbfa}
+.phieu .tiet{flex:none;min-width:58px;text-align:center;border-radius:10px;padding:5px 6px;font-size:12px;font-weight:700;line-height:1.2}
+.phieu .tiet b{display:block;font-size:16px}
+.ds{background:#e0f2fe;color:#075985}.hh{background:#fef3c7;color:#92400e}
+.phieu .ten{font-size:15px;line-height:1.35}
+.phieu .ten small{display:block;color:var(--phu);font-size:13px;margin-top:2px}
+
+.trong{display:none;text-align:center;color:var(--phu);padding:30px;background:var(--the);border-radius:18px}
+
+/* ---- chia sẻ ---- */
+.chia-se{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1px solid #fde7c4;border-radius:22px;padding:24px;margin:40px 0 10px}
+.chia-se h2{margin:0 0 6px;font-size:22px}
+.chia-se ol{margin:8px 0 0;padding-left:20px;color:#5b4a2b}
+.chia-se li{margin:3px 0}
+.qr{width:170px;height:170px;background:#fff;border-radius:16px;padding:10px;box-shadow:var(--bong);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--phu)}
+.qr svg{width:100%;height:100%}
+.nut-chep{font:inherit;margin-top:14px;border:0;background:var(--cam);color:#fff;font-weight:600;padding:10px 16px;border-radius:12px;cursor:pointer}
+footer{padding:26px 0 40px;color:var(--phu);font-size:14px;text-align:center}
+.bao{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#17302c;color:#fff;padding:10px 18px;border-radius:12px;transition:.25s;z-index:9}
+.bao.hien{transform:translateX(-50%) translateY(0)}
+
+@media (max-width:640px){
+  header{padding:24px 0 80px}
+  .so-lieu div{min-width:0;flex:1 1 40%}
+  .chia-se{grid-template-columns:1fr}
+  .qr{margin:0 auto}
+  .ds-phieu{grid-template-columns:1fr}
+  .thanh .hop{padding:10px}
+  .chon button{padding:7px 11px;font-size:14px}
+}
+@media print{.thanh,.nut-chep{display:none}header{color:#000;background:none}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="hoa-van" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2">
+    <circle cx="1040" cy="60" r="90"/><circle cx="1040" cy="60" r="40"/>
+    <polygon points="880,250 980,90 1080,250"/><line x1="980" y1="90" x2="980" y2="250" stroke-dasharray="6 6"/>
+    <rect x="1110" y="160" width="70" height="70" transform="rotate(15 1145 195)"/>
+    <path d="M700 280 Q 780 120 860 280"/><line x1="660" y1="280" x2="900" y2="280"/>
+    <text x="760" y="70" font-size="44" fill="#fff" stroke="none" font-family="Georgia">π</text>
+    <text x="620" y="150" font-size="34" fill="#fff" stroke="none" font-family="Georgia">√x</text>
+    <text x="1150" y="290" font-size="36" fill="#fff" stroke="none" font-family="Georgia">∠</text>
+  </svg>
+  <div class="khung" style="position:relative">
+    <span class="to">📐 Tổ Toán · Trường THCS Vĩnh Thạnh Trung</span>
+    <h1>Cổng app <span>Toán THCS</span></h1>
+    <p class="loi-mo">Ứng dụng học Toán, công cụ cho giáo viên và phiếu học tập tương tác lớp 6–9. Bấm là mở, chạy trên máy tính, tivi và điện thoại, không cần cài đặt, không cần đăng nhập.</p>
+    <div class="so-lieu" id="soLieu"></div>
+  </div>
+</header>
+
+<div class="thanh"><div class="khung"><div class="hop">
+  <label class="tim">🔎 <input id="o-tim" type="search" placeholder="Tìm app, bài học, tiết… (VD: góc nội tiếp, tiết 46)" autocomplete="off"></label>
+  <div class="chon" id="chonKhoi">
+    <button data-k="0" class="bat">Tất cả</button><button data-k="6">Lớp 6</button><button data-k="7">Lớp 7</button><button data-k="8">Lớp 8</button><button data-k="9">Lớp 9</button>
+  </div>
+</div></div></div>
+
+<main class="khung">
+  <section id="hoc">
+    <div class="dau-muc"><h2><i style="background:#ccfbf1">🎓</i> Ứng dụng học Toán</h2><p>Dùng khi dạy trên lớp, giao học sinh tự luyện ở nhà</p></div>
+    <div class="luoi" id="luoiHoc"></div>
+  </section>
+  <section id="gv">
+    <div class="dau-muc"><h2><i style="background:#ede9fe">🧰</i> Công cụ giáo viên</h2><p>Giao bài, soạn đề, dạy bằng tivi, viết sáng kiến</p></div>
+    <div class="luoi" id="luoiGv"></div>
+  </section>
+  <section id="phieu">
+    <div class="dau-muc"><h2><i style="background:#fef3c7">📝</i> Phiếu học tập tương tác</h2><p>Theo tiết trong kế hoạch bài dạy, HS làm trực tiếp trên máy</p></div>
+    <div id="dsPhieu"></div>
+  </section>
+  <div class="trong" id="trong">Không thấy kết quả phù hợp. Thầy cô thử gõ từ khác hoặc chọn «Tất cả».</div>
+
+  <div class="chia-se" id="chia-se">
+    <div>
+      <h2>📲 Gửi cổng này cho đồng nghiệp, học sinh</h2>
+      <ol>
+        <li>Bấm <b>Chép đường link</b> rồi dán vào nhóm Zalo của tổ, của lớp.</li>
+        <li>Hoặc chiếu mã QR lên tivi cho học sinh quét bằng điện thoại.</li>
+        <li>Muốn gửi một app riêng: mở app đó, chép đường link trên thanh địa chỉ.</li>
+      </ol>
+      <button class="nut-chep" id="nutChep">🔗 Chép đường link</button>
+    </div>
+    <div class="qr" id="qr"><svg width="37mm" height="37mm" version="1.1" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM10,2H11V3H10zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM19,2H20V3H19zM20,2H21V3H20zM24,2H25V3H24zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM14,3H15V4H14zM18,3H19V4H18zM20,3H21V4H20zM26,3H27V4H26zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM15,4H16V5H15zM18,4H19V5H18zM19,4H20V5H19zM20,4H21V5H20zM21,4H22V5H21zM23,4H24V5H23zM25,4H26V5H25zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM11,5H12V6H11zM12,5H13V6H12zM13,5H14V6H13zM14,5H15V6H14zM19,5H20V6H19zM20,5H21V6H20zM22,5H23V6H22zM23,5H24V6H23zM24,5H25V6H24zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM11,6H12V7H11zM15,6H16V7H15zM17,6H18V7H17zM19,6H20V7H19zM20,6H21V7H20zM24,6H25V7H24zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM17,7H18V8H17zM19,7H20V8H19zM22,7H23V8H22zM23,7H24V8H23zM24,7H25V8H24zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM11,9H12V10H11zM17,9H18V10H17zM18,9H19V10H18zM22,9H23V10H22zM25,9H26V10H25zM26,9H27V10H26zM2,10H3V11H2zM4,10H5V11H4zM8,10H9V11H8zM9,10H10V11H9zM11,10H12V11H11zM12,10H13V11H12zM14,10H15V11H14zM16,10H17V11H16zM18,10H19V11H18zM26,10H27V11H26zM29,10H30V11H29zM32,10H33V11H32zM34,10H35V11H34zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM6,11H7V12H6zM7,11H8V12H7zM10,11H11V12H10zM12,11H13V12H12zM14,11H15V12H14zM15,11H16V12H15zM17,11H18V12H17zM18,11H19V12H18zM19,11H20V12H19zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM24,11H25V12H24zM25,11H26V12H25zM26,11H27V12H26zM28,11H29V12H28zM31,11H32V12H31zM34,11H35V12H34zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM13,12H14V13H13zM17,12H18V13H17zM19,12H20V13H19zM20,12H21V13H20zM21,12H22V13H21zM25,12H26V13H25zM27,12H28V13H27zM31,12H32V13H31zM32,12H33V13H32zM34,12H35V13H34zM2,13H3V14H2zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM15,13H16V14H15zM17,13H18V14H17zM22,13H23V14H22zM24,13H25V14H24zM27,13H28V14H27zM29,13H30V14H29zM30,13H31V14H30zM31,13H32V14H31zM33,13H34V14H33zM34,13H35V14H34zM2,14H3V15H2zM4,14H5V15H4zM6,14H7V15H6zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM11,14H12V15H11zM13,14H14V15H13zM15,14H16V15H15zM17,14H18V15H17zM21,14H22V15H21zM22,14H23V15H22zM24,14H25V15H24zM26,14H27V15H26zM28,14H29V15H28zM29,14H30V15H29zM5,15H6V16H5zM10,15H11V16H10zM11,15H12V16H11zM13,15H14V16H13zM14,15H15V16H14zM15,15H16V16H15zM19,15H20V16H19zM21,15H22V16H21zM25,15H26V16H25zM27,15H28V16H27zM28,15H29V16H28zM29,15H30V16H29zM31,15H32V16H31zM33,15H34V16H33zM34,15H35V16H34zM4,16H5V17H4zM7,16H8V17H7zM8,16H9V17H8zM11,16H12V17H11zM12,16H13V17H12zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM16,16H17V17H16zM17,16H18V17H17zM19,16H20V17H19zM20,16H21V17H20zM21,16H22V17H21zM22,16H23V17H22zM25,16H26V17H25zM26,16H27V17H26zM31,16H32V17H31zM32,16H33V17H32zM34,16H35V17H34zM2,17H3V18H2zM3,17H4V18H3zM4,17H5V18H4zM5,17H6V18H5zM9,17H10V18H9zM12,17H13V18H12zM14,17H15V18H14zM20,17H21V18H20zM21,17H22V18H21zM22,17H23V18H22zM25,17H26V18H25zM27,17H28V18H27zM28,17H29V18H28zM29,17H30V18H29zM31,17H32V18H31zM5,18H6V19H5zM6,18H7V19H6zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM17,18H18V19H17zM25,18H26V19H25zM28,18H29V19H28zM29,18H30V19H29zM31,18H32V19H31zM33,18H34V19H33zM4,19H5V20H4zM5,19H6V20H5zM7,19H8V20H7zM10,19H11V20H10zM12,19H13V20H12zM13,19H14V20H13zM16,19H17V20H16zM17,19H18V20H17zM21,19H22V20H21zM22,19H23V20H22zM23,19H24V20H23zM25,19H26V20H25zM26,19H27V20H26zM28,19H29V20H28zM31,19H32V20H31zM34,19H35V20H34zM3,20H4V21H3zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM12,20H13V21H12zM17,20H18V21H17zM18,20H19V21H18zM20,20H21V21H20zM21,20H22V21H21zM22,20H23V21H22zM25,20H26V21H25zM28,20H29V21H28zM29,20H30V21H29zM31,20H32V21H31zM32,20H33V21H32zM34,20H35V21H34zM2,21H3V22H2zM4,21H5V22H4zM7,21H8V22H7zM10,21H11V22H10zM11,21H12V22H11zM13,21H14V22H13zM15,21H16V22H15zM17,21H18V22H17zM20,21H21V22H20zM24,21H25V22H24zM26,21H27V22H26zM30,21H31V22H30zM31,21H32V22H31zM33,21H34V22H33zM34,21H35V22H34zM2,22H3V23H2zM5,22H6V23H5zM8,22H9V23H8zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM17,22H18V23H17zM18,22H19V23H18zM22,22H23V23H22zM25,22H26V23H25zM26,22H27V23H26zM28,22H29V23H28zM29,22H30V23H29zM33,22H34V23H33zM34,22H35V23H34zM4,23H5V24H4zM7,23H8V24H7zM9,23H10V24H9zM10,23H11V24H10zM11,23H12V24H11zM13,23H14V24H13zM14,23H15V24H14zM18,23H19V24H18zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM24,23H25V24H24zM25,23H26V24H25zM26,23H27V24H26zM28,23H29V24H28zM29,23H30V24H29zM31,23H32V24H31zM34,23H35V24H34zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM6,24H7V25H6zM7,24H8V25H7zM8,24H9V25H8zM12,24H13V25H12zM13,24H14V25H13zM14,24H15V25H14zM18,24H19V25H18zM21,24H22V25H21zM23,24H24V25H23zM24,24H25V25H24zM25,24H26V25H25zM29,24H30V25H29zM32,24H33V25H32zM34,24H35V25H34zM5,25H6V26H5zM7,25H8V26H7zM17,25H18V26H17zM18,25H19V26H18zM24,25H25V26H24zM26,25H27V26H26zM28,25H29V26H28zM29,25H30V26H29zM30,25H31V26H30zM31,25H32V26H31zM33,25H34V26H33zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM6,26H7V27H6zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM13,26H14V27H13zM21,26H22V27H21zM22,26H23V27H22zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM33,26H34V27H33zM10,27H11V28H10zM12,27H13V28H12zM14,27H15V28H14zM15,27H16V28H15zM16,27H17V28H16zM17,27H18V28H17zM21,27H22V28H21zM22,27H23V28H22zM25,27H26V28H25zM26,27H27V28H26zM30,27H31V28H30zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM10,28H11V29H10zM14,28H15V29H14zM17,28H18V29H17zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM23,28H24V29H23zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM34,28H35V29H34zM2,29H3V30H2zM8,29H9V30H8zM12,29H13V30H12zM15,29H16V30H15zM20,29H21V30H20zM21,29H22V30H21zM22,29H23V30H22zM25,29H26V30H25zM26,29H27V30H26zM30,29H31V30H30zM31,29H32V30H31zM33,29H34V30H33zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM11,30H12V31H11zM12,30H13V31H12zM15,30H16V31H15zM17,30H18V31H17zM18,30H19V31H18zM20,30H21V31H20zM22,30H23V31H22zM25,30H26V31H25zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM11,31H12V32H11zM13,31H14V32H13zM16,31H17V32H16zM19,31H20V32H19zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM29,31H30V32H29zM30,31H31V32H30zM33,31H34V32H33zM34,31H35V32H34zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM10,32H11V33H10zM13,32H14V33H13zM15,32H16V33H15zM17,32H18V33H17zM19,32H20V33H19zM20,32H21V33H20zM21,32H22V33H21zM26,32H27V33H26zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM33,32H34V33H33zM34,32H35V33H34zM2,33H3V34H2zM8,33H9V34H8zM12,33H13V34H12zM14,33H15V34H14zM17,33H18V34H17zM18,33H19V34H18zM21,33H22V34H21zM22,33H23V34H22zM25,33H26V34H25zM26,33H27V34H26zM28,33H29V34H28zM29,33H30V34H29zM30,33H31V34H30zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM13,34H14V35H13zM16,34H17V35H16zM20,34H21V35H20zM22,34H23V35H22zM26,34H27V35H26zM27,34H28V35H27zM28,34H29V35H28zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM34,34H35V35H34z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+  </div>
+</main>
+
+<footer>Tổ Toán · Trường THCS Vĩnh Thạnh Trung, xã Vĩnh Thạnh Trung, tỉnh An Giang<br>Ứng dụng do thầy Nguyễn Văn Nhựt Bình xây dựng · Dữ liệu học sinh làm bài chỉ lưu trên máy đang dùng, không gửi đi đâu.</footer>
+<div class="bao" id="bao"></div>
+
+<script>
+const DL = {"app": [{"id": "toan-lab", "ten": "Toán Lab 6–9", "loai": "hoc", "khoi": [6, 7, 8, 9], "mo": "Phòng thí nghiệm Toán ảo: 41 thí nghiệm kéo thả bám SGK, dự đoán – thí nghiệm – công bố cả lớp, luyện tập dạng trò chơi.", "dung": "Chiếu lên tivi khi dạy · HS tự luyện trên điện thoại", "link": "https://claude.ai/artifact/1Eu1442jJARcbaZM6Qm7JA", "anh": "anh-toan-lab.jpg", "mb": 0}, {"id": "dao-hinh-hoc-que-em", "ten": "Đảo Hình Học Quê Em", "loai": "hoc", "khoi": [6, 7, 8, 9], "mo": "Phiêu lưu hình học trên bản đồ quê An Giang: vượt thử thách, ôn kiểm tra định kỳ 4 đợt mỗi khối.", "dung": "HS tự học ở nhà · ôn trước kiểm tra", "link": "app-dao-hinh-hoc-que-em.html", "anh": "anh-dao-hinh-hoc-que-em.jpg", "mb": 0.3}, {"id": "thu-vien-toan-6", "ten": "Thư viện bài tập Toán 6", "loai": "hoc", "khoi": [6], "mo": "Kho bài tập theo từng bài SGK, tự chấm, có hình, có biểu đồ tiến bộ.", "dung": "Giao bài luyện tập · HS tự ôn", "link": "app-thu-vien-toan-6.html", "anh": "anh-thu-vien-toan-6.jpg", "mb": 3.0}, {"id": "thu-vien-toan-7", "ten": "Thư viện bài tập Toán 7", "loai": "hoc", "khoi": [7], "mo": "Kho bài tập theo từng bài SGK, tự chấm, có hình, có biểu đồ tiến bộ.", "dung": "Giao bài luyện tập · HS tự ôn", "link": "app-thu-vien-toan-7.html", "anh": "anh-thu-vien-toan-7.jpg", "mb": 2.6}, {"id": "thu-vien-toan-8", "ten": "Thư viện bài tập Toán 8", "loai": "hoc", "khoi": [8], "mo": "Kho bài tập theo từng bài SGK, tự chấm, có hình, có biểu đồ tiến bộ.", "dung": "Giao bài luyện tập · HS tự ôn", "link": "app-thu-vien-toan-8.html", "anh": "anh-thu-vien-toan-8.jpg", "mb": 2.8}, {"id": "thu-vien-toan-9", "ten": "Thư viện bài tập Toán 9", "loai": "hoc", "khoi": [9], "mo": "Kho bài tập theo từng bài SGK, tự chấm, có hình, có biểu đồ tiến bộ.", "dung": "Giao bài luyện tập · HS tự ôn", "link": "app-thu-vien-toan-9.html", "anh": "anh-thu-vien-toan-9.jpg", "mb": 3.1}, {"id": "toan-xanh", "ten": "Trợ lý AI Toán Xanh", "loai": "hoc", "khoi": [9], "mo": "Học Toán 9 qua chủ đề môi trường: 228 bài tập SGK chấm từng bước, gợi ý khi sai, thống kê tiến bộ.", "dung": "HS tự học · GV xem thống kê", "link": "app-toan-xanh.html", "anh": "anh-toan-xanh.jpg", "mb": 0.7}, {"id": "luyen-thi-vao-10", "ten": "Luyện thi vào 10 — 20 đề", "loai": "hoc", "khoi": [9], "mo": "20 đề tuyển sinh lớp 10 năm 2026 của các Sở, làm trắc nghiệm có chấm, phần tự luận có hướng dẫn.", "dung": "HS lớp 9 ôn thi · GV nhập email của mình ở «Dành cho thầy» để nhận bài", "link": "app-luyen-thi-vao-10.html", "anh": "anh-luyen-thi-vao-10.jpg", "mb": 0.4}, {"id": "toan-ve-nha", "ten": "Toán Về Nhà 4·3·3", "loai": "gv", "khoi": [9], "mo": "Giao bài về nhà trộn đề: mỗi HS một đề khác nhau, máy chấm lại, ra bảng điểm Excel. Có sẵn ngân hàng Toán 9 Chương I.", "dung": "GV giao bài · HS làm trên điện thoại", "link": "app-toan-ve-nha.html", "anh": "anh-toan-ve-nha.jpg", "mb": 0.2}, {"id": "tivi-tuong-tac", "ten": "Tivi tương tác", "loai": "gv", "khoi": [6, 7, 8, 9], "mo": "Webcam + bút laser biến tivi thường thành bảng tương tác: vẽ Toán, viết đè lên slide, thi đua hai đội.", "dung": "GV dạy trên lớp (cần webcam)", "link": "app-tivi-tuong-tac.html", "anh": "anh-tivi-tuong-tac.jpg", "mb": 0.1}, {"id": "doi-cong-thuc-latex", "ten": "Đổi công thức LaTeX", "loai": "gv", "khoi": [6, 7, 8, 9], "mo": "Dán đề có công thức LaTeX (từ ChatGPT, Gemini…) → ra Word có công thức đẹp, sửa được.", "dung": "GV soạn đề, soạn phiếu", "link": "app-doi-cong-thuc-latex.html", "anh": "anh-doi-cong-thuc-latex.jpg", "mb": 0.1}, {"id": "tro-ly-sang-kien", "ten": "Trợ lý viết Sáng kiến", "loai": "gv", "khoi": [], "mo": "5 bước: đề tài → việc thật → viết → tự chấm → xuất Word, bám hướng dẫn hiện hành. Cần khoá Gemini riêng của thầy cô.", "dung": "GV viết sáng kiến", "link": "app-tro-ly-sang-kien.html", "anh": "anh-tro-ly-sang-kien.jpg", "mb": 0.2}], "phieu": [{"khoi": 7, "phan": "Đại số", "tiet": "07-09", "bai": "Bài 3. Lũy thừa với số mũ tự nhiên của một số hữu tỉ", "ten_phieu": "Phiếu 1", "link": "toan7-ds-tiet-07-09-bai-3-luy-thua-voi-so-mu-tu-nhien-cua-mot-so-huu-ti-phieu-1.html"}, {"khoi": 7, "phan": "Đại số", "tiet": "22-24", "bai": "Bài 7. Tập hợp các số thực", "ten_phieu": "Phiếu 1", "link": "toan7-ds-tiet-22-24-bai-7-tap-hop-cac-so-thuc-phieu-1.html"}, {"khoi": 7, "phan": "Hình học", "tiet": "51", "bai": "Luyện tập (trang 100)", "ten_phieu": "Phiếu Bài Tập", "link": "toan7-hh-tiet-51-luyen-tap-trang-100-phieu-bai-tap.html"}, {"khoi": 8, "phan": "Đại số", "tiet": "10-11", "bai": "Bài 5. Phép chia đa thức cho đơn thức", "ten_phieu": "Phiếu 1", "link": "toan8-ds-tiet-10-11-bai-5-phep-chia-da-thuc-cho-don-thuc-phieu-1.html"}, {"khoi": 8, "phan": "Đại số", "tiet": "21-22", "bai": "Ôn tập giữa học kì I (Số và Đại số)", "ten_phieu": "Phiếu 1", "link": "toan8-ds-tiet-21-22-on-tap-giua-hoc-ki-i-so-va-dai-so-phieu-1.html"}, {"khoi": 8, "phan": "Đại số", "tiet": "30-31", "bai": "Luyện tập chung (sau Bài 9 – Chương II)", "ten_phieu": "Phiếu 1", "link": "toan8-ds-tiet-30-31-luyen-tap-chung-sau-bai-9-chuong-ii-phieu-1.html"}, {"khoi": 8, "phan": "Đại số", "tiet": "34-36", "bai": "Bài 22. Tính chất cơ bản của phân thức đại số", "ten_phieu": "Phiếu 1", "link": "toan8-ds-tiet-34-36-bai-22-tinh-chat-co-ban-cua-phan-thuc-dai-so-phieu-1.html"}, {"khoi": 8, "phan": "Đại số", "tiet": "37-38", "bai": "Luyện tập chung trang 13 - C6", "ten_phieu": "Phiếu 1", "link": "toan8-ds-tiet-37-38-luyen-tap-chung-trang-13-c6-phieu-1.html"}, {"khoi": 8, "phan": "Đại số", "tiet": "44-45", "bai": "Luyện tập chung trang 23 - C6", "ten_phieu": "Phiếu Học Tập", "link": "toan8-ds-tiet-44-45-luyen-tap-chung-trang-23-c6-phieu-hoc-tap.html"}, {"khoi": 8, "phan": "Đại số", "tiet": "55-56", "bai": "Bài 28. Hàm số bậc nhất và đồ thị của hàm số bậc nhất", "ten_phieu": "Phiếu Học Tập", "link": "toan8-ds-tiet-55-56-bai-28-ham-so-bac-nhat-va-do-thi-cua-ham-so-bac-nhat-phieu-hoc-tap.html"}, {"khoi": 8, "phan": "Đại số", "tiet": "57-58", "bai": "Bài 29. Hệ số góc của đường thẳng", "ten_phieu": "Phiếu 1", "link": "toan8-ds-tiet-57-58-bai-29-he-so-goc-cua-duong-thang-phieu-1.html"}, {"khoi": 8, "phan": "Hình học", "tiet": "28-30", "bai": "Hoạt động thực hành trải nghiệm - Vẽ hình đơn giản với phần mềm GeoGebra", "ten_phieu": "Phiếu 1", "link": "toan8-hh-tiet-28-30-hoat-dong-thuc-hanh-trai-nghiem-ve-hinh-don-gian-voi-phan-mem-geogebra-phieu.html"}, {"khoi": 8, "phan": "Hình học", "tiet": "52", "bai": "Ôn tập giữa học kì II – Chương X (Hình học và Đo lường)", "ten_phieu": "Phiếu Bài Tập", "link": "toan8-hh-tiet-52-on-tap-giua-hoc-ki-ii-chuong-x-hinh-hoc-va-do-luong-phieu-bai-tap.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "07", "bai": "Luyện tập chung (trang 19)", "ten_phieu": "Phiếu Bài Tập", "link": "toan9-ds-tiet-07-luyen-tap-chung-trang-19-phieu-bai-tap.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "15-16", "bai": "Ôn tập giữa học kì I (Số và Đại số)", "ten_phieu": "Phiếu 1", "link": "toan9-ds-tiet-15-16-on-tap-giua-hoc-ki-i-so-va-dai-so-phieu-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "17-20", "bai": "Bài 5. Bất đẳng thức và tính chất", "ten_phieu": "Phiếu 1", "link": "toan9-ds-tiet-17-20-bai-5-bat-dang-thuc-va-tinh-chat-phieu-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "21", "bai": "Luyện tập chung (trang 36)", "ten_phieu": "Phiếu Bài Tập", "link": "toan9-ds-tiet-21-luyen-tap-chung-trang-36-phieu-bai-tap.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "31", "bai": "Luyện tập chung (trang 52)", "ten_phieu": "Phiếu Học Tập Số 1", "link": "toan9-ds-tiet-31-luyen-tap-chung-trang-52-phieu-hoc-tap-so-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "35-36", "bai": "Bài 10. Căn bậc ba và căn thức bậc ba", "ten_phieu": "Phiếu 1", "link": "toan9-ds-tiet-35-36-bai-10-can-bac-ba-va-can-thuc-bac-ba-phieu-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "41", "bai": "Luyện tập chung (trang 63)", "ten_phieu": "Phiếu Học Tập Số 1", "link": "toan9-ds-tiet-41-luyen-tap-chung-trang-63-phieu-hoc-tap-so-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "46-49", "bai": "Bài 19. Phương trình bậc hai một ẩn", "ten_phieu": "Phiếu 1", "link": "toan9-ds-tiet-46-49-bai-19-phuong-trinh-bac-hai-mot-an-phieu-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "51-53", "bai": "Bài 20. Định lí Viète và ứng dụng", "ten_phieu": "Phiếu 1", "link": "toan9-ds-tiet-51-53-bai-20-dinh-li-viete-va-ung-dung-phieu-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "56", "bai": "Luyện tập chung (trang 28)", "ten_phieu": "Phiếu Ôn Tập Số 1", "link": "toan9-ds-tiet-56-luyen-tap-chung-trang-28-phieu-on-tap-so-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "57", "bai": "Bài tập cuối Chương VI", "ten_phieu": "Phiếu Học Tập", "link": "toan9-ds-tiet-57-bai-tap-cuoi-chuong-vi-phieu-hoc-tap.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "58-59", "bai": "Ôn tập giữa học kì II (Đại số)", "ten_phieu": "Phiếu Trắc Nghiệm", "link": "toan9-ds-tiet-58-59-on-tap-giua-hoc-ki-ii-dai-so-phieu-trac-nghiem.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "74", "bai": "Luyện tập chung (trang 64)", "ten_phieu": "Phiếu Học Tập Số 1", "link": "toan9-ds-tiet-74-luyen-tap-chung-trang-64-phieu-hoc-tap-so-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "74", "bai": "Luyện tập chung (trang 64)", "ten_phieu": "Phiếu Học Tập Số 2", "link": "toan9-ds-tiet-74-luyen-tap-chung-trang-64-phieu-hoc-tap-so-2.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "76-77", "bai": "Bài tập cuối Chương VIII", "ten_phieu": "Phiếu 1", "link": "toan9-ds-tiet-76-77-bai-tap-cuoi-chuong-viii-phieu-1.html"}, {"khoi": 9, "phan": "Đại số", "tiet": "78-80", "bai": "Ôn tập học kì II (Đại số, Thống kê và Xác suất)", "ten_phieu": "Phiếu Học Tập Số 1", "link": "toan9-ds-tiet-78-80-on-tap-hoc-ki-ii-dai-so-thong-ke-va-xac-suat-phieu-hoc-tap-so-1.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "09", "bai": "Hoạt động thực hành trải nghiệm - Tính chiều cao và xác định khoảng cách", "ten_phieu": "Phiếu Học Tập", "link": "toan9-hh-tiet-09-hoat-dong-thuc-hanh-trai-nghiem-tinh-chieu-cao-va-xac-dinh-khoang-cach-phieu-ho.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "09", "bai": "Hoạt động thực hành trải nghiệm - Tính chiều cao và xác định khoảng cách", "ten_phieu": "Phiếu Học Tập Số 1", "link": "toan9-hh-tiet-09-hoat-dong-thuc-hanh-trai-nghiem-tinh-chieu-cao-va-xac-dinh-khoang-cach-phieu-ho.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "09", "bai": "Hoạt động thực hành trải nghiệm - Tính chiều cao và xác định khoảng cách", "ten_phieu": "Phiếu Học Tập Số 2", "link": "toan9-hh-tiet-09-hoat-dong-thuc-hanh-trai-nghiem-tinh-chieu-cao-va-xac-dinh-khoang-cach-phieu-ho.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "16", "bai": "Luyện tập chung (trang 96)", "ten_phieu": "Phiếu Học Tập Số 1", "link": "toan9-hh-tiet-16-luyen-tap-chung-trang-96-phieu-hoc-tap-so-1.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "16", "bai": "Luyện tập chung (trang 96)", "ten_phieu": "Phiếu Học Tập Số 2", "link": "toan9-hh-tiet-16-luyen-tap-chung-trang-96-phieu-hoc-tap-so-2.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "19-22", "bai": "Bài 16. Vị trí tương đối của đường thẳng và đường tròn", "ten_phieu": "Phiếu 1", "link": "toan9-hh-tiet-19-22-bai-16-vi-tri-tuong-doi-cua-duong-thang-va-duong-tron-phieu-1.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "25", "bai": "Luyện tập chung (trang 108)", "ten_phieu": "Phiếu Củng Cố Kiến Thức", "link": "toan9-hh-tiet-25-luyen-tap-chung-trang-108-phieu-cung-co-kien-thuc.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "25", "bai": "Luyện tập chung (trang 108)", "ten_phieu": "Phiếu Củng Cố Kiến Thức 1", "link": "toan9-hh-tiet-25-luyen-tap-chung-trang-108-phieu-cung-co-kien-thuc-1.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "26", "bai": "Bài tập cuối Chương 5", "ten_phieu": "Phiếu Ôn Tập Chương V", "link": "toan9-hh-tiet-26-bai-tap-cuoi-chuong-5-phieu-on-tap-chuong-v.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "30-31", "bai": "Bài 27. Góc nội tiếp", "ten_phieu": "Phiếu 1", "link": "toan9-hh-tiet-30-31-bai-27-goc-noi-tiep-phieu-1.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "34", "bai": "Luyện tập chung (trang 78)", "ten_phieu": "Phiếu Học Tập", "link": "toan9-hh-tiet-34-luyen-tap-chung-trang-78-phieu-hoc-tap.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "35-37", "bai": "Bài 29. Tứ giác nội tiếp", "ten_phieu": "Phiếu 1", "link": "toan9-hh-tiet-35-37-bai-29-tu-giac-noi-tiep-phieu-1.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "38-39", "bai": "Bài 30. Đa giác đều", "ten_phieu": "Phiếu Học Tập", "link": "toan9-hh-tiet-38-39-bai-30-da-giac-deu-phieu-hoc-tap.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "40", "bai": "Luyện tập chung (trang 90)", "ten_phieu": "Phiếu Học Tập", "link": "toan9-hh-tiet-40-luyen-tap-chung-trang-90-phieu-hoc-tap.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "41-42", "bai": "Bài tập cuối Chương 9", "ten_phieu": "Phiếu 1", "link": "toan9-hh-tiet-41-42-bai-tap-cuoi-chuong-9-phieu-1.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "41-42", "bai": "Bài tập cuối Chương 9", "ten_phieu": "Phiếu Học Tập", "link": "toan9-hh-tiet-41-42-bai-tap-cuoi-chuong-9-phieu-hoc-tap.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "44-48", "bai": "Bài 31. Hình trụ và hình nón", "ten_phieu": "Phiếu 1", "link": "toan9-hh-tiet-44-48-bai-31-hinh-tru-va-hinh-non-phieu-1.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "44-48", "bai": "Bài 31. Hình trụ và hình nón", "ten_phieu": "Phiếu 2", "link": "toan9-hh-tiet-44-48-bai-31-hinh-tru-va-hinh-non-phieu-2.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "51", "bai": "Luyện tập chung (trang 106)", "ten_phieu": "Phiếu Học Tập Số 1", "link": "toan9-hh-tiet-51-luyen-tap-chung-trang-106-phieu-hoc-tap-so-1.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "52", "bai": "Bài tập cuối Chương X", "ten_phieu": "Phiếu Học Tập", "link": "toan9-hh-tiet-52-bai-tap-cuoi-chuong-x-phieu-hoc-tap.html"}, {"khoi": 9, "phan": "Hình học", "tiet": "53-54", "bai": "Ôn tập học kì II (Hình học và Đo lường)", "ten_phieu": "Phiếu Học Tập Số 1", "link": "toan9-hh-tiet-53-54-on-tap-hoc-ki-ii-hinh-hoc-va-do-luong-phieu-hoc-tap-so-1.html"}], "link": "https://nguyenvannhutbinh123cp-coder.github.io/toan-thcs/"};
+const $ = s => document.querySelector(s);
+const boDau = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+const mauKhoi = {6:"#0ea5e9",7:"#10b981",8:"#f59e0b",9:"#ef4444"};
+let khoi = 0, tu = "";
+
+function nhanKhoi(k){ return k.length===0 ? ["Giáo viên"] : (k.length===4 ? ["Lớp 6–9"] : k.map(x=>"Lớp "+x)); }
+function theApp(a){
+  return `<a class="the ${a.loai}" href="${a.link}" target="_blank" rel="noopener" data-tim="${boDau(a.ten+' '+a.mo+' '+a.dung)}">
+    <div class="anh"><img src="${a.anh}" alt="Màn hình ${a.ten}" loading="lazy">
+      <div class="nhan">${nhanKhoi(a.khoi).map(x=>`<span>${x}</span>`).join("")}</div>
+      ${a.mb>=3?`<span class="nang">${String(a.mb).replace(".",",")} MB · chờ vài giây</span>`:""}</div>
+    <div class="than"><h3>${a.ten}</h3><p>${a.mo}</p><div class="dung">👥 ${a.dung}</div><span class="mo">Mở app ↗</span></div></a>`;
+}
+function ve(){
+  const hop = a => (khoi===0 || a.khoi.length===0 || a.khoi.includes(khoi)) && (!tu || boDau(a.ten+' '+a.mo+' '+a.dung).includes(tu));
+  const hoc = DL.app.filter(a=>a.loai==="hoc" && hop(a)), gv = DL.app.filter(a=>a.loai==="gv" && hop(a));
+  $("#luoiHoc").innerHTML = hoc.map(theApp).join(""); $("#hoc").style.display = hoc.length?"":"none";
+  $("#luoiGv").innerHTML = gv.map(theApp).join("");  $("#gv").style.display = gv.length?"":"none";
+  let html = "", demP = 0;
+  [6,7,8,9].forEach(k=>{
+    if(khoi && khoi!==k) return;
+    const ds = DL.phieu.filter(p=>p.khoi===k && (!tu || boDau(`tiet ${p.tiet} ${p.bai} ${p.ten_phieu} ${p.phan}`).includes(tu)));
+    if(!ds.length) return; demP += ds.length;
+    html += `<details class="khoi-phieu" ${tu||khoi?"open":""}><summary><span class="huy" style="background:${mauKhoi[k]}">${k}</span>Toán ${k}<span class="so">${ds.length} phiếu</span><span class="mui">▶</span></summary><div class="ds-phieu">`+
+      ds.map(p=>`<a class="phieu" href="${p.link}" target="_blank" rel="noopener"><span class="tiet ${p.phan==="Hình học"?"hh":"ds"}">${p.phan==="Hình học"?"HH":"ĐS"}<b>${p.tiet}</b>tiết</span><span class="ten">${p.bai}<small>${p.ten_phieu}</small></span></a>`).join("")+`</div></details>`;
+  });
+  $("#dsPhieu").innerHTML = html; $("#phieu").style.display = demP?"":"none";
+  $("#trong").style.display = (hoc.length+gv.length+demP)?"none":"block";
+}
+$("#soLieu").innerHTML = `<div><b>${DL.app.filter(a=>a.loai==="hoc").length}</b><small>ứng dụng học Toán</small></div><div><b>${DL.app.filter(a=>a.loai==="gv").length}</b><small>công cụ giáo viên</small></div><div><b>${DL.phieu.length}</b><small>phiếu tương tác</small></div><div><b>6–9</b><small>bám SGK Kết nối tri thức</small></div>`;
+document.querySelectorAll("#chonKhoi button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#chonKhoi button").forEach(x=>x.classList.remove("bat")); b.classList.add("bat"); khoi=+b.dataset.k; ve();
+});
+$("#o-tim").addEventListener("input", e=>{ tu = boDau(e.target.value.trim()); ve(); });
+function bao(t){ const b=$("#bao"); b.textContent=t; b.classList.add("hien"); setTimeout(()=>b.classList.remove("hien"),2200); }
+$("#nutChep").onclick = async ()=>{
+  const link = location.protocol.startsWith("http") ? location.href.split("#")[0] : (DL.link || location.href);
+  try{ await navigator.clipboard.writeText(link); bao("Đã chép: "+link); }
+  catch(e){ prompt("Chép đường link này:", link); }
+};
+if(!$("#qr svg")) $("#qr").innerHTML = "Mã QR sẽ hiện<br>khi cổng có link chính thức";
+ve();
+</script>
+</body>
+</html>

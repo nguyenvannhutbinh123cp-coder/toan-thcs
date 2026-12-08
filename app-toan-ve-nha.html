@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toán Về Nhà 4·3·3</title>
+<style>
+:root{
+  --nen1:#eef2ff; --nen2:#fff7ed; --mat:#ffffffd9; --vien:#e0e7ff; --chu:#1e1b4b; --phu:#5b5f86;
+  --chinh:#4f46e5; --chinh2:#7c3aed; --nhan:#f97316; --ngoc:#0d9488;
+  --nb:#2563eb; --th:#d97706; --vd:#c026d3;
+  --dung:#16a34a; --sai:#dc2626; --dungnhat:#dcfce7; --sainhat:#fee2e2;
+  --bong:0 10px 30px -12px #312e8155;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--chu);font-size:17px;line-height:1.5;
+  background:radial-gradient(900px 500px at 8% -10%,#c7d2fe 0,transparent 60%),radial-gradient(800px 500px at 100% 0,#fed7aa 0,transparent 55%),linear-gradient(180deg,var(--nen1),var(--nen2));min-height:100vh}
+.tat-hieu-ung *{animation:none!important;transition:none!important}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#ffffffcc;backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;flex:none}
+.logo b{font-size:20px;letter-spacing:.3px;background:linear-gradient(90deg,var(--chinh),var(--nhan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:11px;color:var(--phu);margin-top:-4px}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav button{flex:none;border:1px solid transparent;background:none;border-radius:999px;padding:7px 12px;font:inherit;font-size:14.5px;color:var(--phu);cursor:pointer;white-space:nowrap}
+nav button:hover{background:#eef2ff}
+nav button.on{background:linear-gradient(90deg,var(--chinh),var(--chinh2));color:#fff;box-shadow:var(--bong)}
+nav .ngan{width:1px;background:var(--vien);margin:4px 4px}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 30px;animation:hien .3s ease}
+@keyframes hien{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+footer{text-align:center;font-size:13.5px;color:var(--phu);padding:14px 16px 26px}
+footer .nhap{display:inline-block;background:#fff;border:1px dashed var(--nhan);color:#9a3412;border-radius:999px;padding:3px 12px;margin-bottom:6px;font-weight:600}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px}
+h2{font-size:23px;margin:0 0 4px}
+h3{font-size:18px;margin:0 0 8px}
+.mo{color:var(--phu);margin:0 0 16px}
+.the{background:var(--mat);border:1px solid #fff;outline:1px solid var(--vien);border-radius:20px;padding:18px;box-shadow:var(--bong)}
+.luoi{display:grid;gap:16px}
+.l2{grid-template-columns:1.15fr .85fr}
+.l3{grid-template-columns:repeat(3,1fr)}
+.l4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.l2,.l3,.l4{grid-template-columns:1fr}.an-dt{display:none!important}h1{font-size:26px}}
+.nut{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;min-height:46px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--chinh),var(--chinh2));box-shadow:0 8px 18px -8px #4f46e5aa;transition:transform .12s,box-shadow .12s}
+.nut:hover{transform:translateY(-2px)}
+.nut:active{transform:translateY(1px) scale(.98)}
+.nut.cam{background:linear-gradient(135deg,#fb923c,#ea580c);box-shadow:0 8px 18px -8px #ea580caa}
+.nut.ngoc{background:linear-gradient(135deg,#14b8a6,#0f766e);box-shadow:0 8px 18px -8px #0f766eaa}
+.nut.phu{background:#fff;color:var(--chinh);border:1.5px solid #c7d2fe;box-shadow:none}
+.nut.do{background:#fff;color:var(--sai);border:1.5px solid #fecaca;box-shadow:none}
+.nut.nho{min-height:36px;padding:6px 12px;font-size:14.5px;border-radius:11px}
+.hang{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label.nhan{display:block;font-weight:600;font-size:14.5px;margin:10px 0 5px}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--chu);border:1.5px solid #c7d2fe;border-radius:12px;padding:10px 12px;background:#fff}
+input[type=text]:focus,select:focus,textarea:focus{outline:3px solid #c7d2fe;border-color:var(--chinh)}
+textarea{min-height:120px;resize:vertical;font-size:15px}
+textarea.ma{font-family:Consolas,monospace;font-size:13px;word-break:break-all}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;color:#fff}
+.chip.NB{background:var(--nb)}.chip.TH{background:var(--th)}.chip.VD{background:var(--vd)}
+.chip.loai{background:#eef2ff;color:var(--chinh)}
+.chon{display:flex;gap:8px;flex-wrap:wrap}
+.chon button{border:1.5px solid #c7d2fe;background:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--chu)}
+.chon button.on{background:var(--chinh);color:#fff;border-color:var(--chinh)}
+.dsbai{max-height:260px;overflow:auto;border:1px solid var(--vien);border-radius:12px;padding:6px;background:#fff}
+.dsbai label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:15px}
+.dsbai label:hover{background:#f5f3ff}
+.dsbai small{color:var(--phu);white-space:nowrap}
+.prompt{white-space:pre-wrap;font-family:Consolas,monospace;font-size:12.5px;background:#1e1b4b;color:#e0e7ff;border-radius:14px;padding:14px;max-height:340px;overflow:auto}
+.buoc{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
+.buoc .so{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--nhan),#f43f5e)}
+.kpi{border-radius:18px;padding:14px 16px;color:#fff;box-shadow:var(--bong)}
+.kpi b{display:block;font-size:34px;line-height:1.1}
+.kpi span{font-size:14px;opacity:.92}
+.k1{background:linear-gradient(135deg,#6366f1,#8b5cf6)}.k2{background:linear-gradient(135deg,#f97316,#f43f5e)}.k3{background:linear-gradient(135deg,#14b8a6,#0ea5e9)}.k4{background:linear-gradient(135deg,#22c55e,#15803d)}
+table.bang{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:14px;overflow:hidden}
+.bang th{background:#eef2ff;text-align:left;padding:8px 10px;font-size:13.5px;color:var(--phu)}
+.bang td{padding:7px 10px;border-top:1px solid #eef2ff}
+.bang td.so{text-align:right;font-variant-numeric:tabular-nums}
+.diem{display:inline-block;min-width:46px;text-align:center;border-radius:9px;padding:1px 8px;font-weight:800}
+.cuon{overflow:auto;border-radius:14px;border:1px solid var(--vien)}
+.canh{border-radius:14px;padding:10px 14px;margin:8px 0;font-size:15px}
+.canh.vang{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.canh.do{background:var(--sainhat);border:1px solid #fecaca;color:#991b1b}
+.canh.xanh{background:var(--dungnhat);border:1px solid #bbf7d0;color:#14532d}
+.canh.tim{background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95}
+.dai-thu{background:repeating-linear-gradient(45deg,#fef3c7,#fef3c7 12px,#fde68a 12px,#fde68a 24px);color:#78350f;font-weight:800;text-align:center;border-radius:12px;padding:6px;margin-bottom:12px;letter-spacing:.5px}
+/* câu hỏi */
+.cau{background:#fff;border:1px solid var(--vien);border-radius:18px;padding:16px;margin:10px 0}
+.cau .dau{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.cau .noi{font-size:18px}
+.pa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:640px){.pa{grid-template-columns:1fr}}
+.pa button{text-align:left;border:2px solid #e0e7ff;background:#fff;border-radius:14px;padding:12px 14px;font:inherit;font-size:17px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:var(--chu);transition:transform .1s}
+.pa button:hover{border-color:#a5b4fc;transform:translateY(-1px)}
+.pa button i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#eef2ff;color:var(--chinh)}
+.pa button.on{border-color:var(--chinh);background:#eef2ff}
+.pa button.on i{background:var(--chinh);color:#fff}
+.pa button.dung,.ds .y.dung{border-color:var(--dung)!important;background:var(--dungnhat)!important}
+.pa button.sai,.ds .y.sai{border-color:var(--sai)!important;background:var(--sainhat)!important;animation:rung .35s}
+@keyframes rung{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ds .y{display:flex;gap:10px;align-items:center;border:2px solid #e0e7ff;border-radius:14px;padding:10px 12px;margin-top:9px;background:#fff}
+.ds .y .nd{flex:1}
+.ds .y .dsn{display:flex;gap:6px;flex:none}
+.ds .y .dsn button{min-width:62px;border:2px solid #e0e7ff;border-radius:11px;padding:7px 8px;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:var(--chu)}
+.ds .y .dsn button.on.d{background:var(--dung);border-color:var(--dung);color:#fff}
+.ds .y .dsn button.on.s{background:var(--sai);border-color:var(--sai);color:#fff}
+.tln input{font-size:22px!important;max-width:300px;text-align:center;font-weight:700}
+.ps{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 2px}
+.ps span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.can{border-top:1.5px solid currentColor;padding:0 2px}
+.cham{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.cham button{width:38px;height:38px;border-radius:50%;border:2px solid #c7d2fe;background:#fff;font:inherit;font-weight:800;cursor:pointer;color:var(--phu)}
+.cham button.co{background:#c7d2fe;color:var(--chinh)}
+.cham button.on{outline:3px solid var(--nhan);outline-offset:2px}
+.cham button.dung{background:var(--dung);border-color:var(--dung);color:#fff}
+.cham button.sai{background:var(--sai);border-color:var(--sai);color:#fff}
+.cham button.mot{background:#fde68a;border-color:#f59e0b;color:#78350f}
+.dong-ho{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;background:#fff;border-radius:12px;padding:4px 12px;border:1.5px solid #c7d2fe}
+.loi-giai{margin-top:10px;border-left:4px solid var(--ngoc);background:#f0fdfa;border-radius:10px;padding:8px 12px;font-size:15.5px}
+.linh-vat{display:flex;gap:12px;align-items:flex-end}
+.bong-noi{position:relative;background:#fff;border:1.5px solid #c7d2fe;border-radius:16px;padding:10px 14px;font-size:15px}
+.nhay{animation:nhay 3s ease-in-out infinite}
+@keyframes nhay{50%{transform:translateY(-6px)}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:#1e1b4b;color:#fff;padding:11px 18px;border-radius:14px;font-weight:600;z-index:60;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.hien{opacity:1;transform:translateX(-50%)}
+#phao{position:fixed;inset:0;pointer-events:none;z-index:50}
+.the-de{display:flex;gap:14px;align-items:center;border:1.5px solid var(--vien);background:#fff;border-radius:16px;padding:12px;margin:8px 0}
+.the-de .tt{flex:1;min-width:0}
+.the-de .tt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.the-de small{color:var(--phu)}
+.cach{display:flex;flex-direction:column;gap:8px;height:100%}
+.cach .bieu{font-size:34px}
+.anh-chu{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.muc-bar{display:grid;grid-template-columns:136px 1fr 60px;gap:8px;align-items:center;margin:7px 0;font-size:15px}
+.muc-bar .ong{height:14px;border-radius:99px;background:#eef2ff;overflow:hidden}
+.muc-bar .ong i{display:block;height:100%;border-radius:99px}
+.lop-hs{max-width:720px;margin:0 auto}
+.an{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gChinh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+  <linearGradient id="gCam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#f43f5e"/></linearGradient>
+  <linearGradient id="gNgoc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0284c7"/></linearGradient>
+  <linearGradient id="gGiay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+  <linearGradient id="gDiem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
+  <filter id="fBong" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#312e81" flood-opacity=".22"/></filter>
+</defs></svg>
+
+<header class="top">
+  <div class="logo" data-act="di" data-man="trang-chu">
+    <svg width="40" height="40" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#gChinh)"/><path d="M11 21l6 6 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9" r="5" fill="#fb923c" stroke="#fff" stroke-width="2"/></svg>
+    <div><b>TOÁN VỀ NHÀ 4·3·3</b><small>AI ra đề · HS tự luyện · tự chấm 10 điểm</small></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<footer>
+  <div class="nhap">✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng</div><br>
+  Toán Về Nhà 4·3·3 · Toán 6–9 Kết nối tri thức · Chỉ dùng mã học sinh (HS01…) · Dữ liệu chỉ nằm trong trình duyệt máy này — nhớ <b>Sao lưu</b> ở Kho đề.
+</footer>
+<div id="toast"></div>
+<canvas id="phao"></canvas>
+
+<script>
+"use strict";
+/* Toán Về Nhà 4·3·3 — một file, chạy không cần mạng. Không gửi dữ liệu đi đâu. */
+const NGUON_GOC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const ID_NHUNG = 'de' + '-nhung';
+const MUC_LUC = {"6":[["Chương I. Tập hợp các số tự nhiên",[[1,"Tập hợp","T1 tr.5"],[2,"Cách ghi số tự nhiên","T1 tr.9"],[3,"Thứ tự trong tập hợp các số tự nhiên","T1 tr.13"],[4,"Phép cộng và phép trừ số tự nhiên","T1 tr.15"],[5,"Phép nhân và phép chia số tự nhiên","T1 tr.17"],[6,"Luỹ thừa với số mũ tự nhiên","T1 tr.22"],[7,"Thứ tự thực hiện các phép tính","T1 tr.25"]]],["Chương II. Tính chia hết trong tập hợp các số tự nhiên",[[8,"Quan hệ chia hết và tính chất","T1 tr.29"],[9,"Dấu hiệu chia hết","T1 tr.34"],[10,"Số nguyên tố","T1 tr.38"],[11,"Ước chung. Ước chung lớn nhất","T1 tr.44"],[12,"Bội chung. Bội chung nhỏ nhất","T1 tr.49"]]],["Chương III. Số nguyên",[[13,"Tập hợp các số nguyên","T1 tr.57"],[14,"Phép cộng và phép trừ số nguyên","T1 tr.62"],[15,"Quy tắc dấu ngoặc","T1 tr.67"],[16,"Phép nhân số nguyên","T1 tr.70"],[17,"Phép chia hết. Ước và bội của một số nguyên","T1 tr.73"]]],["Chương IV. Một số hình phẳng trong thực tiễn",[[18,"Hình tam giác đều. Hình vuông. Hình lục giác đều","T1 tr.77"],[19,"Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân","T1 tr.83"],[20,"Chu vi và diện tích của một số tứ giác đã học","T1 tr.90"]]],["Chương V. Tính đối xứng của hình phẳng trong tự nhiên",[[21,"Hình có trục đối xứng","T1 tr.98"],[22,"Hình có tâm đối xứng","T1 tr.103"]]],["Chương VI. Phân số",[[23,"Mở rộng khái niệm phân số. Phân số bằng nhau","T2 tr.4"],[24,"So sánh phân số. Hỗn số dương","T2 tr.9"],[25,"Phép cộng và phép trừ phân số","T2 tr.15"],[26,"Phép nhân và phép chia phân số","T2 tr.19"],[27,"Hai bài toán về phân số","T2 tr.22"]]],["Chương VII. Số thập phân",[[28,"Số thập phân","T2 tr.28"],[29,"Tính toán với số thập phân","T2 tr.31"],[30,"Làm tròn và ước lượng","T2 tr.35"],[31,"Một số bài toán về tỉ số và tỉ số phần trăm","T2 tr.38"]]],["Chương VIII. Những hình hình học cơ bản",[[32,"Điểm và đường thẳng","T2 tr.43"],[33,"Điểm nằm giữa hai điểm. Tia","T2 tr.48"],[34,"Đoạn thẳng. Độ dài đoạn thẳng","T2 tr.51"],[35,"Trung điểm của đoạn thẳng","T2 tr.55"],[36,"Góc","T2 tr.58"],[37,"Số đo góc","T2 tr.61"]]],["Chương IX. Dữ liệu và xác suất thực nghiệm",[[38,"Dữ liệu và thu thập dữ liệu","T2 tr.68"],[39,"Bảng thống kê và biểu đồ tranh","T2 tr.73"],[40,"Biểu đồ cột","T2 tr.77"],[41,"Biểu đồ cột kép","T2 tr.82"],[42,"Kết quả có thể và sự kiện trong trò chơi, thí nghiệm","T2 tr.89"],[43,"Xác suất thực nghiệm","T2 tr.94"]]]],"7":[["Chương I. Số hữu tỉ",[[1,"Tập hợp các số hữu tỉ","T1 tr.5"],[2,"Cộng, trừ, nhân, chia số hữu tỉ","T1 tr.10"],[3,"Luỹ thừa với số mũ tự nhiên của một số hữu tỉ","T1 tr.16"],[4,"Thứ tự thực hiện các phép tính. Quy tắc chuyển vế","T1 tr.20"]]],["Chương II. Số thực",[[5,"Làm quen với số thập phân vô hạn tuần hoàn","T1 tr.26"],[6,"Số vô tỉ. Căn bậc hai số học","T1 tr.29"],[7,"Tập hợp các số thực","T1 tr.33"]]],["Chương III. Góc và đường thẳng song song",[[8,"Góc ở vị trí đặc biệt. Tia phân giác của một góc","T1 tr.40"],[9,"Hai đường thẳng song song và dấu hiệu nhận biết","T1 tr.46"],[10,"Tiên đề Euclid. Tính chất của hai đường thẳng song song","T1 tr.51"],[11,"Định lí và chứng minh định lí","T1 tr.55"]]],["Chương IV. Tam giác bằng nhau",[[12,"Tổng các góc trong một tam giác","T1 tr.60"],[13,"Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác","T1 tr.63"],[14,"Trường hợp bằng nhau thứ hai và thứ ba của tam giác","T1 tr.70"],[15,"Các trường hợp bằng nhau của tam giác vuông","T1 tr.75"],[16,"Tam giác cân. Đường trung trực của đoạn thẳng","T1 tr.80"]]],["Chương V. Thu thập và biểu diễn dữ liệu",[[17,"Thu thập và phân loại dữ liệu","T1 tr.88"],[18,"Biểu đồ hình quạt tròn","T1 tr.93"],[19,"Biểu đồ đoạn thẳng","T1 tr.100"]]],["Chương VI. Tỉ lệ thức và đại lượng tỉ lệ",[[20,"Tỉ lệ thức","T2 tr.4"],[21,"Tính chất của dãy tỉ số bằng nhau","T2 tr.8"],[22,"Đại lượng tỉ lệ thuận","T2 tr.11"],[23,"Đại lượng tỉ lệ nghịch","T2 tr.15"]]],["Chương VII. Biểu thức đại số và đa thức một biến",[[24,"Biểu thức đại số","T2 tr.22"],[25,"Đa thức một biến","T2 tr.25"],[26,"Phép cộng và phép trừ đa thức một biến","T2 tr.31"],[27,"Phép nhân đa thức một biến","T2 tr.36"],[28,"Phép chia đa thức một biến","T2 tr.39"]]],["Chương VIII. Làm quen với biến cố và xác suất của biến cố",[[29,"Làm quen với biến cố","T2 tr.47"],[30,"Làm quen với xác suất của biến cố","T2 tr.51"]]],["Chương IX. Quan hệ giữa các yếu tố trong một tam giác",[[31,"Quan hệ giữa góc và cạnh đối diện trong một tam giác","T2 tr.59"],[32,"Quan hệ giữa đường vuông góc và đường xiên","T2 tr.63"],[33,"Quan hệ giữa ba cạnh của một tam giác","T2 tr.66"],[34,"Sự đồng quy của ba đường trung tuyến, ba đường phân giác trong một tam giác","T2 tr.72"],[35,"Sự đồng quy của ba đường trung trực, ba đường cao trong một tam giác","T2 tr.77"]]],["Chương X. Một số hình khối trong thực tiễn",[[36,"Hình hộp chữ nhật và hình lập phương","T2 tr.85"],[37,"Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác","T2 tr.94"]]]],"8":[["Chương I. Đa thức",[[1,"Đơn thức","T1 tr.5"],[2,"Đa thức","T1 tr.11"],[3,"Phép cộng và phép trừ đa thức","T1 tr.15"],[4,"Phép nhân đa thức","T1 tr.19"],[5,"Phép chia đa thức cho đơn thức","T1 tr.22"]]],["Chương II. Hằng đẳng thức đáng nhớ và ứng dụng",[[6,"Hiệu hai bình phương. Bình phương của một tổng hay một hiệu","T1 tr.29"],[7,"Lập phương của một tổng hay một hiệu","T1 tr.34"],[8,"Tổng và hiệu hai lập phương","T1 tr.37"],[9,"Phân tích đa thức thành nhân tử","T1 tr.42"]]],["Chương III. Tứ giác",[[10,"Tứ giác","T1 tr.48"],[11,"Hình thang cân","T1 tr.52"],[12,"Hình bình hành","T1 tr.57"],[13,"Hình chữ nhật","T1 tr.64"],[14,"Hình thoi và hình vuông","T1 tr.67"]]],["Chương IV. Định lí Thalès",[[15,"Định lí Thalès trong tam giác","T1 tr.76"],[16,"Đường trung bình của tam giác","T1 tr.81"],[17,"Tính chất đường phân giác của tam giác","T1 tr.84"]]],["Chương V. Dữ liệu và biểu đồ",[[18,"Thu thập và phân loại dữ liệu","T1 tr.90"],[19,"Biểu diễn dữ liệu bằng bảng, biểu đồ","T1 tr.93"],[20,"Phân tích số liệu thống kê dựa vào biểu đồ","T1 tr.99"]]],["Chương VI. Phân thức đại số",[[21,"Phân thức đại số","T2 tr.4"],[22,"Tính chất cơ bản của phân thức đại số","T2 tr.8"],[23,"Phép cộng và phép trừ phân thức đại số","T2 tr.15"],[24,"Phép nhân và phép chia phân thức đại số","T2 tr.20"]]],["Chương VII. Phương trình bậc nhất và hàm số bậc nhất",[[25,"Phương trình bậc nhất một ẩn","T2 tr.27"],[26,"Giải bài toán bằng cách lập phương trình","T2 tr.33"],[27,"Khái niệm hàm số và đồ thị của hàm số","T2 tr.40"],[28,"Hàm số bậc nhất và đồ thị của hàm số bậc nhất","T2 tr.47"],[29,"Hệ số góc của đường thẳng","T2 tr.51"]]],["Chương VIII. Mở đầu về tính xác suất của biến cố",[[30,"Kết quả có thể và kết quả thuận lợi","T2 tr.59"],[31,"Cách tính xác suất của biến cố bằng tỉ số","T2 tr.63"],[32,"Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng","T2 tr.67"]]],["Chương IX. Tam giác đồng dạng",[[33,"Hai tam giác đồng dạng","T2 tr.78"],[34,"Ba trường hợp đồng dạng của hai tam giác","T2 tr.83"],[35,"Định lí Pythagore và ứng dụng","T2 tr.93"],[36,"Các trường hợp đồng dạng của hai tam giác vuông","T2 tr.98"],[37,"Hình đồng dạng","T2 tr.104"]]],["Chương X. Một số hình khối trong thực tiễn",[[38,"Hình chóp tam giác đều","T2 tr.112"],[39,"Hình chóp tứ giác đều","T2 tr.117"]]]],"9":[["Chương I. Phương trình và hệ hai phương trình bậc nhất hai ẩn",[[1,"Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn","T1 tr.5"],[2,"Giải hệ hai phương trình bậc nhất hai ẩn","T1 tr.11"],[3,"Giải bài toán bằng cách lập hệ phương trình","T1 tr.21"]]],["Chương II. Phương trình và bất phương trình bậc nhất một ẩn",[[4,"Phương trình quy về phương trình bậc nhất một ẩn","T1 tr.26"],[5,"Bất đẳng thức và tính chất","T1 tr.31"],[6,"Bất phương trình bậc nhất một ẩn","T1 tr.38"]]],["Chương III. Căn bậc hai và căn bậc ba",[[7,"Căn bậc hai và căn thức bậc hai","T1 tr.44"],[8,"Khai căn bậc hai với phép nhân và phép chia","T1 tr.49"],[9,"Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai","T1 tr.54"],[10,"Căn bậc ba và căn thức bậc ba","T1 tr.60"]]],["Chương IV. Hệ thức lượng trong tam giác vuông",[[11,"Tỉ số lượng giác của góc nhọn","T1 tr.66"],[12,"Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng","T1 tr.74"]]],["Chương V. Đường tròn",[[13,"Mở đầu về đường tròn","T1 tr.83"],[14,"Cung và dây của một đường tròn","T1 tr.87"],[15,"Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên","T1 tr.91"],[16,"Vị trí tương đối của đường thẳng và đường tròn","T1 tr.99"],[17,"Vị trí tương đối của hai đường tròn","T1 tr.104"]]],["Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn",[[18,"Hàm số y = ax² (a ≠ 0)","T2 tr.4"],[19,"Phương trình bậc hai một ẩn","T2 tr.10"],[20,"Định lí Viète và ứng dụng","T2 tr.21"],[21,"Giải bài toán bằng cách lập phương trình","T2 tr.25"]]],["Chương VII. Tần số và tần số tương đối",[[22,"Bảng tần số và biểu đồ tần số","T2 tr.32"],[23,"Bảng tần số tương đối và biểu đồ tần số tương đối","T2 tr.38"],[24,"Bảng tần số, tần số tương đối ghép nhóm và biểu đồ","T2 tr.46"]]],["Chương VIII. Xác suất của biến cố trong một số mô hình xác suất đơn giản",[[25,"Phép thử ngẫu nhiên và không gian mẫu","T2 tr.56"],[26,"Xác suất của biến cố liên quan tới phép thử","T2 tr.60"]]],["Chương IX. Đường tròn ngoại tiếp và đường tròn nội tiếp",[[27,"Góc nội tiếp","T2 tr.67"],[28,"Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác","T2 tr.72"],[29,"Tứ giác nội tiếp","T2 tr.80"],[30,"Đa giác đều","T2 tr.84"]]],["Chương X. Một số hình khối trong thực tiễn",[[31,"Hình trụ và hình nón","T2 tr.93"],[32,"Hình cầu","T2 tr.101"]]]]};
+
+const MUC = {NB:{ten:'Nhận biết',mau:'#2563eb'},TH:{ten:'Thông hiểu',mau:'#d97706'},VD:{ten:'Vận dụng',mau:'#c026d3'}};
+const LOAI = {TN:'Trắc nghiệm',DS:'Đúng – Sai',TLN:'Trả lời ngắn'};
+const THANG_DS = [0, 0.1, 0.25, 0.5, 1];
+const KHUNG = {
+  C:{ten:'Khung C — 12 trắc nghiệm + 4 đúng sai + 6 trả lời ngắn', cau:Array(12).fill('TN-NB').concat(['DS-NB','DS-TH','DS-TH','DS-TH'], Array(6).fill('TLN-VD')),
+     diem:Array(12).fill(.25).concat([1,1,1,1], Array(6).fill(.5)),
+     mo:'- Phần I. Câu 1–12: Trắc nghiệm, mức Nhận biết, mỗi câu 0,25 điểm → nhãn [TN-NB] và thêm dòng «Điểm: 0,25»\n- Phần II. Câu 13: Đúng – Sai, Nhận biết [ĐS-NB]; Câu 14–16: Đúng – Sai, Thông hiểu [ĐS-TH]; mỗi câu 1 điểm\n- Phần III. Câu 17–22: Trả lời ngắn, Vận dụng [TLN-VD], mỗi câu 0,5 điểm → thêm dòng «Điểm: 0,5»'},
+  A:{ten:'Khung A — mỗi mức một dạng', cau:['TN-NB','TN-NB','TN-NB','TN-NB','DS-TH','DS-TH','DS-TH','TLN-VD','TLN-VD','TLN-VD'],
+     mo:'- Câu 1–4: Trắc nghiệm, mức Nhận biết → nhãn [TN-NB]\n- Câu 5–7: Đúng – Sai, mức Thông hiểu → nhãn [ĐS-TH]\n- Câu 8–10: Trả lời ngắn, mức Vận dụng → nhãn [TLN-VD]'},
+  B:{ten:'Khung B — trộn dạng như đề 2025', cau:['TN-NB','TN-NB','TN-NB','TN-TH','DS-NB','DS-TH','DS-VD','TLN-TH','TLN-VD','TLN-VD'],
+     mo:'- Câu 1–3: Trắc nghiệm, Nhận biết [TN-NB]; Câu 4: Trắc nghiệm, Thông hiểu [TN-TH]\n- Câu 5: Đúng – Sai, Nhận biết [ĐS-NB]; Câu 6: Đúng – Sai, Thông hiểu [ĐS-TH]; Câu 7: Đúng – Sai, Vận dụng [ĐS-VD]\n- Câu 8: Trả lời ngắn, Thông hiểu [TLN-TH]; Câu 9–10: Trả lời ngắn, Vận dụng [TLN-VD]'}
+};
+
+const DE_MAU = "TIÊU ĐỀ: Toán 9 – Chương I. Hệ hai phương trình bậc nhất hai ẩn (ngân hàng 10 đề)\nLỚP: 9\nTHỜI GIAN: 45\n\n=== ĐỀ 1 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 0x + 0y = 5\nB. 2xy + y = 5\nC. 2x − y = 5\nD. 2x − y^2 = 5\nĐáp án: C\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 2x − y = 5 có dạng này.\n\nCâu 2 [TN-NB] Phương trình 3x − y = 5 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = 3; b = 1; c = 5\nB. a = 3; b = −1; c = −5\nC. a = 3; b = −1; c = 5\nD. a = −1; b = 3; c = 5\nĐáp án: C\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = 3, b = −1, c = 5.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình −2x + y = −4?\nĐiểm: 0,25\nA. (3; 2)\nB. (4; 2)\nC. (−3; 2)\nD. (2; 3)\nĐáp án: A\nLời giải: Thay x = 3, y = 2: −2·3 + 1·2 = −4. Vậy (3; 2) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình −x − y = 4 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(−3; −2)\nB. M(−2; −2)\nC. M(0; −1)\nD. M(2; 2)\nĐáp án: B\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = −2, y = −2 được 4 = 4.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 5x + 0y = 20 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. x = 4\nB. y = 4\nC. y = 20\nD. x = 20\nĐáp án: A\nLời giải: 5x + 0y = 20 ⇔ x = 4 với mọi y: đường thẳng x = 4 song song (hoặc trùng) với trục Oy.\n\nCâu 6 [TN-NB] Cho phương trình 4x + y = 1. Với x = −1 thì giá trị của y là\nĐiểm: 0,25\nA. 5\nB. −3\nC. 6\nD. −5\nĐáp án: A\nLời giải: Thay x = −1: 4·(−1) + y = 1 ⇒ y = 1 − (−4) = 5.\n\nCâu 7 [TN-NB] Từ phương trình x + 4y = 5, biểu thị x theo y ta được\nĐiểm: 0,25\nA. x = 4y − 5\nB. x = 5 + 4y\nC. x = 5 − 4y\nD. y = 5 − 4x\nĐáp án: C\nLời giải: Chuyển 4y sang vế phải và đổi dấu: x = 5 − 4y.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { 3x + 2y = 7 ; 0x + 0y = 4 }\nB. { 3x + 2y = 7 ; xy − 3y = 4 }\nC. { 3x + 2y = 7 ; x − 3y = 4 }\nD. { 3x^2 + 2y = 7 ; x − 3y = 4 }\nĐáp án: C\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (4; −1) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { 3x + y = 11 ; x + y = 1 }\nB. { x + y = 3 ; 3x + y = 13 }\nC. { 3x + y = 11 ; 2x − 2y = 9 }\nD. { 3x − 2y = 14 ; x − 2y = 6 }\nĐáp án: D\nLời giải: Thay x = 4, y = −1 vào cả hai phương trình; chỉ hệ { 3x − 2y = 14 ; x − 2y = 6 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = 3 ; x + y = 5 } là\nĐiểm: 0,25\nA. (5; 3)\nB. (2; 3)\nC. (3; 2)\nD. (3; 8)\nĐáp án: C\nLời giải: Thế x = 3 vào phương trình thứ hai: 3 + y = 5 ⇒ y = 2.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 4 ; x − y = 8 } là\nĐiểm: 0,25\nA. (6; −2)\nB. (−6; −2)\nC. (−2; 6)\nD. (6; 2)\nĐáp án: A\nLời giải: Cộng từng vế: 2x = 12 nên x = 6; suy ra y = 4 − 6 = −2.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 5x + 3y = 7 ; 5x + 4y = −2 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. trừ từng vế hai phương trình\nB. chia hai vế phương trình thứ hai cho y\nC. nhân hai vế phương trình thứ nhất với 2\nD. cộng từng vế hai phương trình\nĐáp án: A\nLời giải: Hệ số của x ở hai phương trình bằng nhau (5) nên trừ từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { x + 3y = 3 ; 4x + 3y = 12 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (3; 0) là nghiệm của phương trình thứ nhất\nc) Cặp số (3; 0) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là 4\nĐáp án: Đ Đ Đ Đ\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (3; 0) vào phương trình thứ nhất được 3. (3; 0) thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 4.\n\nCâu 14 [ĐS-TH] Cho phương trình 4x − y = 1.\na) Cặp số (0; 0) là một nghiệm của phương trình\nb) Cặp số (−1; −5) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = −2 thì y = 7\nĐáp án: S Đ Đ S\nLời giải: Thay từng cặp số vào vế trái rồi so với 1: (0; 0) cho 0; (−1; −5) cho 1; x = −2 thì −1y = 9 nên y = −9. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x − 2y = −2 ; 2x + y = 11 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = 2x − 11\nb) Thế vào phương trình thứ nhất ta được 5x = −20\nc) Hệ có nghiệm là (4; 3)\nd) Hệ phương trình vô nghiệm\nĐáp án: S S Đ S\nLời giải: Từ phương trình thứ hai: y = 11 − 2x. Thế vào phương trình thứ nhất: x − 2(11 − 2x) = −2 ⇔ 5x = 20 ⇔ x = 4; y = 3. Hệ có nghiệm duy nhất (4; 3).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { 3x + 3y = 6 ; x − 3y = 10 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 4x = 16\nb) x = 4\nc) y = 2\nd) Hệ có nghiệm duy nhất\nĐáp án: Đ Đ S Đ\nLời giải: Cộng từng vế: 4x = 16 nên x = 4. Thay vào phương trình thứ nhất: 3y = −6 nên y = −2. Nghiệm duy nhất (4; −2).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một quyển vở là 12.000 đồng, một cây bút bi là 6.000 đồng. Một bạn mua tất cả 10 sản phẩm gồm quyển vở và cây bút bi, trả 78.000 đồng. Hỏi bạn đó mua bao nhiêu quyển vở?\nĐiểm: 0,5\nĐáp án: 3\nLời giải: Gọi số quyển vở là x, số cây bút bi là y. Ta có hệ { x + y = 10 ; 12x + 6y = 78 } (đơn vị nghìn đồng). Giải được x = 3, y = 7.\n\nCâu 18 [TLN-VD] Một chiếc xuồng máy chở tổng cộng 20 bao lúa gồm hai loại: loại 40 kg và loại 20 kg, tổng khối lượng 640 kg. Hỏi có bao nhiêu bao lúa loại 40 kg?\nĐiểm: 0,5\nĐáp án: 12\nLời giải: Gọi số bao lúa loại 40 kg là x, loại 20 kg là y. Hệ { x + y = 20 ; 40x + 20y = 640 } ⇒ x = 12, y = 8.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 120 km hết 4 giờ và ngược dòng cũng 120 km hết 6 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 25\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 30 ; x − y = 20 } ⇒ x = 25, y = 5.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = −8 ; bx − ay = −1 } có nghiệm (3; −2). Tính a + b.\nĐiểm: 0,5\nĐáp án: −1\nLời giải: Thay x = 3, y = −2 được hệ ẩn a, b: { 3a − 2b = −8 ; 2a + 3b = −1 } ⇒ a = −2, b = 1; a + b = −1.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(1; −5) và B(4; −8). Tính a + b.\nĐiểm: 0,5\nĐáp án: −5\nLời giải: Thay tọa độ A, B: hệ { a + b = −5 ; 4a + b = −8 }. Trừ từng vế: 3a = −3 ⇒ a = −1, b = −4; a + b = −5.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 11 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 15%, thửa thứ hai tăng 10% nên thu hoạch được 12,35 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 5\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 11 ; 1,15x + 1,1y = 12,35 } ⇒ x = 5, y = 6.\n\n=== ĐỀ 2 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 5x + 3y = 9\nB. 5x + 3y^2 = 9\nC. 5x^2 + 3y = 9\nD. 5xy + y = 9\nĐáp án: A\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 5x + 3y = 9 có dạng này.\n\nCâu 2 [TN-NB] Phương trình 5x − 5y = 5 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = −5; b = 5; c = 5\nB. a = 5; b = 5; c = 5\nC. a = 5; b = −5; c = 5\nD. a = 5; b = −5; c = −5\nĐáp án: C\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = 5, b = −5, c = 5.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình −2x − y = −4?\nĐiểm: 0,25\nA. (4; 0)\nB. (1; 4)\nC. (0; −5)\nD. (0; 4)\nĐáp án: D\nLời giải: Thay x = 0, y = 4: −2·0 + (−1)·4 = −4. Vậy (0; 4) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình 2x + y = 2 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(2; −2)\nB. M(−2; 2)\nC. M(2; 0)\nD. M(1; −2)\nĐáp án: A\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = 2, y = −2 được 2 = 2.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 0x + 5y = 10 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. y = 10\nB. x = 2\nC. y = 2\nD. x = 10\nĐáp án: C\nLời giải: 0x + 5y = 10 ⇔ y = 2 với mọi x: đường thẳng y = 2 song song (hoặc trùng) với trục Ox.\n\nCâu 6 [TN-NB] Cho phương trình 2x + y = 5. Với x = 2 thì giá trị của y là\nĐiểm: 0,25\nA. 1\nB. 2\nC. 9\nD. −1\nĐáp án: A\nLời giải: Thay x = 2: 2·2 + y = 5 ⇒ y = 5 − (4) = 1.\n\nCâu 7 [TN-NB] Từ phương trình 2x + y = 1, biểu thị y theo x ta được\nĐiểm: 0,25\nA. x = 1 − 2y\nB. y = 1 + 2x\nC. y = 1 − 2x\nD. y = 2x − 1\nĐáp án: C\nLời giải: Chuyển 2x sang vế phải và đổi dấu: y = 1 − 2x.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { 2x − y = 7 ; x − y = 6 }\nB. { 2x^2 − y = 7 ; x − y = 6 }\nC. { 2x − y = 7 ; xy − y = 6 }\nD. { 2x − y = 7 ; 0x + 0y = 6 }\nĐáp án: A\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (1; 4) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { 2x + 2y = 10 ; 3x − y = 0 }\nB. { 3x − 2y = −5 ; 2x − 2y = −5 }\nC. { 2x + y = 6 ; 3x − 2y = −4 }\nD. { x + y = 5 ; 3x + y = 7 }\nĐáp án: D\nLời giải: Thay x = 1, y = 4 vào cả hai phương trình; chỉ hệ { x + y = 5 ; 3x + y = 7 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = −2 ; x + y = 5 } là\nĐiểm: 0,25\nA. (5; −2)\nB. (−2; 7)\nC. (−2; 3)\nD. (7; −2)\nĐáp án: B\nLời giải: Thế x = −2 vào phương trình thứ hai: −2 + y = 5 ⇒ y = 7.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 8 ; x − y = 2 } là\nĐiểm: 0,25\nA. (5; 3)\nB. (3; 5)\nC. (5; −3)\nD. (−5; 3)\nĐáp án: A\nLời giải: Cộng từng vế: 2x = 10 nên x = 5; suy ra y = 8 − 5 = 3.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 2x + y = 7 ; 2x − 3y = 5 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. cộng từng vế hai phương trình\nB. nhân hai vế phương trình thứ nhất với 2\nC. trừ từng vế hai phương trình\nD. chia hai vế phương trình thứ hai cho y\nĐáp án: C\nLời giải: Hệ số của x ở hai phương trình bằng nhau (2) nên trừ từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { 2x − y = 6 ; 2x − 2y = 8 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (3; −2) là nghiệm của phương trình thứ nhất\nc) Cặp số (2; −1) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là 2\nĐáp án: Đ S S Đ\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (3; −2) vào phương trình thứ nhất được 8. (2; −1) không thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 2.\n\nCâu 14 [ĐS-TH] Cho phương trình 4x + 2y = 18.\na) Cặp số (4; 2) là một nghiệm của phương trình\nb) Cặp số (6; 5) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = 8 thì y = −7\nĐáp án: S S Đ Đ\nLời giải: Thay từng cặp số vào vế trái rồi so với 18: (4; 2) cho 20; (6; 5) cho 34; x = 8 thì 2y = −14 nên y = −7. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x − 2y = 2 ; 4x + y = −1 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = −1 − 4x\nb) Thế vào phương trình thứ nhất ta được 9x = 0\nc) Hệ có nghiệm là (−1; 0)\nd) Hệ phương trình vô nghiệm\nĐáp án: Đ Đ S S\nLời giải: Từ phương trình thứ hai: y = −1 − 4x. Thế vào phương trình thứ nhất: x − 2(−1 − 4x) = 2 ⇔ 9x = 0 ⇔ x = 0; y = −1. Hệ có nghiệm duy nhất (0; −1).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { 2x + 2y = 4 ; 4x − 2y = 14 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 6x = −10\nb) x = 4\nc) y = 1\nd) Hệ có nghiệm duy nhất\nĐáp án: S S S Đ\nLời giải: Cộng từng vế: 6x = 18 nên x = 3. Thay vào phương trình thứ nhất: 2y = −2 nên y = −1. Nghiệm duy nhất (3; −1).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một trái bưởi là 25.000 đồng, một trái dừa là 12.000 đồng. Một bạn mua tất cả 11 sản phẩm gồm trái bưởi và trái dừa, trả 171.000 đồng. Hỏi bạn đó mua bao nhiêu trái bưởi?\nĐiểm: 0,5\nĐáp án: 3\nLời giải: Gọi số trái bưởi là x, số trái dừa là y. Ta có hệ { x + y = 11 ; 25x + 12y = 171 } (đơn vị nghìn đồng). Giải được x = 3, y = 8.\n\nCâu 18 [TLN-VD] Một chiếc ghe chở tổng cộng 42 bao phân bón gồm hai loại: loại 50 kg và loại 10 kg, tổng khối lượng 1620 kg. Hỏi có bao nhiêu bao phân bón loại 50 kg?\nĐiểm: 0,5\nĐáp án: 30\nLời giải: Gọi số bao phân bón loại 50 kg là x, loại 10 kg là y. Hệ { x + y = 42 ; 50x + 10y = 1620 } ⇒ x = 30, y = 12.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 120 km hết 4 giờ và ngược dòng cũng 120 km hết 6 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 25\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 30 ; x − y = 20 } ⇒ x = 25, y = 5.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = 5 ; bx − ay = 1 } có nghiệm (−1; 1). Tính a + b.\nĐiểm: 0,5\nĐáp án: −1\nLời giải: Thay x = −1, y = 1 được hệ ẩn a, b: { −a + b = 5 ; −a − b = 1 } ⇒ a = −3, b = 2; a + b = −1.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(−3; 1) và B(2; −4). Tính a + b.\nĐiểm: 0,5\nĐáp án: −3\nLời giải: Thay tọa độ A, B: hệ { −3a + b = 1 ; 2a + b = −4 }. Trừ từng vế: 5a = −5 ⇒ a = −1, b = −2; a + b = −3.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 12 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 20%, thửa thứ hai tăng 30% nên thu hoạch được 14,8 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 8\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 12 ; 1,2x + 1,3y = 14,8 } ⇒ x = 8, y = 4.\n\n=== ĐỀ 3 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 5x^2 + y = 7\nB. 5x + y^2 = 7\nC. 5xy + y = 7\nD. 5x + y = 7\nĐáp án: D\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 5x + y = 7 có dạng này.\n\nCâu 2 [TN-NB] Phương trình 3x − 2y = 6 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = −2; b = 3; c = 6\nB. a = 3; b = −2; c = −6\nC. a = 3; b = 2; c = 6\nD. a = 3; b = −2; c = 6\nĐáp án: D\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = 3, b = −2, c = 6.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình 3x + 3y = 6?\nĐiểm: 0,25\nA. (3; 0)\nB. (4; −1)\nC. (3; −1)\nD. (−3; −1)\nĐáp án: C\nLời giải: Thay x = 3, y = −1: 3·3 + 3·(−1) = 6. Vậy (3; −1) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình 2x − y = 4 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(2; 0)\nB. M(1; 0)\nC. M(0; 2)\nD. M(4; 1)\nĐáp án: A\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = 2, y = 0 được 4 = 4.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 0x + 3y = 9 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. x = 9\nB. y = 3\nC. y = 9\nD. x = 3\nĐáp án: B\nLời giải: 0x + 3y = 9 ⇔ y = 3 với mọi x: đường thẳng y = 3 song song (hoặc trùng) với trục Ox.\n\nCâu 6 [TN-NB] Cho phương trình 3x + y = 10. Với x = 3 thì giá trị của y là\nĐiểm: 0,25\nA. 1\nB. 2\nC. −1\nD. 19\nĐáp án: A\nLời giải: Thay x = 3: 3·3 + y = 10 ⇒ y = 10 − (9) = 1.\n\nCâu 7 [TN-NB] Từ phương trình 2x + y = −3, biểu thị y theo x ta được\nĐiểm: 0,25\nA. y = 2x + 3\nB. y = −3 + 2x\nC. y = −3 − 2x\nD. x = −3 − 2y\nĐáp án: C\nLời giải: Chuyển 2x sang vế phải và đổi dấu: y = −3 − 2x.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { 3x − y = 7 ; 3xy + 2y = 0 }\nB. { 3x^2 − y = 7 ; 3x + 2y = 0 }\nC. { 3x − y = 7 ; 3x + 2y = 0 }\nD. { 3x − y = 7 ; 0x + 0y = 2 }\nĐáp án: C\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (4; 0) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { x − 2y = 4 ; x − y = 4 }\nB. { x − y = 4 ; x + y = 5 }\nC. { 3x + y = 12 ; x − y = 6 }\nD. { 2x − 2y = 8 ; 2x − y = 9 }\nĐáp án: A\nLời giải: Thay x = 4, y = 0 vào cả hai phương trình; chỉ hệ { x − 2y = 4 ; x − y = 4 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = −2 ; x + y = 5 } là\nĐiểm: 0,25\nA. (−2; 3)\nB. (−2; 7)\nC. (7; −2)\nD. (5; −2)\nĐáp án: B\nLời giải: Thế x = −2 vào phương trình thứ hai: −2 + y = 5 ⇒ y = 7.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 6 ; x − y = 12 } là\nĐiểm: 0,25\nA. (9; 3)\nB. (9; −3)\nC. (−9; −3)\nD. (−3; 9)\nĐáp án: B\nLời giải: Cộng từng vế: 2x = 18 nên x = 9; suy ra y = 6 − 9 = −3.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 5x + y = 9 ; 5x + 4y = 1 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. trừ từng vế hai phương trình\nB. chia hai vế phương trình thứ hai cho y\nC. nhân hai vế phương trình thứ nhất với 2\nD. cộng từng vế hai phương trình\nĐáp án: A\nLời giải: Hệ số của x ở hai phương trình bằng nhau (5) nên trừ từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { 2x + y = 1 ; 4x + 3y = 3 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (0; 1) là nghiệm của phương trình thứ nhất\nc) Cặp số (0; 1) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là 4\nĐáp án: Đ Đ Đ Đ\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (0; 1) vào phương trình thứ nhất được 1. (0; 1) thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 4.\n\nCâu 14 [ĐS-TH] Cho phương trình 2x + y = 6.\na) Cặp số (3; 0) là một nghiệm của phương trình\nb) Cặp số (4; −2) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = 5 thì y = −4\nĐáp án: Đ Đ Đ Đ\nLời giải: Thay từng cặp số vào vế trái rồi so với 6: (3; 0) cho 6; (4; −2) cho 6; x = 5 thì 1y = −4 nên y = −4. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x + 2y = 6 ; 3x + y = −2 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = 3x + 2\nb) Thế vào phương trình thứ nhất ta được −5x = 10\nc) Hệ có nghiệm là (−2; 4)\nd) Hệ phương trình vô nghiệm\nĐáp án: S Đ Đ S\nLời giải: Từ phương trình thứ hai: y = −2 − 3x. Thế vào phương trình thứ nhất: x + 2(−2 − 3x) = 6 ⇔ −5x = 10 ⇔ x = −2; y = 4. Hệ có nghiệm duy nhất (−2; 4).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { 3x + 2y = 19 ; x − 2y = 1 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 4x = 18\nb) x = 5\nc) y = −2\nd) Hệ có nghiệm duy nhất\nĐáp án: S Đ S Đ\nLời giải: Cộng từng vế: 4x = 20 nên x = 5. Thay vào phương trình thứ nhất: 2y = 4 nên y = 2. Nghiệm duy nhất (5; 2).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một quyển vở là 8.000 đồng, một cây bút bi là 4.000 đồng. Một bạn mua tất cả 8 sản phẩm gồm quyển vở và cây bút bi, trả 48.000 đồng. Hỏi bạn đó mua bao nhiêu quyển vở?\nĐiểm: 0,5\nĐáp án: 4\nLời giải: Gọi số quyển vở là x, số cây bút bi là y. Ta có hệ { x + y = 8 ; 8x + 4y = 48 } (đơn vị nghìn đồng). Giải được x = 4, y = 4.\n\nCâu 18 [TLN-VD] Một chiếc ghe chở tổng cộng 43 bao phân bón gồm hai loại: loại 50 kg và loại 10 kg, tổng khối lượng 1230 kg. Hỏi có bao nhiêu bao phân bón loại 50 kg?\nĐiểm: 0,5\nĐáp án: 20\nLời giải: Gọi số bao phân bón loại 50 kg là x, loại 10 kg là y. Hệ { x + y = 43 ; 50x + 10y = 1230 } ⇒ x = 20, y = 23.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 24 km hết 2 giờ và ngược dòng cũng 24 km hết 3 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 10\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 12 ; x − y = 8 } ⇒ x = 10, y = 2.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = 5 ; bx − ay = 1 } có nghiệm (1; −1). Tính a + b.\nĐiểm: 0,5\nĐáp án: 1\nLời giải: Thay x = 1, y = −1 được hệ ẩn a, b: { a − b = 5 ; a + b = 1 } ⇒ a = 3, b = −2; a + b = 1.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(−2; −6) và B(3; 4). Tính a + b.\nĐiểm: 0,5\nĐáp án: 0\nLời giải: Thay tọa độ A, B: hệ { −2a + b = −6 ; 3a + b = 4 }. Trừ từng vế: 5a = 10 ⇒ a = 2, b = −2; a + b = 0.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 21 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 15%, thửa thứ hai tăng 10% nên thu hoạch được 23,5 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 8\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 21 ; 1,15x + 1,1y = 23,5 } ⇒ x = 8, y = 13.\n\n=== ĐỀ 4 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 2x − y^2 = 9\nB. 2xy + y = 9\nC. 2x − y = 9\nD. 2x^2 − y = 9\nĐáp án: C\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 2x − y = 9 có dạng này.\n\nCâu 2 [TN-NB] Phương trình −3x − y = 6 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = −1; b = −3; c = 6\nB. a = −3; b = −1; c = 6\nC. a = −3; b = 1; c = 6\nD. a = −3; b = −1; c = −6\nĐáp án: B\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = −3, b = −1, c = 6.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình x + 3y = 3?\nĐiểm: 0,25\nA. (0; 2)\nB. (0; 1)\nC. (0; −2)\nD. (1; 0)\nĐáp án: B\nLời giải: Thay x = 0, y = 1: 1·0 + 3·1 = 3. Vậy (0; 1) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình −x + y = −4 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(−1; 3)\nB. M(−3; 1)\nC. M(0; −3)\nD. M(1; −3)\nĐáp án: D\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = 1, y = −3 được −4 = −4.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 2x + 0y = −4 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. y = −2\nB. x = −4\nC. x = −2\nD. y = −4\nĐáp án: C\nLời giải: 2x + 0y = −4 ⇔ x = −2 với mọi y: đường thẳng x = −2 song song (hoặc trùng) với trục Oy.\n\nCâu 6 [TN-NB] Cho phương trình 4x + y = −3. Với x = 3 thì giá trị của y là\nĐiểm: 0,25\nA. 9\nB. 15\nC. −15\nD. −14\nĐáp án: C\nLời giải: Thay x = 3: 4·3 + y = −3 ⇒ y = −3 − (12) = −15.\n\nCâu 7 [TN-NB] Từ phương trình x + 6y = 10, biểu thị x theo y ta được\nĐiểm: 0,25\nA. y = 10 − 6x\nB. x = 10 + 6y\nC. x = 6y − 10\nD. x = 10 − 6y\nĐáp án: D\nLời giải: Chuyển 6y sang vế phải và đổi dấu: x = 10 − 6y.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { x − y = 5 ; x − y = 6 }\nB. { x^2 − y = 5 ; x − y = 6 }\nC. { x − y = 5 ; xy − y = 6 }\nD. { x − y = 5 ; 0x + 0y = 6 }\nĐáp án: A\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (4; −2) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { 2x − 2y = 12 ; x + 3y = −2 }\nB. { x − y = 6 ; 3x − y = 15 }\nC. { 3x − y = 14 ; 2x + 3y = 3 }\nD. { 3x − y = 14 ; x − y = 7 }\nĐáp án: A\nLời giải: Thay x = 4, y = −2 vào cả hai phương trình; chỉ hệ { 2x − 2y = 12 ; x + 3y = −2 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = −2 ; x + y = 7 } là\nĐiểm: 0,25\nA. (−2; 9)\nB. (7; −2)\nC. (9; −2)\nD. (−2; 5)\nĐáp án: A\nLời giải: Thế x = −2 vào phương trình thứ hai: −2 + y = 7 ⇒ y = 9.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 12 ; x − y = 4 } là\nĐiểm: 0,25\nA. (8; −4)\nB. (4; 8)\nC. (−8; 4)\nD. (8; 4)\nĐáp án: D\nLời giải: Cộng từng vế: 2x = 16 nên x = 8; suy ra y = 12 − 8 = 4.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 3x + 3y = 4 ; −3x + 4y = −2 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. nhân hai vế phương trình thứ nhất với 2\nB. trừ từng vế hai phương trình\nC. cộng từng vế hai phương trình\nD. chia hai vế phương trình thứ hai cho y\nĐáp án: C\nLời giải: Hệ số của x ở hai phương trình đối nhau (3 và −3) nên cộng từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { x + 3y = 2 ; 2x + y = 4 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (3; 0) là nghiệm của phương trình thứ nhất\nc) Cặp số (2; 1) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là 2\nĐáp án: Đ S S Đ\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (3; 0) vào phương trình thứ nhất được 3. (2; 1) không thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 2.\n\nCâu 14 [ĐS-TH] Cho phương trình 4x + y = 7.\na) Cặp số (1; 3) là một nghiệm của phương trình\nb) Cặp số (2; 7) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = 3 thì y = 11\nĐáp án: Đ S Đ S\nLời giải: Thay từng cặp số vào vế trái rồi so với 7: (1; 3) cho 7; (2; 7) cho 15; x = 3 thì 1y = −5 nên y = −5. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x − 2y = 4 ; 2x + y = 3 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = 2x − 3\nb) Thế vào phương trình thứ nhất ta được 5x = −10\nc) Hệ có nghiệm là (−1; 2)\nd) Hệ phương trình vô nghiệm\nĐáp án: S S S S\nLời giải: Từ phương trình thứ hai: y = 3 − 2x. Thế vào phương trình thứ nhất: x − 2(3 − 2x) = 4 ⇔ 5x = 10 ⇔ x = 2; y = −1. Hệ có nghiệm duy nhất (2; −1).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { 3x + 4y = 19 ; 3x − 4y = −13 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 6x = 32\nb) x = 1\nc) y = −4\nd) Hệ có nghiệm duy nhất\nĐáp án: S Đ S Đ\nLời giải: Cộng từng vế: 6x = 6 nên x = 1. Thay vào phương trình thứ nhất: 4y = 16 nên y = 4. Nghiệm duy nhất (1; 4).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một quyển vở là 12.000 đồng, một cây bút bi là 6.000 đồng. Một bạn mua tất cả 13 sản phẩm gồm quyển vở và cây bút bi, trả 132.000 đồng. Hỏi bạn đó mua bao nhiêu quyển vở?\nĐiểm: 0,5\nĐáp án: 9\nLời giải: Gọi số quyển vở là x, số cây bút bi là y. Ta có hệ { x + y = 13 ; 12x + 6y = 132 } (đơn vị nghìn đồng). Giải được x = 9, y = 4.\n\nCâu 18 [TLN-VD] Một chiếc ghe chở tổng cộng 48 bao phân bón gồm hai loại: loại 50 kg và loại 10 kg, tổng khối lượng 1520 kg. Hỏi có bao nhiêu bao phân bón loại 50 kg?\nĐiểm: 0,5\nĐáp án: 26\nLời giải: Gọi số bao phân bón loại 50 kg là x, loại 10 kg là y. Hệ { x + y = 48 ; 50x + 10y = 1520 } ⇒ x = 26, y = 22.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 24 km hết 2 giờ và ngược dòng cũng 24 km hết 3 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 10\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 12 ; x − y = 8 } ⇒ x = 10, y = 2.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = 10 ; bx − ay = 0 } có nghiệm (−1; 2). Tính a + b.\nĐiểm: 0,5\nĐáp án: 2\nLời giải: Thay x = −1, y = 2 được hệ ẩn a, b: { −a + 2b = 10 ; −2a − b = 0 } ⇒ a = −2, b = 4; a + b = 2.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(1; 1) và B(4; −5). Tính a + b.\nĐiểm: 0,5\nĐáp án: 1\nLời giải: Thay tọa độ A, B: hệ { a + b = 1 ; 4a + b = −5 }. Trừ từng vế: 3a = −6 ⇒ a = −2, b = 3; a + b = 1.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 16 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 20%, thửa thứ hai tăng 25% nên thu hoạch được 19,45 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 11\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 16 ; 1,2x + 1,25y = 19,45 } ⇒ x = 11, y = 5.\n\n=== ĐỀ 5 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 4x^2 − y = 5\nB. 4x − y = 5\nC. 0x + 0y = 5\nD. 4xy + y = 5\nĐáp án: B\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 4x − y = 5 có dạng này.\n\nCâu 2 [TN-NB] Phương trình 4x − 5y = 7 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = −5; b = 4; c = 7\nB. a = 4; b = −5; c = −7\nC. a = 4; b = −5; c = 7\nD. a = 4; b = 5; c = 7\nĐáp án: C\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = 4, b = −5, c = 7.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình 2x − 3y = 15?\nĐiểm: 0,25\nA. (4; −3)\nB. (3; −3)\nC. (−3; 3)\nD. (3; 2)\nĐáp án: B\nLời giải: Thay x = 3, y = −3: 2·3 + (−3)·(−3) = 15. Vậy (3; −3) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình x − 2y = 0 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(−3; −1)\nB. M(−1; −2)\nC. M(−2; 1)\nD. M(−2; −1)\nĐáp án: D\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = −2, y = −1 được 0 = 0.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 4x + 0y = 12 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. y = 12\nB. x = 12\nC. y = 3\nD. x = 3\nĐáp án: D\nLời giải: 4x + 0y = 12 ⇔ x = 3 với mọi y: đường thẳng x = 3 song song (hoặc trùng) với trục Oy.\n\nCâu 6 [TN-NB] Cho phương trình −2x + y = −3. Với x = 3 thì giá trị của y là\nĐiểm: 0,25\nA. 3\nB. −9\nC. −3\nD. 4\nĐáp án: A\nLời giải: Thay x = 3: −2·3 + y = −3 ⇒ y = −3 − (−6) = 3.\n\nCâu 7 [TN-NB] Từ phương trình 5x + y = 10, biểu thị y theo x ta được\nĐiểm: 0,25\nA. y = 10 − 5x\nB. y = 10 + 5x\nC. x = 10 − 5y\nD. y = 5x − 10\nĐáp án: A\nLời giải: Chuyển 5x sang vế phải và đổi dấu: y = 10 − 5x.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { 2x + 2y = 3 ; 3x − y = 4 }\nB. { 2x^2 + 2y = 3 ; 3x − y = 4 }\nC. { 2x + 2y = 3 ; 0x + 0y = 4 }\nD. { 2x + 2y = 3 ; 3xy − y = 4 }\nĐáp án: A\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (1; 3) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { x − y = −2 ; x − 2y = −5 }\nB. { x + y = 4 ; x + y = 3 }\nC. { x − y = −2 ; x − 2y = −3 }\nD. { x + y = 4 ; 2x − y = −3 }\nĐáp án: A\nLời giải: Thay x = 1, y = 3 vào cả hai phương trình; chỉ hệ { x − y = −2 ; x − 2y = −5 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = 1 ; x + y = 6 } là\nĐiểm: 0,25\nA. (1; 7)\nB. (6; 1)\nC. (1; 5)\nD. (5; 1)\nĐáp án: C\nLời giải: Thế x = 1 vào phương trình thứ hai: 1 + y = 6 ⇒ y = 5.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 8 ; x − y = 4 } là\nĐiểm: 0,25\nA. (6; 2)\nB. (2; 6)\nC. (−6; 2)\nD. (6; −2)\nĐáp án: A\nLời giải: Cộng từng vế: 2x = 12 nên x = 6; suy ra y = 8 − 6 = 2.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 2x + y = 9 ; −2x + 4y = 1 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. nhân hai vế phương trình thứ nhất với 2\nB. trừ từng vế hai phương trình\nC. chia hai vế phương trình thứ hai cho y\nD. cộng từng vế hai phương trình\nĐáp án: D\nLời giải: Hệ số của x ở hai phương trình đối nhau (2 và −2) nên cộng từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { x + y = 1 ; 2x − 2y = 2 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (2; 0) là nghiệm của phương trình thứ nhất\nc) Cặp số (1; 1) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là −2\nĐáp án: Đ S S S\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (2; 0) vào phương trình thứ nhất được 2. (1; 1) không thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 2.\n\nCâu 14 [ĐS-TH] Cho phương trình 3x − 2y = −1.\na) Cặp số (1; 2) là một nghiệm của phương trình\nb) Cặp số (−1; −1) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = −3 thì y = −4\nĐáp án: Đ Đ Đ Đ\nLời giải: Thay từng cặp số vào vế trái rồi so với −1: (1; 2) cho −1; (−1; −1) cho −1; x = −3 thì −2y = 8 nên y = −4. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x − 2y = 0 ; 3x + y = 14 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = 14 − 3x\nb) Thế vào phương trình thứ nhất ta được 7x = 28\nc) Hệ có nghiệm là (4; 2)\nd) Hệ phương trình vô nghiệm\nĐáp án: Đ Đ Đ S\nLời giải: Từ phương trình thứ hai: y = 14 − 3x. Thế vào phương trình thứ nhất: x − 2(14 − 3x) = 0 ⇔ 7x = 28 ⇔ x = 4; y = 2. Hệ có nghiệm duy nhất (4; 2).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { 3x + 2y = 8 ; 3x − 2y = 16 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 6x = 24\nb) x = 4\nc) y = −2\nd) Hệ có nghiệm duy nhất\nĐáp án: Đ Đ Đ Đ\nLời giải: Cộng từng vế: 6x = 24 nên x = 4. Thay vào phương trình thứ nhất: 2y = −4 nên y = −2. Nghiệm duy nhất (4; −2).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một trái bưởi là 30.000 đồng, một trái dừa là 15.000 đồng. Một bạn mua tất cả 14 sản phẩm gồm trái bưởi và trái dừa, trả 300.000 đồng. Hỏi bạn đó mua bao nhiêu trái bưởi?\nĐiểm: 0,5\nĐáp án: 6\nLời giải: Gọi số trái bưởi là x, số trái dừa là y. Ta có hệ { x + y = 14 ; 30x + 15y = 300 } (đơn vị nghìn đồng). Giải được x = 6, y = 8.\n\nCâu 18 [TLN-VD] Một chiếc xuồng máy chở tổng cộng 36 bao lúa gồm hai loại: loại 40 kg và loại 20 kg, tổng khối lượng 940 kg. Hỏi có bao nhiêu bao lúa loại 40 kg?\nĐiểm: 0,5\nĐáp án: 11\nLời giải: Gọi số bao lúa loại 40 kg là x, loại 20 kg là y. Hệ { x + y = 36 ; 40x + 20y = 940 } ⇒ x = 11, y = 25.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 80 km hết 4 giờ và ngược dòng cũng 80 km hết 5 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 18\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 20 ; x − y = 16 } ⇒ x = 18, y = 2.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = 4 ; bx − ay = 0 } có nghiệm (2; −2). Tính a + b.\nĐiểm: 0,5\nĐáp án: 0\nLời giải: Thay x = 2, y = −2 được hệ ẩn a, b: { 2a − 2b = 4 ; 2a + 2b = 0 } ⇒ a = 1, b = −1; a + b = 0.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(0; 1) và B(2; −3). Tính a + b.\nĐiểm: 0,5\nĐáp án: −1\nLời giải: Thay tọa độ A, B: hệ { 0a + b = 1 ; 2a + b = −3 }. Trừ từng vế: 2a = −4 ⇒ a = −2, b = 1; a + b = −1.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 10 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 10%, thửa thứ hai tăng 30% nên thu hoạch được 12,2 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 4\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 10 ; 1,1x + 1,3y = 12,2 } ⇒ x = 4, y = 6.\n\n=== ĐỀ 6 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 4x^2 + 2y = 7\nB. 4x + 2y = 7\nC. 0x + 0y = 7\nD. 4xy + y = 7\nĐáp án: B\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 4x + 2y = 7 có dạng này.\n\nCâu 2 [TN-NB] Phương trình −3x − 2y = 9 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = −3; b = −2; c = 9\nB. a = −2; b = −3; c = 9\nC. a = −3; b = −2; c = −9\nD. a = −3; b = 2; c = 9\nĐáp án: A\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = −3, b = −2, c = 9.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình −2x − y = −12?\nĐiểm: 0,25\nA. (4; −5)\nB. (4; 5)\nC. (−4; 4)\nD. (4; 4)\nĐáp án: D\nLời giải: Thay x = 4, y = 4: −2·4 + (−1)·4 = −12. Vậy (4; 4) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình x − y = 4 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(1; −1)\nB. M(0; −3)\nC. M(−3; 1)\nD. M(1; −3)\nĐáp án: D\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = 1, y = −3 được 4 = 4.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 4x + 0y = −8 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. y = −8\nB. x = −2\nC. y = −2\nD. x = −8\nĐáp án: B\nLời giải: 4x + 0y = −8 ⇔ x = −2 với mọi y: đường thẳng x = −2 song song (hoặc trùng) với trục Oy.\n\nCâu 6 [TN-NB] Cho phương trình 2x + y = −3. Với x = −1 thì giá trị của y là\nĐiểm: 0,25\nA. 1\nB. −1\nC. 0\nD. −5\nĐáp án: B\nLời giải: Thay x = −1: 2·(−1) + y = −3 ⇒ y = −3 − (−2) = −1.\n\nCâu 7 [TN-NB] Từ phương trình x + 2y = 5, biểu thị x theo y ta được\nĐiểm: 0,25\nA. x = 5 + 2y\nB. y = 5 − 2x\nC. x = 2y − 5\nD. x = 5 − 2y\nĐáp án: D\nLời giải: Chuyển 2y sang vế phải và đổi dấu: x = 5 − 2y.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { 2x + y = 5 ; 0x + 0y = 6 }\nB. { 2x + y = 5 ; 3x − 3y = 6 }\nC. { 2x^2 + y = 5 ; 3x − 3y = 6 }\nD. { 2x + y = 5 ; 3xy − 3y = 6 }\nĐáp án: B\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (2; −1) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { x − 2y = 4 ; 3x + y = 3 }\nB. { x − 2y = 4 ; 2x − y = 6 }\nC. { 2x − y = 5 ; x + 3y = 0 }\nD. { 3x + y = 5 ; 2x + y = 3 }\nĐáp án: D\nLời giải: Thay x = 2, y = −1 vào cả hai phương trình; chỉ hệ { 3x + y = 5 ; 2x + y = 3 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = 3 ; x + y = 5 } là\nĐiểm: 0,25\nA. (5; 3)\nB. (3; 8)\nC. (3; 2)\nD. (2; 3)\nĐáp án: C\nLời giải: Thế x = 3 vào phương trình thứ hai: 3 + y = 5 ⇒ y = 2.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 1 ; x − y = 7 } là\nĐiểm: 0,25\nA. (−4; −3)\nB. (4; −3)\nC. (−3; 4)\nD. (4; 3)\nĐáp án: B\nLời giải: Cộng từng vế: 2x = 8 nên x = 4; suy ra y = 1 − 4 = −3.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 2x + y = 7 ; −2x + 4y = 5 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. cộng từng vế hai phương trình\nB. trừ từng vế hai phương trình\nC. chia hai vế phương trình thứ hai cho y\nD. nhân hai vế phương trình thứ nhất với 2\nĐáp án: A\nLời giải: Hệ số của x ở hai phương trình đối nhau (2 và −2) nên cộng từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { 3x − y = 1 ; x − 2y = 2 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (0; −1) là nghiệm của phương trình thứ nhất\nc) Cặp số (0; −1) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là 1\nĐáp án: Đ Đ Đ Đ\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (0; −1) vào phương trình thứ nhất được 1. (0; −1) thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 1.\n\nCâu 14 [ĐS-TH] Cho phương trình 2x + 2y = 4.\na) Cặp số (3; 0) là một nghiệm của phương trình\nb) Cặp số (5; 1) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = 7 thì y = 3\nĐáp án: S S Đ S\nLời giải: Thay từng cặp số vào vế trái rồi so với 4: (3; 0) cho 6; (5; 1) cho 12; x = 7 thì 2y = −10 nên y = −5. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x + 3y = 14 ; 4x + y = 12 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = 4x − 12\nb) Thế vào phương trình thứ nhất ta được −11x = 22\nc) Hệ có nghiệm là (2; 4)\nd) Hệ phương trình vô nghiệm\nĐáp án: S S Đ S\nLời giải: Từ phương trình thứ hai: y = 12 − 4x. Thế vào phương trình thứ nhất: x + 3(12 − 4x) = 14 ⇔ −11x = −22 ⇔ x = 2; y = 4. Hệ có nghiệm duy nhất (2; 4).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { 3x + 4y = 11 ; 4x − 4y = 24 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 7x = 35\nb) x = 6\nc) y = 1\nd) Hệ có nghiệm duy nhất\nĐáp án: Đ S S Đ\nLời giải: Cộng từng vế: 7x = 35 nên x = 5. Thay vào phương trình thứ nhất: 4y = −4 nên y = −1. Nghiệm duy nhất (5; −1).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một trái bưởi là 25.000 đồng, một trái dừa là 12.000 đồng. Một bạn mua tất cả 12 sản phẩm gồm trái bưởi và trái dừa, trả 222.000 đồng. Hỏi bạn đó mua bao nhiêu trái bưởi?\nĐiểm: 0,5\nĐáp án: 6\nLời giải: Gọi số trái bưởi là x, số trái dừa là y. Ta có hệ { x + y = 12 ; 25x + 12y = 222 } (đơn vị nghìn đồng). Giải được x = 6, y = 6.\n\nCâu 18 [TLN-VD] Một chiếc ghe chở tổng cộng 36 bao phân bón gồm hai loại: loại 50 kg và loại 10 kg, tổng khối lượng 800 kg. Hỏi có bao nhiêu bao phân bón loại 50 kg?\nĐiểm: 0,5\nĐáp án: 11\nLời giải: Gọi số bao phân bón loại 50 kg là x, loại 10 kg là y. Hệ { x + y = 36 ; 50x + 10y = 800 } ⇒ x = 11, y = 25.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 75 km hết 3 giờ và ngược dòng cũng 75 km hết 5 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 20\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 25 ; x − y = 15 } ⇒ x = 20, y = 5.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = 2 ; bx − ay = −4 } có nghiệm (1; 1). Tính a + b.\nĐiểm: 0,5\nĐáp án: 2\nLời giải: Thay x = 1, y = 1 được hệ ẩn a, b: { a + b = 2 ; −a + b = −4 } ⇒ a = 3, b = −1; a + b = 2.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(−2; −1) và B(3; 4). Tính a + b.\nĐiểm: 0,5\nĐáp án: 2\nLời giải: Thay tọa độ A, B: hệ { −2a + b = −1 ; 3a + b = 4 }. Trừ từng vế: 5a = 5 ⇒ a = 1, b = 1; a + b = 2.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 21 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 10%, thửa thứ hai tăng 30% nên thu hoạch được 25,7 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 8\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 21 ; 1,1x + 1,3y = 25,7 } ⇒ x = 8, y = 13.\n\n=== ĐỀ 7 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 5x − 3y = 9\nB. 5x − 3y^2 = 9\nC. 5x^2 − 3y = 9\nD. 0x + 0y = 9\nĐáp án: A\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 5x − 3y = 9 có dạng này.\n\nCâu 2 [TN-NB] Phương trình 4x − 2y = −4 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = 4; b = −2; c = −4\nB. a = 4; b = −2; c = 4\nC. a = 4; b = 2; c = −4\nD. a = −2; b = 4; c = −4\nĐáp án: A\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = 4, b = −2, c = −4.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình −2x + 3y = 0?\nĐiểm: 0,25\nA. (3; 2)\nB. (2; 3)\nC. (−3; 2)\nD. (3; 3)\nĐáp án: A\nLời giải: Thay x = 3, y = 2: −2·3 + 3·2 = 0. Vậy (3; 2) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình −x + y = 6 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(−1; 4)\nB. M(−4; 3)\nC. M(−3; 3)\nD. M(−3; 5)\nĐáp án: C\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = −3, y = 3 được 6 = 6.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 0x + 3y = 9 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. x = 3\nB. y = 3\nC. x = 9\nD. y = 9\nĐáp án: B\nLời giải: 0x + 3y = 9 ⇔ y = 3 với mọi x: đường thẳng y = 3 song song (hoặc trùng) với trục Ox.\n\nCâu 6 [TN-NB] Cho phương trình −2x + y = 1. Với x = 2 thì giá trị của y là\nĐiểm: 0,25\nA. −3\nB. −5\nC. 6\nD. 5\nĐáp án: D\nLời giải: Thay x = 2: −2·2 + y = 1 ⇒ y = 1 − (−4) = 5.\n\nCâu 7 [TN-NB] Từ phương trình 5x + y = 10, biểu thị y theo x ta được\nĐiểm: 0,25\nA. x = 10 − 5y\nB. y = 10 − 5x\nC. y = 10 + 5x\nD. y = 5x − 10\nĐáp án: B\nLời giải: Chuyển 5x sang vế phải và đổi dấu: y = 10 − 5x.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { x + 2y = 7 ; x − 3y = 6 }\nB. { x^2 + 2y = 7 ; x − 3y = 6 }\nC. { x + 2y = 7 ; 0x + 0y = 6 }\nD. { x + 2y = 7 ; xy − 3y = 6 }\nĐáp án: A\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (4; 2) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { x − y = 2 ; 2x − y = 5 }\nB. { 3x − y = 10 ; 3x − 2y = 8 }\nC. { 3x + y = 14 ; 2x − 2y = 5 }\nD. { 2x − 2y = 4 ; 3x − 2y = 10 }\nĐáp án: B\nLời giải: Thay x = 4, y = 2 vào cả hai phương trình; chỉ hệ { 3x − y = 10 ; 3x − 2y = 8 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = 2 ; x + y = 7 } là\nĐiểm: 0,25\nA. (7; 2)\nB. (5; 2)\nC. (2; 9)\nD. (2; 5)\nĐáp án: D\nLời giải: Thế x = 2 vào phương trình thứ hai: 2 + y = 7 ⇒ y = 5.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 2 ; x − y = 8 } là\nĐiểm: 0,25\nA. (5; 3)\nB. (5; −3)\nC. (−3; 5)\nD. (−5; −3)\nĐáp án: B\nLời giải: Cộng từng vế: 2x = 10 nên x = 5; suy ra y = 2 − 5 = −3.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 2x + 2y = 9 ; 2x − y = −2 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. chia hai vế phương trình thứ hai cho y\nB. cộng từng vế hai phương trình\nC. nhân hai vế phương trình thứ nhất với 2\nD. trừ từng vế hai phương trình\nĐáp án: D\nLời giải: Hệ số của x ở hai phương trình bằng nhau (2) nên trừ từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { 2x + 3y = 8 ; x − 2y = −3 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (1; 2) là nghiệm của phương trình thứ nhất\nc) Cặp số (1; 2) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là 1\nĐáp án: Đ Đ Đ Đ\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (1; 2) vào phương trình thứ nhất được 8. (1; 2) thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 1.\n\nCâu 14 [ĐS-TH] Cho phương trình 4x − 2y = 14.\na) Cặp số (3; −1) là một nghiệm của phương trình\nb) Cặp số (1; −5) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = −1 thì y = 7\nĐáp án: Đ Đ Đ S\nLời giải: Thay từng cặp số vào vế trái rồi so với 14: (3; −1) cho 14; (1; −5) cho 14; x = −1 thì −2y = 18 nên y = −9. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x + 2y = 5 ; 4x + y = 13 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = 4x − 13\nb) Thế vào phương trình thứ nhất ta được −7x = −21\nc) Hệ có nghiệm là (3; 1)\nd) Hệ phương trình vô nghiệm\nĐáp án: S Đ Đ S\nLời giải: Từ phương trình thứ hai: y = 13 − 4x. Thế vào phương trình thứ nhất: x + 2(13 − 4x) = 5 ⇔ −7x = −21 ⇔ x = 3; y = 1. Hệ có nghiệm duy nhất (3; 1).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { x + 2y = −4 ; 2x − 2y = −2 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 3x = −2\nb) x = −1\nc) y = 1\nd) Hệ có nghiệm duy nhất\nĐáp án: S S S Đ\nLời giải: Cộng từng vế: 3x = −6 nên x = −2. Thay vào phương trình thứ nhất: 2y = −2 nên y = −1. Nghiệm duy nhất (−2; −1).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một quyển vở là 9.000 đồng, một cây bút bi là 6.000 đồng. Một bạn mua tất cả 13 sản phẩm gồm quyển vở và cây bút bi, trả 105.000 đồng. Hỏi bạn đó mua bao nhiêu quyển vở?\nĐiểm: 0,5\nĐáp án: 9\nLời giải: Gọi số quyển vở là x, số cây bút bi là y. Ta có hệ { x + y = 13 ; 9x + 6y = 105 } (đơn vị nghìn đồng). Giải được x = 9, y = 4.\n\nCâu 18 [TLN-VD] Một chiếc ghe chở tổng cộng 36 bao gạo gồm hai loại: loại 50 kg và loại 25 kg, tổng khối lượng 1325 kg. Hỏi có bao nhiêu bao gạo loại 50 kg?\nĐiểm: 0,5\nĐáp án: 17\nLời giải: Gọi số bao gạo loại 50 kg là x, loại 25 kg là y. Hệ { x + y = 36 ; 50x + 25y = 1325 } ⇒ x = 17, y = 19.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 45 km hết 3 giờ và ngược dòng cũng 45 km hết 5 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 12\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 15 ; x − y = 9 } ⇒ x = 12, y = 3.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = −7 ; bx − ay = −1 } có nghiệm (−1; −2). Tính a + b.\nĐiểm: 0,5\nĐáp án: 4\nLời giải: Thay x = −1, y = −2 được hệ ẩn a, b: { −a − 2b = −7 ; 2a − b = −1 } ⇒ a = 1, b = 3; a + b = 4.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(−1; 6) và B(2; 3). Tính a + b.\nĐiểm: 0,5\nĐáp án: 4\nLời giải: Thay tọa độ A, B: hệ { −a + b = 6 ; 2a + b = 3 }. Trừ từng vế: 3a = −3 ⇒ a = −1, b = 5; a + b = 4.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 11 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 10%, thửa thứ hai tăng 25% nên thu hoạch được 13 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 5\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 11 ; 1,1x + 1,25y = 13 } ⇒ x = 5, y = 6.\n\n=== ĐỀ 8 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 5x − y = 4\nB. 5x − y^2 = 4\nC. 5x^2 − y = 4\nD. 5xy + y = 4\nĐáp án: A\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 5x − y = 4 có dạng này.\n\nCâu 2 [TN-NB] Phương trình 4x + 3y = 7 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = 4; b = 3; c = 7\nB. a = 4; b = −3; c = 7\nC. a = 4; b = 3; c = −7\nD. a = 3; b = 4; c = 7\nĐáp án: A\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = 4, b = 3, c = 7.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình x + 2y = −3?\nĐiểm: 0,25\nA. (−1; −1)\nB. (0; −1)\nC. (1; −1)\nD. (−1; 0)\nĐáp án: A\nLời giải: Thay x = −1, y = −1: 1·(−1) + 2·(−1) = −3. Vậy (−1; −1) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình x − y = −5 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(−4; 2)\nB. M(−3; 2)\nC. M(3; −2)\nD. M(−1; 3)\nĐáp án: B\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = −3, y = 2 được −5 = −5.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 3x + 0y = −6 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. y = −6\nB. x = −6\nC. x = −2\nD. y = −2\nĐáp án: C\nLời giải: 3x + 0y = −6 ⇔ x = −2 với mọi y: đường thẳng x = −2 song song (hoặc trùng) với trục Oy.\n\nCâu 6 [TN-NB] Cho phương trình 3x + y = −3. Với x = −1 thì giá trị của y là\nĐiểm: 0,25\nA. 0\nB. −6\nC. 1\nD. 2\nĐáp án: A\nLời giải: Thay x = −1: 3·(−1) + y = −3 ⇒ y = −3 − (−3) = 0.\n\nCâu 7 [TN-NB] Từ phương trình 2x + y = −3, biểu thị y theo x ta được\nĐiểm: 0,25\nA. y = −3 − 2x\nB. y = 2x + 3\nC. y = −3 + 2x\nD. x = −3 − 2y\nĐáp án: A\nLời giải: Chuyển 2x sang vế phải và đổi dấu: y = −3 − 2x.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { x + y = 7 ; 2x − y = 0 }\nB. { x + y = 7 ; 0x + 0y = 2 }\nC. { x^2 + y = 7 ; 2x − y = 0 }\nD. { x + y = 7 ; 2xy − y = 0 }\nĐáp án: A\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (4; −1) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { 3x − 2y = 14 ; x + y = 1 }\nB. { 3x + y = 11 ; x − y = 6 }\nC. { x + y = 3 ; 2x − y = 11 }\nD. { x + 2y = 2 ; 3x + 3y = 9 }\nĐáp án: D\nLời giải: Thay x = 4, y = −1 vào cả hai phương trình; chỉ hệ { x + 2y = 2 ; 3x + 3y = 9 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = 3 ; x + y = 6 } là\nĐiểm: 0,25\nA. (3; 9)\nB. (3; −4)\nC. (3; 3)\nD. (6; 3)\nĐáp án: C\nLời giải: Thế x = 3 vào phương trình thứ hai: 3 + y = 6 ⇒ y = 3.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 9 ; x − y = 7 } là\nĐiểm: 0,25\nA. (1; 8)\nB. (8; 1)\nC. (8; −1)\nD. (−8; 1)\nĐáp án: B\nLời giải: Cộng từng vế: 2x = 16 nên x = 8; suy ra y = 9 − 8 = 1.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 3x + 2y = 7 ; 3x − y = −2 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. trừ từng vế hai phương trình\nB. cộng từng vế hai phương trình\nC. nhân hai vế phương trình thứ nhất với 2\nD. chia hai vế phương trình thứ hai cho y\nĐáp án: A\nLời giải: Hệ số của x ở hai phương trình bằng nhau (3) nên trừ từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { 2x − y = 3 ; 4x + 3y = 11 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (2; 1) là nghiệm của phương trình thứ nhất\nc) Cặp số (2; 2) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là 4\nĐáp án: Đ Đ S Đ\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (2; 1) vào phương trình thứ nhất được 3. (2; 2) không thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 4.\n\nCâu 14 [ĐS-TH] Cho phương trình 2x − y = −3.\na) Cặp số (−1; 2) là một nghiệm của phương trình\nb) Cặp số (−2; 3) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = −3 thì y = −3\nĐáp án: S S Đ Đ\nLời giải: Thay từng cặp số vào vế trái rồi so với −3: (−1; 2) cho −4; (−2; 3) cho −7; x = −3 thì −1y = 3 nên y = −3. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x − 3y = 2 ; 3x + y = 6 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = 3x − 6\nb) Thế vào phương trình thứ nhất ta được 10x = −20\nc) Hệ có nghiệm là (0; 2)\nd) Hệ phương trình vô nghiệm\nĐáp án: S S S S\nLời giải: Từ phương trình thứ hai: y = 6 − 3x. Thế vào phương trình thứ nhất: x − 3(6 − 3x) = 2 ⇔ 10x = 20 ⇔ x = 2; y = 0. Hệ có nghiệm duy nhất (2; 0).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { 3x + 4y = 4 ; 4x − 4y = 24 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 7x = 28\nb) x = 5\nc) y = −2\nd) Hệ có nghiệm duy nhất\nĐáp án: Đ S Đ Đ\nLời giải: Cộng từng vế: 7x = 28 nên x = 4. Thay vào phương trình thứ nhất: 4y = −8 nên y = −2. Nghiệm duy nhất (4; −2).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một bó rau muống là 10.000 đồng, một bó rau nhút là 7.000 đồng. Một bạn mua tất cả 13 sản phẩm gồm bó rau muống và bó rau nhút, trả 106.000 đồng. Hỏi bạn đó mua bao nhiêu bó rau muống?\nĐiểm: 0,5\nĐáp án: 5\nLời giải: Gọi số bó rau muống là x, số bó rau nhút là y. Ta có hệ { x + y = 13 ; 10x + 7y = 106 } (đơn vị nghìn đồng). Giải được x = 5, y = 8.\n\nCâu 18 [TLN-VD] Một chiếc ghe chở tổng cộng 38 bao gạo gồm hai loại: loại 50 kg và loại 25 kg, tổng khối lượng 1500 kg. Hỏi có bao nhiêu bao gạo loại 50 kg?\nĐiểm: 0,5\nĐáp án: 22\nLời giải: Gọi số bao gạo loại 50 kg là x, loại 25 kg là y. Hệ { x + y = 38 ; 50x + 25y = 1500 } ⇒ x = 22, y = 16.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 40 km hết 2 giờ và ngược dòng cũng 40 km hết 4 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 15\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 20 ; x − y = 10 } ⇒ x = 15, y = 5.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = 5 ; bx − ay = 5 } có nghiệm (3; −1). Tính a + b.\nĐiểm: 0,5\nĐáp án: 3\nLời giải: Thay x = 3, y = −1 được hệ ẩn a, b: { 3a − b = 5 ; a + 3b = 5 } ⇒ a = 2, b = 1; a + b = 3.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(−3; 3) và B(4; −11). Tính a + b.\nĐiểm: 0,5\nĐáp án: −5\nLời giải: Thay tọa độ A, B: hệ { −3a + b = 3 ; 4a + b = −11 }. Trừ từng vế: 7a = −14 ⇒ a = −2, b = −3; a + b = −5.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 14 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 15%, thửa thứ hai tăng 30% nên thu hoạch được 16,7 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 10\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 14 ; 1,15x + 1,3y = 16,7 } ⇒ x = 10, y = 4.\n\n=== ĐỀ 9 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 3x^2 − y = 4\nB. 0x + 0y = 4\nC. 3xy + y = 4\nD. 3x − y = 4\nĐáp án: D\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 3x − y = 4 có dạng này.\n\nCâu 2 [TN-NB] Phương trình 3x − y = 5 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = 3; b = −1; c = −5\nB. a = 3; b = 1; c = 5\nC. a = −1; b = 3; c = 5\nD. a = 3; b = −1; c = 5\nĐáp án: D\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = 3, b = −1, c = 5.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình x + 3y = 6?\nĐiểm: 0,25\nA. (1; 2)\nB. (0; 2)\nC. (2; 0)\nD. (0; −3)\nĐáp án: B\nLời giải: Thay x = 0, y = 2: 1·0 + 3·2 = 6. Vậy (0; 2) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình x + y = 2 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(1; 3)\nB. M(0; 1)\nC. M(−1; −1)\nD. M(1; 1)\nĐáp án: D\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = 1, y = 1 được 2 = 2.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 2x + 0y = 6 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. x = 3\nB. x = 6\nC. y = 3\nD. y = 6\nĐáp án: A\nLời giải: 2x + 0y = 6 ⇔ x = 3 với mọi y: đường thẳng x = 3 song song (hoặc trùng) với trục Oy.\n\nCâu 6 [TN-NB] Cho phương trình 2x + y = 5. Với x = 3 thì giá trị của y là\nĐiểm: 0,25\nA. 0\nB. 11\nC. 1\nD. −1\nĐáp án: D\nLời giải: Thay x = 3: 2·3 + y = 5 ⇒ y = 5 − (6) = −1.\n\nCâu 7 [TN-NB] Từ phương trình 3x + y = 5, biểu thị y theo x ta được\nĐiểm: 0,25\nA. y = 5 + 3x\nB. x = 5 − 3y\nC. y = 5 − 3x\nD. y = 3x − 5\nĐáp án: C\nLời giải: Chuyển 3x sang vế phải và đổi dấu: y = 5 − 3x.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { 2x + y = 5 ; 3x − y = 6 }\nB. { 2x + y = 5 ; 0x + 0y = 6 }\nC. { 2x + y = 5 ; 3xy − y = 6 }\nD. { 2x^2 + y = 5 ; 3x − y = 6 }\nĐáp án: A\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (−1; 4) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { 2x − 2y = −10 ; 3x − 2y = −11 }\nB. { x + y = 3 ; 2x + y = 3 }\nC. { 3x + y = 1 ; x − y = −4 }\nD. { 2x + y = 2 ; 2x − 2y = −11 }\nĐáp án: A\nLời giải: Thay x = −1, y = 4 vào cả hai phương trình; chỉ hệ { 2x − 2y = −10 ; 3x − 2y = −11 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = 2 ; x + y = −1 } là\nĐiểm: 0,25\nA. (2; −3)\nB. (−3; 2)\nC. (2; 1)\nD. (−1; 2)\nĐáp án: A\nLời giải: Thế x = 2 vào phương trình thứ hai: 2 + y = −1 ⇒ y = −3.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 12 ; x − y = 6 } là\nĐiểm: 0,25\nA. (3; 9)\nB. (9; 3)\nC. (−9; 3)\nD. (9; −3)\nĐáp án: B\nLời giải: Cộng từng vế: 2x = 18 nên x = 9; suy ra y = 12 − 9 = 3.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 2x + y = 7 ; −2x − y = 1 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. trừ từng vế hai phương trình\nB. chia hai vế phương trình thứ hai cho y\nC. cộng từng vế hai phương trình\nD. nhân hai vế phương trình thứ nhất với 2\nĐáp án: C\nLời giải: Hệ số của x ở hai phương trình đối nhau (2 và −2) nên cộng từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { 3x + 2y = 3 ; x − 2y = −7 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (−1; 3) là nghiệm của phương trình thứ nhất\nc) Cặp số (−1; 3) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là 1\nĐáp án: Đ Đ Đ Đ\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (−1; 3) vào phương trình thứ nhất được 3. (−1; 3) thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 1.\n\nCâu 14 [ĐS-TH] Cho phương trình 4x + 2y = 18.\na) Cặp số (3; 3) là một nghiệm của phương trình\nb) Cặp số (5; 7) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = 7 thì y = 11\nĐáp án: Đ S Đ S\nLời giải: Thay từng cặp số vào vế trái rồi so với 18: (3; 3) cho 18; (5; 7) cho 34; x = 7 thì 2y = −10 nên y = −5. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x − 2y = −9 ; 4x + y = 0 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = 0 − 4x\nb) Thế vào phương trình thứ nhất ta được 9x = 9\nc) Hệ có nghiệm là (−1; 4)\nd) Hệ phương trình vô nghiệm\nĐáp án: Đ S Đ S\nLời giải: Từ phương trình thứ hai: y = 0 − 4x. Thế vào phương trình thứ nhất: x − 2(0 − 4x) = −9 ⇔ 9x = −9 ⇔ x = −1; y = 4. Hệ có nghiệm duy nhất (−1; 4).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { x + 3y = −10 ; 4x − 3y = 5 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 5x = −15\nb) x = 0\nc) y = 3\nd) Hệ có nghiệm duy nhất\nĐáp án: S S S Đ\nLời giải: Cộng từng vế: 5x = −5 nên x = −1. Thay vào phương trình thứ nhất: 3y = −9 nên y = −3. Nghiệm duy nhất (−1; −3).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một bó rau muống là 10.000 đồng, một bó rau nhút là 4.000 đồng. Một bạn mua tất cả 6 sản phẩm gồm bó rau muống và bó rau nhút, trả 42.000 đồng. Hỏi bạn đó mua bao nhiêu bó rau muống?\nĐiểm: 0,5\nĐáp án: 3\nLời giải: Gọi số bó rau muống là x, số bó rau nhút là y. Ta có hệ { x + y = 6 ; 10x + 4y = 42 } (đơn vị nghìn đồng). Giải được x = 3, y = 3.\n\nCâu 18 [TLN-VD] Một chiếc xuồng máy chở tổng cộng 48 bao lúa gồm hai loại: loại 40 kg và loại 20 kg, tổng khối lượng 1340 kg. Hỏi có bao nhiêu bao lúa loại 40 kg?\nĐiểm: 0,5\nĐáp án: 19\nLời giải: Gọi số bao lúa loại 40 kg là x, loại 20 kg là y. Hệ { x + y = 48 ; 40x + 20y = 1340 } ⇒ x = 19, y = 29.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 20 km hết 1 giờ và ngược dòng cũng 20 km hết 2 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 15\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 20 ; x − y = 10 } ⇒ x = 15, y = 5.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = −1 ; bx − ay = −7 } có nghiệm (−1; 2). Tính a + b.\nĐiểm: 0,5\nĐáp án: 4\nLời giải: Thay x = −1, y = 2 được hệ ẩn a, b: { −a + 2b = −1 ; −2a − b = −7 } ⇒ a = 3, b = 1; a + b = 4.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(−1; −1) và B(4; −6). Tính a + b.\nĐiểm: 0,5\nĐáp án: −3\nLời giải: Thay tọa độ A, B: hệ { −a + b = −1 ; 4a + b = −6 }. Trừ từng vế: 5a = −5 ⇒ a = −1, b = −2; a + b = −3.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 22 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 15%, thửa thứ hai tăng 10% nên thu hoạch được 24,8 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 12\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 22 ; 1,15x + 1,1y = 24,8 } ⇒ x = 12, y = 10.\n\n=== ĐỀ 10 ===\nCâu 1 [TN-NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. 2x^2 + y = 9\nB. 0x + 0y = 9\nC. 2x + y = 9\nD. 2x + y^2 = 9\nĐáp án: C\nLời giải: Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Chỉ 2x + y = 9 có dạng này.\n\nCâu 2 [TN-NB] Phương trình 5x + 3y = 9 có dạng ax + by = c với các hệ số là\nĐiểm: 0,25\nA. a = 5; b = 3; c = −9\nB. a = 3; b = 5; c = 9\nC. a = 5; b = 3; c = 9\nD. a = 5; b = −3; c = 9\nĐáp án: C\nLời giải: Đối chiếu với ax + by = c (giữ nguyên dấu của từng hệ số): a = 5, b = 3, c = 9.\n\nCâu 3 [TN-NB] Cặp số nào sau đây là nghiệm của phương trình 3x + y = −3?\nĐiểm: 0,25\nA. (1; −3)\nB. (−3; 0)\nC. (0; −3)\nD. (0; 2)\nĐáp án: C\nLời giải: Thay x = 0, y = −3: 3·0 + 1·(−3) = −3. Vậy (0; −3) là nghiệm.\n\nCâu 4 [TN-NB] Trong mặt phẳng tọa độ Oxy, đường thẳng biểu diễn tập nghiệm của phương trình −x + 2y = 2 đi qua điểm nào sau đây?\nĐiểm: 0,25\nA. M(−3; 0)\nB. M(2; 0)\nC. M(0; −2)\nD. M(−2; 0)\nĐáp án: D\nLời giải: Điểm M(x; y) thuộc đường thẳng khi (x; y) là nghiệm của phương trình. Thay x = −2, y = 0 được 2 = 2.\n\nCâu 5 [TN-NB] Tập nghiệm của phương trình 0x + 3y = 9 được biểu diễn bởi đường thẳng\nĐiểm: 0,25\nA. x = 3\nB. y = 3\nC. x = 9\nD. y = 9\nĐáp án: B\nLời giải: 0x + 3y = 9 ⇔ y = 3 với mọi x: đường thẳng y = 3 song song (hoặc trùng) với trục Ox.\n\nCâu 6 [TN-NB] Cho phương trình 4x + y = 7. Với x = −1 thì giá trị của y là\nĐiểm: 0,25\nA. 12\nB. −11\nC. 3\nD. 11\nĐáp án: D\nLời giải: Thay x = −1: 4·(−1) + y = 7 ⇒ y = 7 − (−4) = 11.\n\nCâu 7 [TN-NB] Từ phương trình 2x + y = 10, biểu thị y theo x ta được\nĐiểm: 0,25\nA. x = 10 − 2y\nB. y = 2x − 10\nC. y = 10 + 2x\nD. y = 10 − 2x\nĐáp án: D\nLời giải: Chuyển 2x sang vế phải và đổi dấu: y = 10 − 2x.\n\nCâu 8 [TN-NB] Hệ phương trình nào sau đây là hệ hai phương trình bậc nhất hai ẩn?\nĐiểm: 0,25\nA. { x + 2y = 3 ; 2xy − y = 6 }\nB. { x + 2y = 3 ; 0x + 0y = 6 }\nC. { x^2 + 2y = 3 ; 2x − y = 6 }\nD. { x + 2y = 3 ; 2x − y = 6 }\nĐáp án: D\nLời giải: Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình dạng ax + by = c (a, b không đồng thời bằng 0). Các hệ còn lại có x^2, xy hoặc 0x + 0y.\n\nCâu 9 [TN-NB] Cặp số (−1; 3) là nghiệm của hệ phương trình nào sau đây?\nĐiểm: 0,25\nA. { 2x − 2y = −8 ; x + 3y = 9 }\nB. { 2x − 2y = −8 ; 3x − 2y = −9 }\nC. { x + 2y = 5 ; x − 2y = −5 }\nD. { 2x + y = 1 ; 2x − 2y = −10 }\nĐáp án: B\nLời giải: Thay x = −1, y = 3 vào cả hai phương trình; chỉ hệ { 2x − 2y = −8 ; 3x − 2y = −9 } thỏa mãn cả hai.\n\nCâu 10 [TN-NB] Nghiệm của hệ phương trình { x = −2 ; x + y = 6 } là\nĐiểm: 0,25\nA. (6; −2)\nB. (8; −2)\nC. (−2; 8)\nD. (−2; 4)\nĐáp án: C\nLời giải: Thế x = −2 vào phương trình thứ hai: −2 + y = 6 ⇒ y = 8.\n\nCâu 11 [TN-NB] Nghiệm của hệ phương trình { x + y = 8 ; x − y = 10 } là\nĐiểm: 0,25\nA. (−9; −1)\nB. (9; −1)\nC. (−1; 9)\nD. (9; 1)\nĐáp án: B\nLời giải: Cộng từng vế: 2x = 18 nên x = 9; suy ra y = 8 − 9 = −1.\n\nCâu 12 [TN-NB] Giải hệ phương trình { 5x + 3y = 7 ; 5x − y = 5 } bằng phương pháp cộng đại số. Để khử ẩn x, ta\nĐiểm: 0,25\nA. nhân hai vế phương trình thứ nhất với 2\nB. chia hai vế phương trình thứ hai cho y\nC. cộng từng vế hai phương trình\nD. trừ từng vế hai phương trình\nĐáp án: D\nLời giải: Hệ số của x ở hai phương trình bằng nhau (5) nên trừ từng vế để khử x.\n\nCâu 13 [ĐS-NB] Cho hệ phương trình { 3x + 2y = −7 ; x + y = −3 }.\na) Đây là hệ hai phương trình bậc nhất hai ẩn\nb) Cặp số (0; −2) là nghiệm của phương trình thứ nhất\nc) Cặp số (−1; −2) là nghiệm của hệ phương trình\nd) Hệ số của x trong phương trình thứ hai là 1\nĐáp án: Đ S Đ Đ\nLời giải: Hai phương trình đều có dạng ax + by = c. Thay (0; −2) vào phương trình thứ nhất được −4. (−1; −2) thỏa mãn cả hai phương trình. Hệ số của x trong phương trình thứ hai là 1.\n\nCâu 14 [ĐS-TH] Cho phương trình 4x − y = 4.\na) Cặp số (1; 1) là một nghiệm của phương trình\nb) Cặp số (0; 4) là một nghiệm của phương trình\nc) Phương trình có vô số nghiệm\nd) Nếu x = −1 thì y = 8\nĐáp án: S S Đ S\nLời giải: Thay từng cặp số vào vế trái rồi so với 4: (1; 1) cho 3; (0; 4) cho −4; x = −1 thì −1y = 8 nên y = −8. Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.\n\nCâu 15 [ĐS-TH] Giải hệ phương trình { x + 2y = 2 ; 3x + y = 6 } bằng phương pháp thế.\na) Từ phương trình thứ hai suy ra y = 3x − 6\nb) Thế vào phương trình thứ nhất ta được −5x = 10\nc) Hệ có nghiệm là (0; 2)\nd) Hệ phương trình vô nghiệm\nĐáp án: S S S S\nLời giải: Từ phương trình thứ hai: y = 6 − 3x. Thế vào phương trình thứ nhất: x + 2(6 − 3x) = 2 ⇔ −5x = −10 ⇔ x = 2; y = 0. Hệ có nghiệm duy nhất (2; 0).\n\nCâu 16 [ĐS-TH] Giải hệ phương trình { x + 2y = −3 ; 3x − 2y = 15 } bằng phương pháp cộng đại số.\na) Cộng từng vế hai phương trình ta được 4x = 12\nb) x = 3\nc) y = 3\nd) Hệ có nghiệm duy nhất\nĐáp án: Đ Đ S Đ\nLời giải: Cộng từng vế: 4x = 12 nên x = 3. Thay vào phương trình thứ nhất: 2y = −6 nên y = −3. Nghiệm duy nhất (3; −3).\n\nCâu 17 [TLN-VD] Ở chợ quê, giá một bó rau muống là 8.000 đồng, một bó rau nhút là 5.000 đồng. Một bạn mua tất cả 14 sản phẩm gồm bó rau muống và bó rau nhút, trả 91.000 đồng. Hỏi bạn đó mua bao nhiêu bó rau muống?\nĐiểm: 0,5\nĐáp án: 7\nLời giải: Gọi số bó rau muống là x, số bó rau nhút là y. Ta có hệ { x + y = 14 ; 8x + 5y = 91 } (đơn vị nghìn đồng). Giải được x = 7, y = 7.\n\nCâu 18 [TLN-VD] Một chiếc ghe chở tổng cộng 31 bao gạo gồm hai loại: loại 50 kg và loại 25 kg, tổng khối lượng 950 kg. Hỏi có bao nhiêu bao gạo loại 50 kg?\nĐiểm: 0,5\nĐáp án: 7\nLời giải: Gọi số bao gạo loại 50 kg là x, loại 25 kg là y. Hệ { x + y = 31 ; 50x + 25y = 950 } ⇒ x = 7, y = 24.\n\nCâu 19 [TLN-VD] Một chiếc xuồng máy chạy trên kênh, xuôi dòng 20 km hết 1 giờ và ngược dòng cũng 20 km hết 2 giờ. Biết vận tốc riêng của xuồng và vận tốc dòng nước không đổi. Tính vận tốc riêng của xuồng (km/h).\nĐiểm: 0,5\nĐáp án: 15\nLời giải: Gọi vận tốc riêng là x, vận tốc dòng nước là y (km/h). Hệ { x + y = 20 ; x − y = 10 } ⇒ x = 15, y = 5.\n\nCâu 20 [TLN-VD] Biết hệ phương trình { ax + by = 1 ; bx − ay = −3 } có nghiệm (−1; −1). Tính a + b.\nĐiểm: 0,5\nĐáp án: −1\nLời giải: Thay x = −1, y = −1 được hệ ẩn a, b: { −a − b = 1 ; a − b = −3 } ⇒ a = −2, b = 1; a + b = −1.\n\nCâu 21 [TLN-VD] Tìm a, b để đường thẳng y = ax + b đi qua hai điểm A(−3; 12) và B(3; −6). Tính a + b.\nĐiểm: 0,5\nĐáp án: 0\nLời giải: Thay tọa độ A, B: hệ { −3a + b = 12 ; 3a + b = −6 }. Trừ từng vế: 6a = −18 ⇒ a = −3, b = 3; a + b = 0.\n\nCâu 22 [TLN-VD] Năm ngoái, hai thửa ruộng của một gia đình thu hoạch được tổng cộng 20 tấn lúa. Năm nay, nhờ dùng giống mới, thửa thứ nhất tăng 15%, thửa thứ hai tăng 20% nên thu hoạch được 23,6 tấn lúa. Hỏi năm ngoái thửa ruộng thứ nhất thu hoạch được bao nhiêu tấn lúa?\nĐiểm: 0,5\nĐáp án: 8\nLời giải: Gọi năm ngoái thửa thứ nhất thu x tấn, thửa thứ hai thu y tấn. Hệ { x + y = 20 ; 1,15x + 1,2y = 23,6 } ⇒ x = 8, y = 12.\n";
+
+/* ---------- tiện ích ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const so = (x, k = 2) => { const m = Math.pow(10, k); return (Math.round(x * m) / m).toString().replace('.', ','); };
+function luu(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ bao('Trình duyệt không cho lưu — hãy Sao lưu ra file'); return false; } }
+function doc(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function bao(t){ const e = $('#toast'); e.textContent = t; e.classList.add('hien'); clearTimeout(bao.h); bao.h = setTimeout(() => e.classList.remove('hien'), 2600); }
+function fnv(s){ let h = 0x811c9dc5; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function gio(t){ const d = new Date(t); const p = n => String(n).padStart(2, '0'); return p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+function phut(s){ s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ' ph ' + String(s % 60).padStart(2, '0') + ' gi'; }
+function mauDiem(d){ return d >= 8 ? '#16a34a' : d >= 6.5 ? '#0d9488' : d >= 5 ? '#d97706' : '#dc2626'; }
+function khongDau(s){ return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D'); }
+function tenFile(s){ return khongDau(s).replace(/[^A-Za-z0-9 _-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'de'; }
+
+/* viết toán gọn: x^2, √(x), \frac{a}{b} … */
+function toan(s){
+  let t = esc(s).replace(/\$/g, '');
+  const map = {'\\cdot':'·','\\times':'×','\\div':':','\\leq':'≤','\\le':'≤','\\geq':'≥','\\ge':'≥','\\neq':'≠','\\ne':'≠','\\pi':'π','\\circ':'°','\\angle':'∠','\\Delta':'Δ','\\notin':'∉','\\infty':'∞','\\in':'∈','\\subset':'⊂','\\pm':'±','\\approx':'≈','\\alpha':'α','\\beta':'β','\\left':'','\\right':'','\\mathbb{N}':'ℕ','\\mathbb{Z}':'ℤ','\\mathbb{Q}':'ℚ','\\mathbb{R}':'ℝ','\\{':'{','\\}':'}','\\%':'%','\\,':' ','\\;':' '};
+  Object.keys(map).sort((a, b) => b.length - a.length).forEach(k => { t = t.split(k).join(map[k]); });
+  for(let i = 0; i < 3; i++){
+    t = t.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '<span class="ps"><span>$1</span><span>$2</span></span>');
+    t = t.replace(/\\sqrt\{([^{}]*)\}/g, '√<span class="can">$1</span>');
+  }
+  t = t.replace(/\^\{([^{}]*)\}/g, '<sup>$1</sup>').replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\^(-?[0-9a-zA-Z]+)/g, '<sup>$1</sup>');
+  t = t.replace(/_\{([^{}]*)\}/g, '<sub>$1</sub>').replace(/√\(([^()]*)\)/g, '√<span class="can">$1</span>');
+  return t.replace(/\n/g, '<br>');
+}
+
+/* ---------- âm thanh, pháo giấy ---------- */
+let AC = null;
+function am(loai){
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const ds = loai === 'dung' ? [[660, 0], [990, .09]] : loai === 'xong' ? [[523, 0], [659, .1], [784, .2], [1047, .3]] : [[220, 0], [180, .12]];
+    ds.forEach(([f, t]) => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = loai === 'sai' ? 'sawtooth' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, AC.currentTime + t); g.gain.exponentialRampToValueAtTime(.18, AC.currentTime + t + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + t + .22);
+      o.connect(g).connect(AC.destination); o.start(AC.currentTime + t); o.stop(AC.currentTime + t + .25);
+    });
+  }catch(e){}
+}
+function phao(nhieu){
+  const cv = $('#phao'), c = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const mau = ['#6366f1','#f97316','#16a34a','#c026d3','#facc15','#0ea5e9'];
+  const ht = Array.from({length: nhieu || 120}, () => ({x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 4, r: Math.random() * 6 + 4, m: mau[Math.floor(Math.random() * mau.length)], q: Math.random() * 6}));
+  let n = 0;
+  (function ve(){
+    c.clearRect(0, 0, cv.width, cv.height);
+    ht.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.q += .2; c.save(); c.translate(p.x, p.y); c.rotate(p.q); c.fillStyle = p.m; c.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); c.restore(); });
+    if(++n < 110) requestAnimationFrame(ve); else c.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+/* ---------- mã hoá đề / kết quả (không gửi đi đâu) ---------- */
+function b64u(u){ let s = ''; for(let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64u(s){ s = s.replace(/-/g, '+').replace(/_/g, '/'); while(s.length % 4) s += '='; const b = atob(s), u = new Uint8Array(b.length); for(let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+async function nen(obj){
+  const u = new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){
+    try{ const out = await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'Z' + b64u(new Uint8Array(out)); }catch(e){}
+  }
+  return 'J' + b64u(u);
+}
+async function giaiNen(s){
+  const u = unb64u(s.slice(1));
+  if(s[0] === 'Z'){
+    if(!window.DecompressionStream) throw new Error('Trình duyệt cũ — hãy cập nhật Chrome/Edge/Safari');
+    const out = await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+    return JSON.parse(new TextDecoder().decode(out));
+  }
+  return JSON.parse(new TextDecoder().decode(u));
+}
+async function maDe(de){ return 'TVN-' + await nen({v:1, id:de.id, ten:de.ten, lop:de.lop, tg:de.tg, cau:de.cau}); }
+async function docMaDe(s){
+  const m = String(s).match(/TVN-[ZJ][A-Za-z0-9_-]+/);
+  if(!m) throw new Error('Chưa thấy mã đề (bắt đầu bằng TVN-)');
+  const de = await giaiNen(m[0].slice(4));
+  if(!de || !Array.isArray(de.cau)) throw new Error('Mã đề bị hỏng — xin thầy cô gửi lại');
+  return de;
+}
+function maKQ(kq){ const o = Object.assign({}, kq); o.c = fnv(JSON.stringify(kq) + '|tvn'); return 'KQ-J' + b64u(new TextEncoder().encode(JSON.stringify(o))); }
+function docMaKQ(s){
+  const o = JSON.parse(new TextDecoder().decode(unb64u(s.slice(4))));
+  const c = o.c; delete o.c;
+  o.hong = c !== fnv(JSON.stringify(o) + '|tvn');
+  return o;
+}
+
+/* ---------- đọc đề dán vào ---------- */
+function phanTichDe(txt){
+  const de = {v:1, ten:'', lop:'', tg:30, cau:[]}, loi = [], canh = [];
+  let cur = null, vung = 'de', soDe = 1, lechSo = 0, moDe = false, soTruoc = 0, coTieuDeDe = false;
+  const reCau = /^Câu\s*(\d+)\s*[.:)]?\s*\[([^\]]+)\]\s*[.:]?\s*(.*)$/i;
+  const daxong = () => { if(cur) de.cau.push(cur); };
+  for(const raw of String(txt).replace(/\r/g, '').split('\n')){
+    const l = raw.replace(/\*\*|__/g, '').replace(/^\s*(#+|>)\s*/, '').trim().normalize('NFC');
+    if(!l) continue;
+    let m;
+    if(!cur){
+      if((m = l.match(/^(TIÊU ĐỀ|TÊN ĐỀ)\s*:\s*(.+)$/i))){ de.ten = m[2].trim(); continue; }
+      if((m = l.match(/^LỚP\s*:\s*(\d+)/i))){ de.lop = m[1]; continue; }
+      if((m = l.match(/^THỜI GIAN\s*:\s*(\d+)/i))){ de.tg = +m[1]; continue; }
+    }
+    if(/^[=\-*\s]*(ĐỀ|MÃ ĐỀ)\s*(SỐ\s*)?\d+\s*[=\-*:\s]*$/i.test(l)){
+      daxong(); cur = null; if(coTieuDeDe || de.cau.length) soDe++; coTieuDeDe = true; moDe = true; continue;
+    }
+    if((m = l.match(reCau))){
+      daxong();
+      const the = m[2].toUpperCase(), so = +m[1];
+      if(moDe){ lechSo = so - 1; moDe = false; }
+      else if(!coTieuDeDe && soTruoc && so <= soTruoc){ soDe++; lechSo = so - 1; }
+      soTruoc = so;
+      cur = {so:so, vt:so - lechSo, deSo:soDe, loai:null, muc:null, diem:1, de:m[3] || '', lc:[], y:[], da:null, lg:''};
+      cur.loai = /TLN|TRẢ LỜI|NGẮN/.test(the) ? 'TLN' : /ĐS|DS|ĐÚNG|Đ\/S/.test(the) ? 'DS' : /TN|TRẮC/.test(the) ? 'TN' : null;
+      cur.muc = /VD|VẬN/.test(the) ? 'VD' : /NB|NHẬN|BIẾT/.test(the) ? 'NB' : /TH|HIỂU/.test(the) ? 'TH' : null;
+      const md = the.match(/(\d+(?:[.,]\d+)?)\s*(ĐIỂM|Đ)/); if(md) cur.diem = +md[1].replace(',', '.');
+      const dm = cur.de.match(/^\(\s*(\d+(?:[.,]\d+)?)\s*(điểm|đ)\s*\)\s*/i); if(dm){ cur.diem = +dm[1].replace(',', '.'); cur.de = cur.de.slice(dm[0].length); }
+      vung = 'de'; continue;
+    }
+    if(!cur) continue;
+    if((m = l.match(/^Đáp án\s*(?:đúng)?\s*[:：]?\s*(.*)$/i))){ cur.daTho = m[1]; vung = 'da'; continue; }
+    if((m = l.match(/^(Lời giải|Hướng dẫn( giải)?|Giải)\s*[:：]\s*(.*)$/i))){ cur.lg = m[3]; vung = 'lg'; continue; }
+    if((m = l.match(/^Điểm\s*[:：]\s*([\d.,]+)/i))){ cur.diem = +m[1].replace(',', '.'); continue; }
+    if(vung === 'lg'){ cur.lg += '\n' + l; continue; }
+    if(vung === 'da'){ cur.daTho += ' ' + l; continue; }
+    if(cur.loai === 'TN' && (m = l.match(/^([A-D])\s*[.)]\s*(.*)$/))){ cur.lc['ABCD'.indexOf(m[1])] = m[2]; vung = 'pa'; continue; }
+    if(cur.loai === 'DS' && (m = l.match(/^([a-d])\s*[).]\s*(.*)$/))){ cur.y['abcd'.indexOf(m[1])] = m[2]; vung = 'pa'; continue; }
+    if(vung === 'pa'){
+      if(cur.loai === 'TN' && cur.lc.length) cur.lc[cur.lc.length - 1] += '\n' + l;
+      else if(cur.loai === 'DS' && cur.y.length) cur.y[cur.y.length - 1] += '\n' + l;
+      continue;
+    }
+    cur.de += (cur.de ? '\n' : '') + l;
+  }
+  daxong();
+  const nhieuDe = de.cau.some(c => c.deSo > 1);
+  de.cau.forEach((c, i) => {
+    const ten = (nhieuDe ? 'Đề ' + c.deSo + ' – ' : '') + 'Câu ' + c.vt;
+    if(!c.loai) loi.push(ten + ': thiếu nhãn dạng câu [TN], [ĐS] hoặc [TLN]');
+    if(!c.muc) loi.push(ten + ': thiếu nhãn mức [NB], [TH] hoặc [VD]');
+    if(!c.de.trim()) loi.push(ten + ': chưa có nội dung câu hỏi');
+    const v = (c.daTho || '').trim();
+    if(c.loai === 'TN'){
+      if([0,1,2,3].some(k => !c.lc[k])) loi.push(ten + ': cần đủ 4 phương án A, B, C, D');
+      const k = v.match(/[A-D]/i); c.da = k ? k[0].toUpperCase() : null;
+      if(!c.da) loi.push(ten + ': thiếu đáp án (A, B, C hoặc D)');
+    }else if(c.loai === 'DS'){
+      if([0,1,2,3].some(k => !c.y[k])) loi.push(ten + ': cần đủ 4 ý a), b), c), d)');
+      const tk = v.replace(/\b[a-d]\s*[)\-:.=]/g, ' ').match(/Đúng|Sai|Đ|S|D|T|F/gi) || [];
+      c.da = tk.map(x => /^(S|Sai|F)$/i.test(x) ? 0 : 1);
+      if(c.da.length !== 4){ loi.push(ten + ': đáp án Đúng – Sai cần đủ 4 ý (VD: Đ S Đ S)'); c.da = null; }
+    }else if(c.loai === 'TLN'){
+      c.da = v.replace(/\.$/, '').trim();
+      if(!c.da) loi.push(ten + ': thiếu đáp án trả lời ngắn');
+    }
+    if(!c.lg) canh.push(ten + ': chưa có lời giải — HS sẽ chỉ thấy đáp án');
+    delete c.daTho;
+    c.lc = c.lc.slice(0, 4); c.y = c.y.slice(0, 4);
+  });
+  if(!de.cau.length) loi.push('Chưa đọc được câu nào. Mỗi câu bắt đầu bằng: Câu 1 [TN-NB] …');
+  const vtr = viTri(de);
+  vtr.forEach(x => {
+    const g = de.cau[x.ds[0]];
+    if(x.ds.some(i => de.cau[i].loai !== g.loai || de.cau[i].muc !== g.muc || de.cau[i].diem !== g.diem))
+      canh.push('Câu ' + x.vt + ': các đề không cùng dạng/mức/điểm — trộn đề sẽ lệch cấu trúc');
+  });
+  const nde = soDeCua(de);
+  if(de.cau.length && nde < 10) canh.push('Ngân hàng mới có ' + nde + ' đề — nên có ít nhất 10 đề để mỗi lần học sinh vào làm là một đề khác');
+  const t = tongMuc(de);
+  if(de.cau.length && Math.abs(t.tong - 10) > 1e-9) canh.push('Tổng điểm các câu là ' + so(t.tong) + ' — app tự quy về thang 10');
+  if(de.cau.length && (Math.abs(t.NB / t.tong * 10 - 4) > .01 || Math.abs(t.TH / t.tong * 10 - 3) > .01 || Math.abs(t.VD / t.tong * 10 - 3) > .01))
+    canh.push('Cấu trúc đang là ' + so(t.NB / t.tong * 10) + ' NB · ' + so(t.TH / t.tong * 10) + ' TH · ' + so(t.VD / t.tong * 10) + ' VD (chuẩn 4 · 3 · 3)');
+  if(!de.ten) de.ten = 'Bài tập về nhà ' + gio(Date.now());
+  return {de, loi, canh};
+}
+/* ngân hàng: mỗi vị trí câu (1–10) có nhiều phương án lấy từ các đề */
+function viTri(de){
+  const m = {};
+  de.cau.forEach((c, i) => { if(c.vt == null) c.vt = i + 1; (m[c.vt] = m[c.vt] || []).push(i); });
+  return Object.keys(m).map(Number).sort((a, b) => a - b).map(v => ({vt:v, ds:m[v]}));
+}
+const daiDienP = de => viTri(de).map(x => x.ds[0]);
+const daiDien = de => daiDienP(de).map(i => de.cau[i]);
+function soDeCua(de){ const v = viTri(de); return v.length ? Math.min(...v.map(x => x.ds.length)) : 0; }
+function xao(a, rnd){ for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function tronDe(de, rnd){
+  rnd = rnd || Math.random;
+  const p = viTri(de).map(x => x.ds[Math.floor(rnd() * x.ds.length)]);
+  return {p, hv: p.map(i => de.cau[i].loai === 'TN' ? xao([0, 1, 2, 3], rnd) : null)};
+}
+function tongMuc(de){
+  const t = {NB:0, TH:0, VD:0, tong:0, TN:0, DS:0, TLN:0};
+  daiDien(de).forEach(c => { if(c.muc) t[c.muc] += c.diem; if(c.loai) t[c.loai]++; t.tong += c.diem; });
+  return t;
+}
+
+/* ---------- chấm ---------- */
+function chuanSo(s){
+  s = String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, '').replace(/[−–]/g, '-');
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');
+  return s.replace(',', '.');
+}
+function giaTri(s){
+  const m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if(m && +m[2] !== 0) return +m[1] / +m[2];
+  return s !== '' && !isNaN(Number(s)) ? Number(s) : null;
+}
+function khopTLN(tl, da){
+  let a = chuanSo(tl); if(!a) return false;
+  return String(da).split(/[;|]|\bhoặc\b/).some(x => {
+    const b = chuanSo(x); if(!b) return false;
+    if(a === b) return true;
+    const vb = giaTri(b); if(vb === null) return false;
+    const va = giaTri(a.replace(/[^\d.,\-\/]+$/, ''));
+    return va !== null && Math.abs(va - vb) < 1e-9;
+  });
+}
+function chamCau(c, tl){
+  if(c.loai === 'TN') return {f: tl === c.da ? 1 : 0};
+  if(c.loai === 'DS'){ let k = 0; for(let i = 0; i < 4; i++) if(tl && tl[i] === c.da[i]) k++; return {f: THANG_DS[k], k}; }
+  return {f: khopTLN(tl, c.da) ? 1 : 0};
+}
+function chamBai(de, tls, p){
+  const r = {tho:0, toi:0, muc:{NB:[0,0], TH:[0,0], VD:[0,0]}, cau:[]};
+  (p || daiDienP(de)).map(i => de.cau[i]).forEach((c, i) => {
+    const k = chamCau(c, tls[i]); r.cau.push(k);
+    r.tho += k.f * c.diem; r.toi += c.diem;
+    if(c.muc){ r.muc[c.muc][0] += k.f * c.diem; r.muc[c.muc][1] += c.diem; }
+  });
+  r.diem = r.toi ? Math.round(r.tho / r.toi * 1000) / 100 : 0;
+  ['NB','TH','VD'].forEach(m => { r[m] = r.toi ? Math.round(r.muc[m][0] / r.toi * 1000) / 100 : 0; });
+  return r;
+}
+const daTraLoi = (c, tl) => c.loai === 'DS' ? Array.isArray(tl) && tl.every(x => x === 0 || x === 1) : c.loai === 'TN' ? !!tl : String(tl || '').trim() !== '';
+
+/* ---------- trạng thái ---------- */
+const S = {
+  man:'trang-chu', thamSo:{}, mau:false, cheDoHS:false,
+  ai:{lop:'9', chuong:0, bai:[], khung:'C', tg:45, que:true, them:'', soDe:10},
+  soan:{txt:'', kq:null},
+  deChon:null,           // id đề đang giao / xem điểm
+  hs:{de:null, ma:'', lop:'', tl:[], cau:0, bd:0, xong:null, luyen:null, kiem:{}},
+  chinhSach:'dau'
+};
+const kho = () => doc('tvn_kho', []);
+const luuKho = ds => luu('tvn_kho', ds);
+const layDe = id => kho().find(d => d.id === id) || (S.mau && id === 'mau' ? deMau() : null);
+const kqCua = id => (S.mau && id === 'mau') ? kqMau() : doc('tvn_kq_' + id, []);
+const ID_MAU = 'T9C1-NH10';   // ngân hàng mẫu Toán 9 – Chương I: cùng mã ở link học sinh và máy thầy cô
+function nganHangMau(){ const d = phanTichDe(DE_MAU).de; d.id = ID_MAU; d.tao = Date.now(); return d; }
+function deMau(){ if(!deMau.c){ deMau.c = phanTichDe(DE_MAU).de; deMau.c.id = 'mau'; } return deMau.c; }
+
+/* ---------- dữ liệu thử cho chế độ chụp ---------- */
+function ngauNhien(h){ let s = h; return () => { s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909); s ^= s >>> 16; return (s >>> 0) / 4294967296; }; }
+function kqMau(){
+  if(kqMau.c) return kqMau.c;
+  const de = deMau(), r = ngauNhien(2026), ds = [];
+  for(let i = 1; i <= 36; i++){
+    const {p: pp} = tronDe(de, r);
+    const nl = .35 + r() * .6, tl = pp.map(j => de.cau[j]).map(c => {
+      const p = Math.min(.97, nl + (c.muc === 'NB' ? .2 : c.muc === 'VD' ? -.22 : 0));
+      if(c.loai === 'TN') return r() < p ? c.da : 'ABCD'.replace(c.da, '')[Math.floor(r() * 3)];
+      if(c.loai === 'DS') return c.da.map(x => r() < p + .1 ? x : 1 - x);
+      return r() < p ? c.da : String(Number(c.da) + Math.floor(r() * 9) + 1);
+    });
+    ds.push({d:'mau', h:'HS' + String(i).padStart(2, '0'), l:'9B4', p:pp, s:Math.round(600 + r() * 1300), n:Date.UTC(2026, 9, 26, 12) + i * 431000, a:tl, lan:1 + (r() < .3 ? 1 : 0)});
+  }
+  return (kqMau.c = ds);
+}
+
+/* ---------- hình vẽ SVG ---------- */
+function svgCu(w){ // linh vật: cú Toán
+  return `<svg class="nhay" width="${w}" height="${w * 1.1}" viewBox="0 0 100 110"><ellipse cx="50" cy="104" rx="30" ry="5" fill="#312e8122"/>
+  <path d="M18 60c0-26 14-44 32-44s32 18 32 44-14 40-32 40-32-14-32-40z" fill="url(#gChinh)"/>
+  <path d="M30 70c0-12 9-20 20-20s20 8 20 20-9 24-20 24-20-12-20-24z" fill="#ede9fe"/>
+  <path d="M18 30l10 10M82 30l-10 10" stroke="#4338ca" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="37" cy="44" r="12" fill="#fff"/><circle cx="63" cy="44" r="12" fill="#fff"/>
+  <circle cx="39" cy="45" r="6" fill="#1e1b4b"/><circle cx="61" cy="45" r="6" fill="#1e1b4b"/><circle cx="41" cy="43" r="2" fill="#fff"/><circle cx="63" cy="43" r="2" fill="#fff"/>
+  <path d="M45 55l5 7 5-7z" fill="#f97316"/>
+  <path d="M26 14l24-10 24 10-24 10z" fill="#1e1b4b"/><path d="M66 18v12" stroke="#f97316" stroke-width="3"/><circle cx="66" cy="31" r="3" fill="#f97316"/>
+  <text x="50" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#4338ca">10</text></svg>`;
+}
+function svgHero(){
+  return `<svg viewBox="0 0 520 330" width="100%" style="max-width:520px">
+  <ellipse cx="260" cy="306" rx="220" ry="16" fill="#312e8118"/>
+  <g filter="url(#fBong)"><rect x="34" y="60" width="128" height="226" rx="22" fill="#1e1b4b"/><rect x="44" y="78" width="108" height="186" rx="10" fill="#334155"/>
+  <rect x="62" y="134" width="72" height="44" rx="20" fill="#475569"/><circle cx="82" cy="156" r="7" fill="#94a3b8"/><circle cx="114" cy="150" r="4" fill="#f87171"/><circle cx="122" cy="160" r="4" fill="#94a3b8"/>
+  <text x="98" y="210" text-anchor="middle" font-size="13" fill="#cbd5e1">game, mạng…</text>
+  <path d="M60 96l76 150M136 96L60 246" stroke="#f87171" stroke-width="7" stroke-linecap="round" opacity=".9"/></g>
+  <path d="M184 172c34-30 70-30 104 0" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/><path d="M282 158l12 16-20 4z" fill="#f97316"/>
+  <g filter="url(#fBong)"><rect x="300" y="44" width="186" height="246" rx="16" fill="url(#gGiay)" stroke="#c7d2fe" stroke-width="2"/>
+  <rect x="300" y="44" width="186" height="40" rx="16" fill="url(#gChinh)"/><text x="393" y="70" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">BÀI VỀ NHÀ</text>
+  <g font-size="13" fill="#334155">
+   <rect x="316" y="100" width="18" height="18" rx="5" fill="#2563eb"/><path d="M320 109l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="342" y="104" width="120" height="9" rx="4.5" fill="#bfdbfe"/>
+   <rect x="316" y="130" width="18" height="18" rx="5" fill="#2563eb"/><path d="M320 139l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="342" y="134" width="100" height="9" rx="4.5" fill="#bfdbfe"/>
+   <rect x="316" y="160" width="18" height="18" rx="5" fill="#d97706"/><path d="M320 169l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="342" y="164" width="110" height="9" rx="4.5" fill="#fde68a"/>
+   <rect x="316" y="190" width="18" height="18" rx="5" fill="#c026d3"/><path d="M320 199l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="342" y="194" width="90" height="9" rx="4.5" fill="#f5d0fe"/></g>
+  <circle cx="440" cy="250" r="34" fill="#fff" stroke="#16a34a" stroke-width="5"/><text x="440" y="262" text-anchor="middle" font-size="32" font-weight="900" fill="#16a34a">10</text></g>
+  <g transform="translate(232,206) scale(.62)">${svgCu(100).replace('class="nhay" ', '')}</g>
+  </svg>`;
+}
+function svgVong(de, w){ // vòng ma trận 4·3·3
+  const t = tongMuc(de), R = 52, C = 2 * Math.PI * R; let off = 0, s = '';
+  ['NB','TH','VD'].forEach(m => { const p = t.tong ? t[m] / t.tong : 0; s += `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${MUC[m].mau}" stroke-width="20" stroke-dasharray="${p * C} ${C}" stroke-dashoffset="${-off * C}" transform="rotate(-90 70 70)"/>`; off += p; });
+  return `<svg width="${w}" height="${w}" viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#eef2ff" stroke-width="20"/>${s}
+  <text x="70" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#1e1b4b">${so(t.tong ? 10 : 0)}</text><text x="70" y="88" text-anchor="middle" font-size="12" fill="#5b5f86">điểm</text></svg>`;
+}
+function chuMuc(de){
+  const t = tongMuc(de);
+  return ['NB','TH','VD'].map(m => `<div class="muc-bar"><span><span class="chip ${m}">${m}</span> ${MUC[m].ten}</span><span class="ong"><i style="width:${t.tong ? t[m] / t.tong * 100 : 0}%;background:${MUC[m].mau}"></i></span><b>${so(t.tong ? t[m] / t.tong * 10 : 0)} đ</b></div>`).join('')
+    + `<div class="hang" style="margin-top:8px">${['TN','DS','TLN'].map(l => `<span class="chip loai">${l === 'TN' ? '🔘' : l === 'DS' ? '✔✘' : '✏️'} ${LOAI[l]}: ${t[l]}</span>`).join('')}</div>`;
+}
+function svgDongHo(diem){ // đồng hồ điểm 0–10
+  const p = Math.max(0, Math.min(1, diem / 10)), R = 80, L = Math.PI * R * 1.5;
+  return `<svg width="230" height="190" viewBox="0 0 230 190">
+  <path d="M${115 - R * Math.cos(Math.PI / 4)} ${110 + R * Math.sin(Math.PI / 4)} A${R} ${R} 0 1 1 ${115 + R * Math.cos(Math.PI / 4)} ${110 + R * Math.sin(Math.PI / 4)}" fill="none" stroke="#eef2ff" stroke-width="20" stroke-linecap="round"/>
+  <path d="M${115 - R * Math.cos(Math.PI / 4)} ${110 + R * Math.sin(Math.PI / 4)} A${R} ${R} 0 1 1 ${115 + R * Math.cos(Math.PI / 4)} ${110 + R * Math.sin(Math.PI / 4)}" fill="none" stroke="url(#gDiem)" stroke-width="20" stroke-linecap="round" stroke-dasharray="${p * L} ${L}"/>
+  <text x="115" y="122" text-anchor="middle" font-size="54" font-weight="900" fill="${mauDiem(diem)}">${so(diem)}</text>
+  <text x="115" y="148" text-anchor="middle" font-size="14" fill="#5b5f86">điểm / 10</text>
+  <text x="115" y="184" text-anchor="middle" font-size="24">${'⭐'.repeat(diem >= 9 ? 3 : diem >= 7 ? 2 : diem >= 5 ? 1 : 0) || '💪'}</text></svg>`;
+}
+function soCach(de){ const n = viTri(de).reduce((s, x) => s * x.ds.length, 1); if(n >= 1e12) return 'khoảng 10<sup>' + Math.round(Math.log10(n)) + '</sup>'; return n > 1e6 ? (n / 1e9 >= 1 ? Math.round(n / 1e9).toLocaleString('vi-VN') + ' tỉ' : Math.round(n / 1e6).toLocaleString('vi-VN') + ' triệu') : n.toLocaleString('vi-VN'); }
+function svgNganHang(de){ // lưới vị trí câu × số đề
+  const v = viTri(de), nmax = Math.min(20, Math.max(...v.map(x => x.ds.length))), W = 30 + v.length * 30, H = 22 + nmax * 11;
+  let s = '';
+  v.forEach((x, i) => { const c = de.cau[x.ds[0]]; s += `<text x="${30 + i * 30 + 12}" y="12" text-anchor="middle" font-size="10" fill="#5b5f86">C${x.vt}</text>`;
+    for(let k = 0; k < Math.min(nmax, x.ds.length); k++) s += `<rect x="${30 + i * 30 + 4}" y="${18 + k * 11}" width="16" height="8" rx="3" fill="${MUC[c.muc] ? MUC[c.muc].mau : '#94a3b8'}" opacity="${.45 + .55 * (k === 0)}"/>`; });
+  for(let k = 0; k < nmax; k++) if(k % 2 === 0) s += `<text x="24" y="${25 + k * 11}" text-anchor="end" font-size="9" fill="#5b5f86">Đ${k + 1}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:160px;margin-top:8px">${s}</svg>`;
+}
+function svgPhoDiem(ds){ // phổ điểm
+  const ngan = Array(10).fill(0); ds.forEach(d => ngan[Math.min(9, Math.floor(d))]++);
+  const max = Math.max(1, ...ngan), W = 520, H = 210;
+  let s = '';
+  ngan.forEach((n, i) => {
+    const h = n / max * 150, x = 30 + i * 48;
+    s += `<rect x="${x}" y="${175 - h}" width="38" height="${h}" rx="7" fill="${mauDiem(i + .5)}"/><text x="${x + 19}" y="${170 - h}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">${n || ''}</text><text x="${x + 19}" y="194" text-anchor="middle" font-size="12" fill="#5b5f86">${i}–${i + 1}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="24" y1="175" x2="512" y2="175" stroke="#c7d2fe"/>${s}<text x="512" y="208" text-anchor="end" font-size="11" fill="#5b5f86">khoảng điểm</text></svg>`;
+}
+function svgTungCau(de, tiLe){
+  const W = 520, H = 220, dd = daiDien(de); let s = '';
+  dd.forEach((c, i) => {
+    const p = tiLe[i] || 0, h = p * 150, w = Math.min(40, 470 / dd.length - 8), x = 34 + i * (470 / dd.length);
+    s += `<rect x="${x}" y="25" width="${w}" height="150" rx="7" fill="#eef2ff"/><rect x="${x}" y="${175 - h}" width="${w}" height="${h}" rx="7" fill="${MUC[c.muc] ? MUC[c.muc].mau : '#64748b'}" opacity="${p < .5 ? 1 : .8}"/>
+    <text x="${x + w / 2}" y="${168 - h}" text-anchor="middle" font-size="${dd.length > 12 ? 7.5 : 12}" font-weight="700" fill="${p < .5 ? '#dc2626' : '#1e1b4b'}">${Math.round(p * 100)}%</text>
+    <text x="${x + w / 2}" y="194" text-anchor="middle" font-size="${dd.length > 12 ? 9 : 12}" fill="#1e1b4b">C${i + 1}</text>${p < .5 ? `<text x="${x + w / 2}" y="212" text-anchor="middle" font-size="12">⚠️</text>` : ''}`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="28" y1="100" x2="512" y2="100" stroke="#dc2626" stroke-dasharray="4 5" opacity=".5"/><text x="26" y="104" text-anchor="end" font-size="10" fill="#dc2626">50%</text>${s}</svg>`;
+}
+function svgLuong(){ // 4 bước
+  const b = [['📘','SGK KNTT','#2563eb'],['🤖','AI ra đề','#7c3aed'],['🔍','Thầy cô kiểm','#0d9488'],['📱','HS làm ở nhà','#f97316'],['📊','Bảng điểm Excel','#16a34a']];
+  return `<svg viewBox="0 0 640 120" width="100%">${b.map((x, i) => `<g transform="translate(${20 + i * 124},10)"><circle cx="44" cy="40" r="36" fill="${x[2]}" opacity=".14"/><circle cx="44" cy="40" r="28" fill="#fff" stroke="${x[2]}" stroke-width="3"/><text x="44" y="51" text-anchor="middle" font-size="28">${x[0]}</text><text x="44" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">${x[1]}</text>${i < 4 ? `<path d="M84 40h30" stroke="#c7d2fe" stroke-width="4" stroke-linecap="round"/><path d="M110 33l9 7-9 7z" fill="#a5b4fc"/>` : ''}</g>`).join('')}</svg>`;
+}
+
+/* ---------- điều hướng ---------- */
+const NAV_GV = [['trang-chu','🏠 Trang chủ'],['gv-ai','🤖 ① AI ra đề'],['gv-soan','📝 ② Dán & kiểm đề'],['gv-giao','📤 ③ Giao bài'],['gv-diem','📊 ④ Bảng điểm'],['gv-kho','🗂️ Kho đề']];
+function veNav(){
+  const hsMan = S.man.startsWith('hs');
+  $('#nav').innerHTML = S.cheDoHS ? `<button class="on">🎒 Bài tập của em</button>`
+    : NAV_GV.map(([m, t]) => `<button data-act="di" data-man="${m}" class="${S.man === m ? 'on' : ''}">${t}</button>`).join('') + `<span class="ngan"></span><button data-act="di" data-man="hs" class="${hsMan ? 'on' : ''}">🎒 Học sinh làm bài</button>`;
+}
+function di(man, ts){
+  S.man = man; S.thamSo = ts || {};
+  const h = '#' + man + Object.entries(S.thamSo).map(([k, v]) => '&' + k + '=' + v).join('');
+  try{ history.replaceState(null, '', h); }catch(e){}
+  ve(); scrollTo(0, 0);
+}
+const MAN = {};
+function ve(){
+  veNav();
+  const f = MAN[S.man] || MAN['trang-chu'];
+  const a = $('#app'); a.style.animation = 'none'; void a.offsetWidth; a.style.animation = '';
+  a.innerHTML = f();
+  if(f.sau) f.sau();
+}
+
+/* ---------- TRANG CHỦ ---------- */
+MAN['trang-chu'] = () => `
+<div class="luoi l2" style="align-items:center">
+  <div>
+    <span class="chip loai">Toán 6 · 7 · 8 · 9 — Kết nối tri thức với cuộc sống</span>
+    <h1 style="margin-top:10px">Bớt giờ điện thoại,<br><span style="color:var(--chinh)">thêm một đề Toán</span> mỗi tối</h1>
+    <p class="mo" style="font-size:18px">Trên lớp không đủ thời gian luyện tập. AI soạn đề từ đúng bài trong SGK, thầy cô kiểm và giao qua Zalo; học sinh tự làm ở nhà, <b>chấm ngay thang 10</b>, xem lời giải, luyện lại câu sai. <b>Mỗi lần vào làm là một đề khác</b>, trộn từ ngân hàng ít nhất 10 đề. Thầy cô tải bảng điểm cả lớp.</p>
+    <div class="hang">
+      <button class="nut" data-act="di" data-man="gv-ai">👩‍🏫 Tôi là giáo viên</button>
+      <button class="nut cam" data-act="di" data-man="hs">🎒 Em là học sinh</button>
+    </div>
+  </div>
+  <div style="text-align:center">${svgHero()}</div>
+</div>
+<div class="the" style="margin-top:18px">${svgLuong()}</div>
+<div class="luoi l3" style="margin-top:16px">
+  <div class="the anh-chu">${svgVong(deMau(), 110)}<div><h3>Mỗi lần vào là một đề mới</h3><p class="mo" style="margin:0 0 6px;font-size:15px">Trộn từ ngân hàng ≥ 10 đề, đảo thứ tự A B C D; luôn đủ 10 điểm:</p><span class="chip NB">4 đ Nhận biết</span> <span class="chip TH">3 đ Thông hiểu</span> <span class="chip VD">3 đ Vận dụng</span><p class="mo" style="margin:8px 0 0;font-size:15px">Màu xanh – vàng – tím giữ nguyên ở mọi màn: đề, bài làm, bảng điểm.</p></div></div>
+  <div class="the"><h3>3 dạng câu như đề thi mới</h3><div class="hang"><span class="chip loai">🔘 Trắc nghiệm A B C D</span><span class="chip loai">✔✘ Đúng – Sai 4 ý</span><span class="chip loai">✏️ Trả lời ngắn</span></div><p class="mo" style="margin:10px 0 0;font-size:15px">Đúng – Sai chấm theo số ý đúng: 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý trọn điểm câu.</p></div>
+  <div class="the"><h3>🔒 An toàn dữ liệu</h3><p class="mo" style="margin:0;font-size:15px">Chỉ dùng <b>mã HS</b> (HS01…). Không đăng nhập, không máy chủ: đề và kết quả đi qua <b>mã chữ</b> thầy cô tự gửi trong nhóm lớp. App không gửi gì lên mạng.</p></div>
+</div>`;
+
+/* ---------- ① AI RA ĐỀ ---------- */
+function cauLenhAI(){
+  const a = S.ai, ch = (MUC_LUC[a.lop] || [])[a.chuong];
+  if(!ch) return '';
+  const bai = ch[1].filter(b => a.bai.includes(b[0]));
+  const ds = (bai.length ? bai : ch[1]).map(b => `  • Bài ${b[0]}. ${b[1]} (SGK ${b[2]})`).join('\n');
+  const k = KHUNG[a.khung], N = k.cau.length, vi = l => k.cau.findIndex(x => x.startsWith(l)) + 1;
+  const nhanVD = l => k.cau[vi(l) - 1].replace('DS', 'ĐS');
+  const dongDiem = l => k.diem && k.diem[vi(l) - 1] !== 1 ? '\nĐiểm: ' + String(k.diem[vi(l) - 1]).replace('.', ',') : '';
+  const diemTN = dongDiem('TN');
+  return `Bạn là giáo viên Toán THCS giàu kinh nghiệm, soạn đề theo Chương trình GDPT 2018.
+
+NHIỆM VỤ: Soạn NGÂN HÀNG ${a.soDe} ĐỀ BÀI TẬP VỀ NHÀ khác nhau, môn Toán lớp ${a.lop}, bộ sách "Kết nối tri thức với cuộc sống". Các đề cùng cấu trúc để phần mềm trộn ngẫu nhiên: Câu 1 của mọi đề cùng dạng, cùng mức, cùng nội dung kiến thức nhưng khác số liệu, khác bối cảnh; tương tự với Câu 2 đến Câu ${N}.
+PHẠM VI: ${ch[0]}
+${ds}
+
+NGUỒN: Tôi đính kèm file/ảnh các trang SGK của những bài trên. Chỉ dùng kiến thức, kí hiệu, cách gọi tên có trong các trang đó; không dùng kiến thức của bài sau. Không chép nguyên văn bài tập trong sách — đổi số liệu${a.que ? ', đặt bối cảnh gần gũi với học sinh nông thôn An Giang (ruộng lúa, chợ quê, kênh rạch, ghe xuồng, vườn cây trái)' : ''}.
+
+CẤU TRÚC (thang 10 điểm, ${N} câu${k.diem ? '' : ', mỗi câu 1 điểm'}; 4 điểm Nhận biết – 3 điểm Thông hiểu – 3 điểm Vận dụng):
+${k.mo}
+
+YÊU CẦU:
+- Trắc nghiệm: 4 phương án A, B, C, D; chỉ 1 phương án đúng; phương án nhiễu là lỗi sai học sinh hay mắc.
+- Đúng – Sai: 1 đoạn dẫn + 4 ý a), b), c), d); mỗi ý chắc chắn đúng hoặc chắc chắn sai.
+- Trả lời ngắn: đáp án là MỘT số (số thập phân dùng dấu phẩy), không kèm đơn vị.
+- Không ra câu phải nhìn hình vẽ; nếu cần hình thì mô tả hình bằng lời.
+- Viết công thức bằng chữ thường: lũy thừa x^2, căn bậc hai √(x), phân số a/b, dấu nhân ·, không dùng LaTeX, không kẻ bảng.
+- Tự giải lại từng câu để chắc chắn đáp án đúng; mỗi câu có lời giải ngắn 1–3 dòng.
+- Đề làm trong ${a.tg} phút.${a.them.trim() ? '\n- Lưu ý thêm của giáo viên: ' + a.them.trim() : ''}
+
+ĐỊNH DẠNG TRẢ VỀ — chỉ trả về đúng khuôn sau, không lời chào, không in đậm, không kẻ bảng. Mở đầu mỗi đề bằng một dòng === ĐỀ 1 ===, === ĐỀ 2 ===, …; trong mỗi đề đánh số lại từ Câu 1 đến Câu ${N}:
+TIÊU ĐỀ: <tên ngân hàng đề ngắn>
+LỚP: ${a.lop}
+THỜI GIAN: ${a.tg}
+
+=== ĐỀ 1 ===
+Câu 1 [${nhanVD('TN')}] <nội dung câu hỏi>${diemTN}
+A. <phương án>
+B. <phương án>
+C. <phương án>
+D. <phương án>
+Đáp án: <một chữ A/B/C/D>
+Lời giải: <lời giải ngắn>
+
+Câu ${vi('DS')} [${nhanVD('DS')}] <đoạn dẫn>
+a) <ý a>
+b) <ý b>
+c) <ý c>
+d) <ý d>
+Đáp án: <4 kí hiệu Đ hoặc S, ví dụ: Đ S Đ S>
+Lời giải: <lời giải ngắn>
+
+Câu ${vi('TLN')} [${nhanVD('TLN')}] <nội dung câu hỏi>${dongDiem('TLN')}
+Đáp án: <một số>
+Lời giải: <lời giải ngắn>
+
+(… đủ Câu 1 đến Câu ${N}, nhãn trong ngoặc vuông đúng như phần CẤU TRÚC; rồi === ĐỀ 2 === … cho đến === ĐỀ ${a.soDe} ===. Nếu bị giới hạn độ dài, dừng ở cuối một đề trọn vẹn và chờ tôi gõ «tiếp tục».)`;
+}
+MAN['gv-ai'] = () => {
+  const a = S.ai, dsCh = MUC_LUC[a.lop] || [], ch = dsCh[a.chuong];
+  return `
+<div class="anh-chu" style="margin-bottom:14px">${svgCu(64)}<div><h2>① Nhờ AI ra đề từ SGK</h2><p class="mo" style="margin:0">Chọn bài → app viết sẵn câu lệnh đúng khuôn 4·3·3 → dán vào ChatGPT, Gemini hoặc Claude kèm trang SGK.</p></div></div>
+<div class="luoi l2">
+  <div class="the">
+    <label class="nhan">Lớp</label>
+    <div class="chon">${['6','7','8','9'].map(l => `<button data-act="ai-lop" data-v="${l}" class="${a.lop === l ? 'on' : ''}">Toán ${l}</button>`).join('')}</div>
+    <label class="nhan">Chương</label>
+    <select id="ai-chuong">${dsCh.map((c, i) => `<option value="${i}" ${i === a.chuong ? 'selected' : ''}>${esc(c[0])}</option>`).join('')}</select>
+    <label class="nhan">Bài (không chọn = cả chương)</label>
+    <div class="dsbai">${ch ? ch[1].map(b => `<label><input type="checkbox" data-act="ai-bai" value="${b[0]}" ${a.bai.includes(b[0]) ? 'checked' : ''}> <span>Bài ${b[0]}. ${esc(b[1])}</span> <small>SGK ${esc(b[2])}</small></label>`).join('') : ''}</div>
+    <label class="nhan">Khung đề</label>
+    <div class="chon">${Object.keys(KHUNG).map(k => `<button data-act="ai-khung" data-v="${k}" class="${a.khung === k ? 'on' : ''}">${KHUNG[k].ten}</button>`).join('')}</div>
+    <div class="cham" style="margin-top:12px">${KHUNG[a.khung].cau.map((x, i) => { const [l, m] = x.split('-'); return `<span title="${LOAI[l]} · ${MUC[m].ten}" style="display:inline-grid;place-items:center;width:${KHUNG[a.khung].cau.length > 10 ? 38 : 44}px;height:44px;border-radius:12px;background:${MUC[m].mau};color:#fff;font-weight:800;font-size:12px;line-height:1.1">C${i + 1}<br>${l === 'DS' ? 'Đ/S' : l}</span>`; }).join('')}</div>
+    <label class="nhan">Số đề trong ngân hàng (mỗi lần học sinh vào làm, app trộn ra một đề mới)</label>
+    <div class="chon">${[10, 15, 20].map(n => `<button data-act="ai-sode" data-v="${n}" class="${a.soDe === n ? 'on' : ''}">${n} đề</button>`).join('')}</div>
+    <div class="luoi l2" style="gap:10px">
+      <div><label class="nhan">Thời gian làm</label><select id="ai-tg">${[15,20,30,45].map(t => `<option ${a.tg === t ? 'selected' : ''} value="${t}">${t} phút</option>`).join('')}</select></div>
+      <div><label class="nhan">&nbsp;</label><label style="display:flex;gap:8px;align-items:center;font-size:15px"><input type="checkbox" id="ai-que" ${a.que ? 'checked' : ''}> Bối cảnh gần gũi quê An Giang</label></div>
+    </div>
+    <label class="nhan">Dặn thêm AI (tuỳ chọn)</label>
+    <input type="text" id="ai-them" value="${esc(a.them)}" placeholder="VD: lớp nhiều em yếu, số liệu nhỏ, dễ tính nhẩm">
+  </div>
+  <div class="the">
+    <div class="hang" style="justify-content:space-between"><h3 style="margin:0">Câu lệnh cho AI</h3><button class="nut cam nho" data-act="chep-lenh">📋 Chép câu lệnh</button></div>
+    <div class="prompt" id="lenh" style="margin-top:10px">${esc(cauLenhAI())}</div>
+    <div class="buoc"><span class="so">1</span><div>Mở <b>ChatGPT</b>, <b>Gemini</b> hoặc <b>Claude</b>; đính kèm file PDF SGK (đúng các trang ghi ở trên).</div></div>
+    <div class="buoc"><span class="so">2</span><div>Dán câu lệnh, gửi. AI dừng giữa chừng thì gõ <b>tiếp tục</b>. Chép toàn bộ các đề, dán nối tiếp nhau vào khung ②.</div></div>
+    <div class="buoc"><span class="so">3</span><div>Sang <b>② Dán & kiểm đề</b> — app soát khuôn, đáp án, cấu trúc 4·3·3. <b>Thầy cô tự giải lại</b> trước khi giao.</div></div>
+    <button class="nut" data-act="di" data-man="gv-soan">Tiếp: ② Dán & kiểm đề →</button>
+  </div>
+</div>`;
+};
+MAN['gv-ai'].sau = () => {
+  const cap = () => { const l = $('#lenh'); if(l) l.textContent = cauLenhAI(); };
+  $('#ai-chuong').onchange = e => { S.ai.chuong = +e.target.value; S.ai.bai = []; ve(); };
+  $('#ai-tg').onchange = e => { S.ai.tg = +e.target.value; cap(); };
+  $('#ai-que').onchange = e => { S.ai.que = e.target.checked; cap(); };
+  $('#ai-them').oninput = e => { S.ai.them = e.target.value; cap(); };
+};
+
+/* ---------- ② DÁN & KIỂM ĐỀ ---------- */
+function veCauXem(c, i, coDA, hv, deSo){
+  let tl = '';
+  if(c.loai === 'TN') tl = `<div class="pa">${(hv || [0, 1, 2, 3]).map((g, k) => `<button class="${coDA && c.da === 'ABCD'[g] ? 'dung' : ''}" tabindex="-1"><i>${'ABCD'[k]}</i><span>${toan(c.lc[g])}</span></button>`).join('')}</div>`;
+  else if(c.loai === 'DS') tl = `<div class="ds">${c.y.map((x, k) => `<div class="y ${coDA ? (c.da && c.da[k] ? 'dung' : '') : ''}"><b>${'abcd'[k]})</b><span class="nd">${toan(x)}</span>${coDA && c.da ? `<b style="color:${c.da[k] ? 'var(--dung)' : 'var(--sai)'}">${c.da[k] ? 'Đúng' : 'Sai'}</b>` : ''}</div>`).join('')}</div>`;
+  else tl = coDA ? `<div class="canh xanh" style="display:inline-block">Đáp án: <b>${esc(c.da)}</b></div>` : '';
+  return `<div class="cau"><div class="dau"><b>Câu ${i + 1}</b>${c.muc ? `<span class="chip ${c.muc}">${MUC[c.muc].ten}</span>` : ''}${c.loai ? `<span class="chip loai">${LOAI[c.loai]}</span>` : ''}<small style="color:var(--phu)">${so(c.diem)} đ${deSo ? ' · lấy từ Đề ' + deSo : ''}</small></div><div class="noi">${toan(c.de)}</div>${tl}${coDA && c.lg ? `<div class="loi-giai">💡 ${toan(c.lg)}</div>` : ''}</div>`;
+}
+MAN['gv-soan'] = () => {
+  const k = S.soan.kq;
+  return `
+<div class="anh-chu" style="margin-bottom:14px">${svgCu(64)}<div><h2>② Dán đề & kiểm</h2><p class="mo" style="margin:0">Dán ngân hàng đề AI vừa soạn (dán nối tiếp nhiều lần cũng được). App đọc từng câu, soát đáp án và cấu trúc 4·3·3.</p></div></div>
+<div class="luoi l2">
+  <div class="the">
+    <textarea id="o-de" style="min-height:380px" placeholder="TIÊU ĐỀ: …&#10;LỚP: 6&#10;THỜI GIAN: 30&#10;&#10;Câu 1 [TN-NB] …&#10;A. …&#10;B. …&#10;C. …&#10;D. …&#10;Đáp án: B&#10;Lời giải: …">${esc(S.soan.txt)}</textarea>
+    <div class="hang" style="margin-top:10px">
+      <button class="nut" data-act="kiem-de">🔍 Kiểm đề</button>
+      <button class="nut phu" data-act="de-mau">📄 Dán ngân hàng mẫu (Toán 9)</button>
+      <button class="nut phu" data-act="xoa-o">🧹 Xoá khung</button>
+    </div>
+  </div>
+  <div class="the">
+    ${!k ? `<div style="text-align:center;padding:20px 0">${svgVong({cau:KHUNG.C.cau.map((x, i) => ({muc:x.split('-')[1], loai:x.split('-')[0], diem:KHUNG.C.diem[i]}))}, 150)}<p class="mo">Khung chuẩn: 4 NB · 3 TH · 3 VD.<br>Bấm <b>Kiểm đề</b> để xem đề của thầy cô.</p></div>`
+    : `<div class="anh-chu">${svgVong(k.de, 120)}<div><h3 style="margin:0">${esc(k.de.ten)}</h3><small style="color:var(--phu)">Lớp ${esc(k.de.lop || '?')} · ${k.de.tg} phút · <b>${soDeCua(k.de)} đề</b> · ${k.de.cau.length} câu</small>${chuMuc(k.de)}</div></div>${svgNganHang(k.de)}
+      ${k.loi.length ? `<div class="canh do"><b>❌ Cần sửa (${k.loi.length}):</b><br>${k.loi.map(esc).join('<br>')}</div>` : `<div class="canh xanh">✅ Đọc được ${k.de.cau.length} câu (${soDeCua(k.de)} đề), có đáp án. Số cách trộn: ${soCach(k.de)}.</div>`}
+      ${k.canh.length ? `<div class="canh vang"><b>⚠️ Lưu ý:</b><br>${k.canh.map(esc).join('<br>')}</div>` : ''}
+      <div class="canh tim">🧑‍🏫 AI có thể sai. Thầy cô <b>tự giải lại</b> các câu Vận dụng và đáp án Đúng – Sai trước khi giao.</div>
+      <button class="nut ngoc" data-act="luu-de" ${k.loi.length ? 'disabled style="opacity:.5"' : ''}>💾 Lưu vào kho & giao bài →</button>`}
+  </div>
+</div>
+${k && k.de.cau.length ? `<div class="hang" style="justify-content:space-between;margin-top:20px"><h3 style="margin:0">Xem thử một đề trộn (có đáp án — chỉ thầy cô thấy)</h3><button class="nut cam nho" data-act="xem-tron">🎲 Trộn đề khác</button></div>${(() => { const x = S.soan.xem && S.soan.xem.p.every(i => k.de.cau[i]) ? S.soan.xem : (S.soan.xem = tronDe(k.de, ngauNhien(3))); return x.p.map((i, j) => veCauXem(k.de.cau[i], j, true, x.hv[j], k.de.cau[i].deSo)).join(''); })()}` : ''}`;
+};
+MAN['gv-soan'].sau = () => { const o = $('#o-de'); if(o) o.oninput = e => { S.soan.txt = e.target.value; }; };
+
+/* ---------- ③ GIAO BÀI ---------- */
+function chonDe(id, man){
+  const ds = kho().concat(S.mau ? [deMau()] : []);
+  if(!ds.length) return `<div class="canh vang">Kho chưa có đề. Sang <b>② Dán & kiểm đề</b> để thêm đề.</div>`;
+  return `<label class="nhan">Đề</label><select data-act="chon-de" data-man="${man}">${ds.map(d => `<option value="${d.id}" ${d.id === id ? 'selected' : ''}>${esc(d.ten)} — lớp ${esc(d.lop || '?')}</option>`).join('')}</select>`;
+}
+function deDangChon(){ const ds = kho(); if(S.mau) return deMau(); if(!S.deChon || !layDe(S.deChon)) S.deChon = ds.length ? ds[ds.length - 1].id : null; return S.deChon ? layDe(S.deChon) : null; }
+MAN['gv-giao'] = () => {
+  const de = deDangChon();
+  const coWeb = /^https?:/.test(location.protocol) && !window.claude;   // trên claude.ai không mở được link kèm mã đề
+  return `
+<div class="anh-chu" style="margin-bottom:14px">${svgCu(64)}<div><h2>③ Giao bài cho lớp</h2><p class="mo" style="margin:0">Ba cách gửi — chọn cách hợp với lớp. Không cần tài khoản, không cần máy chủ.</p></div></div>
+${S.mau ? '<div class="dai-thu">DỮ LIỆU THỬ — đề mẫu để trình diễn</div>' : ''}
+<div class="the">${chonDe(de && de.id, 'gv-giao')}${de ? `<div class="the-de" style="margin-top:12px">${svgVong(de, 70)}<div class="tt"><b>${esc(de.ten)}</b><small>Lớp ${esc(de.lop)} · ngân hàng ${soDeCua(de)} đề · ${de.tg} phút</small></div></div>` : ''}</div>
+${de ? `<div class="luoi l3" style="margin-top:16px">
+  <div class="the cach"><span class="bieu">📱</span><h3>Cách 1 · File bài tập</h3><p class="mo" style="margin:0;font-size:15px">Tải một file <b>.html</b> chứa sẵn đề, gửi vào nhóm Zalo lớp. HS mở bằng Chrome/Safari là làm được, không cần mạng.</p><div style="flex:1"></div><button class="nut" data-act="tai-file-hs">⬇️ Tải file bài tập</button></div>
+  <div class="the cach"><span class="bieu">🔑</span><h3>Cách 2 · Mã đề</h3><p class="mo" style="margin:0;font-size:15px">HS đã có app: vào <b>Học sinh làm bài</b>, dán mã này.</p><textarea class="ma" id="o-ma-de" readonly style="min-height:80px">Đang tạo mã…</textarea><button class="nut phu" data-act="chep-ma-de">📋 Chép mã đề</button></div>
+  <div class="the cach"><span class="bieu">🔗</span><h3>Cách 3 · Đường link</h3>${coWeb ? `<p class="mo" style="margin:0;font-size:15px">App đang chạy trên web — link mở thẳng bài:</p><textarea class="ma" id="o-link" readonly style="min-height:80px">Đang tạo link…</textarea><button class="nut phu" data-act="chep-link">📋 Chép link</button>` : `<p class="mo" style="margin:0;font-size:15px">Gửi học sinh link app này kèm <b>mã đề</b> (Cách 2). Riêng ngân hàng mẫu <b>Toán 9 – Chương I</b> đã có sẵn <b>link học sinh</b>: mở ra là làm bài, không cần mã đề.</p>`}</div>
+</div>
+<div class="the" style="margin-top:16px">
+  <div class="hang" style="justify-content:space-between"><h3 style="margin:0">💬 Tin nhắn mẫu gửi nhóm lớp</h3><button class="nut cam nho" data-act="chep-tin">📋 Chép tin nhắn</button></div>
+  <div class="luoi l2" style="gap:10px;margin-top:6px"><div><label class="nhan">Lớp</label><input type="text" id="g-lop" value="${esc(S.thamSo.lop || (de.lop ? de.lop + 'A' : ''))}"></div><div><label class="nhan">Hạn nộp</label><input type="text" id="g-han" value="${esc(S.thamSo.han || '21 giờ tối nay')}"></div></div>
+  <div class="canh tim" id="tin" style="white-space:pre-wrap;margin-top:12px"></div>
+</div>` : ''}`;
+};
+function tinNhan(de){
+  const lop = ($('#g-lop') || {}).value || '', han = ($('#g-han') || {}).value || '';
+  return `📚 BÀI TẬP VỀ NHÀ MÔN TOÁN — LỚP ${lop}\n«${de.ten}» · ${daiDien(de).length} câu · ${de.tg} phút · thang 10 điểm
+Mỗi lần em bấm Bắt đầu là một đề khác (trộn từ ${soDeCua(de)} đề).\n\n1️⃣ Mở file bài tập thầy gửi (hoặc dán mã đề vào app).\n2️⃣ Nhập MÃ HỌC SINH của em (VD HS07) — không ghi họ tên.\n3️⃣ Làm bài, bấm NỘP BÀI → xem điểm và lời giải, luyện lại câu sai.\n4️⃣ Bấm «Chép mã kết quả» rồi dán gửi lại cho thầy trong nhóm này trước ${han}.\n\nĐiểm lần làm đầu tiên được ghi nhận; các lần sau là để luyện thêm. Cố lên các em! 💪`;
+}
+MAN['gv-giao'].sau = async () => {
+  const de = deDangChon(); if(!de) return;
+  const cap = () => { const t = $('#tin'); if(t) t.textContent = tinNhan(de); };
+  ['#g-lop', '#g-han'].forEach(s => { const e = $(s); if(e) e.oninput = cap; });
+  cap();
+  try{
+    const m = await maDe(de); S.maDeHienTai = m;
+    const o = $('#o-ma-de'); if(o) o.value = m;
+    const l = $('#o-link'); if(l) l.value = location.href.split('#')[0] + '#hs&de=' + m;
+  }catch(e){ const o = $('#o-ma-de'); if(o) o.value = 'Không tạo được mã: ' + e.message; }
+};
+
+/* ---------- ④ BẢNG ĐIỂM ---------- */
+function tongHop(de){
+  const ds = kqCua(de.id), nhom = {};
+  ds.forEach(k => { (nhom[k.h] = nhom[k.h] || []).push(k); });
+  const hang = Object.keys(nhom).sort().map(h => {
+    const ls = nhom[h].slice().sort((a, b) => a.n - b.n).map(k => Object.assign({}, k, {r: chamBai(de, k.a, k.p)}));
+    const chon = S.chinhSach === 'cao' ? ls.reduce((a, b) => b.r.diem > a.r.diem ? b : a) : ls[0];
+    return Object.assign({}, chon, {soLan: ls.length, lanMax: Math.max(...ls.map(x => x.lan || 1))});
+  });
+  const dd = daiDien(de);
+  const tiLe = dd.map((c, i) => hang.length ? hang.reduce((s, h) => s + h.r.cau[i].f, 0) / hang.length : 0);
+  const tk = {};   // từng câu trong ngân hàng: số lượt, tổng điểm
+  hang.forEach(h => (h.p || daiDienP(de)).forEach((ci, j) => { const x = tk[ci] = tk[ci] || {n:0, f:0}; x.n++; x.f += h.r.cau[j].f; }));
+  return {hang, tiLe, tk};
+}
+MAN['gv-diem'] = () => {
+  const de = deDangChon();
+  if(!de) return `<h2>④ Bảng điểm</h2>${chonDe(null, 'gv-diem')}`;
+  const {hang, tiLe, tk} = tongHop(de), d = hang.map(h => h.r.diem);
+  const khoNhat = Object.keys(tk).map(Number).filter(i => tk[i].n >= 2).map(i => ({i, p: tk[i].f / tk[i].n, n: tk[i].n, c: de.cau[i]})).sort((a, b) => a.p - b.p).slice(0, 3);
+  const tb = d.length ? d.reduce((a, b) => a + b, 0) / d.length : 0;
+  const yeu = daiDien(de).map((c, i) => ({i, p: tiLe[i], c})).filter(x => x.p < .5).sort((a, b) => a.p - b.p);
+  const mucTb = m => hang.length ? hang.reduce((s, h) => s + h.r.muc[m][0] / (h.r.muc[m][1] || 1), 0) / hang.length : 0;
+  return `
+<div class="anh-chu" style="margin-bottom:14px">${svgCu(64)}<div><h2>④ Nhận bài & bảng điểm</h2><p class="mo" style="margin:0">Dán cả đoạn tin nhắn Zalo có mã kết quả — app tự lọc mã, <b>tự chấm lại từ đáp án</b> (không tin điểm HS tự báo).</p></div></div>
+${S.mau ? '<div class="dai-thu">DỮ LIỆU THỬ — 36 bài giả lập để trình diễn, không phải kết quả thật</div>' : ''}
+<div class="luoi l2">
+  <div class="the">${chonDe(de.id, 'gv-diem')}
+    <label class="nhan">Dán tin nhắn chứa mã kết quả (KQ-…)</label>
+    <textarea id="o-kq" placeholder="Dán nguyên đoạn chat cũng được — app chỉ lấy các mã KQ-…"></textarea>
+    <div class="hang" style="margin-top:10px"><button class="nut" data-act="nhan-kq">📥 Nhận bài</button><label class="nut phu" style="cursor:pointer">📂 Chọn file kết quả<input type="file" id="f-kq" multiple accept=".txt,text/plain" style="display:none"></label></div>
+  </div>
+  <div class="the">
+    <h3>Tính điểm khi một em làm nhiều lần</h3>
+    <div class="chon"><button data-act="chinh-sach" data-v="dau" class="${S.chinhSach === 'dau' ? 'on' : ''}">Lần đầu (mặc định)</button><button data-act="chinh-sach" data-v="cao" class="${S.chinhSach === 'cao' ? 'on' : ''}">Lần cao nhất</button></div>
+    <h3 style="margin-top:16px">Tải về</h3>
+    <div class="hang"><button class="nut ngoc" data-act="tai-xlsx">⬇️ File điểm Excel (.xlsx)</button><button class="nut phu" data-act="tai-csv">⬇️ CSV</button></div>
+    <div class="hang" style="margin-top:10px"><button class="nut cam nho" data-act="lenh-phan-tich">🤖 Chép câu lệnh nhờ AI gợi ý dạy bù</button><button class="nut do nho" data-act="xoa-kq">🗑️ Xoá kết quả đề này</button></div>
+  </div>
+</div>
+${hang.length ? `
+<div class="luoi l4" style="margin-top:16px">
+  <div class="kpi k1"><b>${hang.length}</b><span>bài đã nộp</span></div>
+  <div class="kpi k2"><b>${so(tb, 1)}</b><span>điểm trung bình</span></div>
+  <div class="kpi k3"><b>${Math.round(d.filter(x => x >= 5).length / d.length * 100)}%</b><span>đạt từ 5 điểm</span></div>
+  <div class="kpi k4"><b>${so(Math.max(...d))}</b><span>điểm cao nhất</span></div>
+</div>
+<div class="luoi l2" style="margin-top:16px">
+  <div class="the"><h3>Phổ điểm</h3>${svgPhoDiem(d)}</div>
+  <div class="the"><h3>Tỉ lệ làm đúng từng câu</h3>${svgTungCau(de, tiLe)}</div>
+</div>
+<div class="luoi l2" style="margin-top:16px">
+  <div class="the"><h3>Theo mức độ (cả lớp)</h3>${['NB','TH','VD'].map(m => `<div class="muc-bar"><span><span class="chip ${m}">${m}</span> ${MUC[m].ten}</span><span class="ong"><i style="width:${mucTb(m) * 100}%;background:${MUC[m].mau}"></i></span><b>${Math.round(mucTb(m) * 100)}%</b></div>`).join('')}</div>
+  <div class="the"><h3>🩺 Câu cả lớp cần chữa</h3>${yeu.length ? yeu.slice(0, 3).map(x => `<div class="canh do" style="margin:6px 0"><b>Vị trí câu ${x.i + 1}</b> <span class="chip ${x.c.muc}">${x.c.muc}</span> ${LOAI[x.c.loai]} — chỉ ${Math.round(x.p * 100)}% làm đúng</div>`).join('') : '<div class="canh xanh">Không có vị trí câu nào dưới 50% — lớp nắm bài tốt.</div>'}
+    ${khoNhat.length ? `<h3 style="margin-top:12px">Câu khó nhất trong ngân hàng</h3>${khoNhat.map(x => `<div class="canh vang" style="margin:6px 0"><b>Đề ${x.c.deSo} – Câu ${x.c.vt}</b> · ${x.n} lượt · ${Math.round(x.p * 100)}% đúng — ${esc(String(x.c.de).slice(0, 80))}${x.c.de.length > 80 ? '…' : ''}</div>`).join('')}` : ''}</div>
+</div>
+<div class="the" style="margin-top:16px"><h3>Bảng điểm</h3><div class="cuon"><table class="bang"><tr><th>STT</th><th>Mã HS</th><th>Lớp</th><th>Điểm</th><th>NB</th><th>TH</th><th>VD</th><th>Thời gian làm</th><th>Nộp lúc</th><th>Số lần</th></tr>
+${hang.map((h, i) => `<tr><td>${i + 1}</td><td><b>${esc(h.h)}</b>${h.hong ? ' ⚠️' : ''}</td><td>${esc(h.l)}</td><td><span class="diem" style="background:${mauDiem(h.r.diem)}22;color:${mauDiem(h.r.diem)}">${so(h.r.diem)}</span></td><td class="so">${so(h.r.NB)}</td><td class="so">${so(h.r.TH)}</td><td class="so">${so(h.r.VD)}</td><td>${phut(h.s)}</td><td>${gio(h.n)}</td><td class="so">${Math.max(h.soLan, h.lanMax)}</td></tr>`).join('')}</table></div>
+<p class="mo" style="font-size:13.5px;margin-top:8px">⚠️ = mã bị sửa tay hoặc chép thiếu — thầy cô hỏi lại em đó. Điểm chỉ để thầy cô tham khảo khi đánh giá thường xuyên.</p></div>`
+  : `<div class="the" style="margin-top:16px;text-align:center">${svgPhoDiem([])}<p class="mo">Chưa có bài nộp. Dán mã kết quả HS gửi về rồi bấm <b>Nhận bài</b>.</p></div>`}`;
+};
+MAN['gv-diem'].sau = () => {
+  const f = $('#f-kq'); if(!f) return;
+  f.onchange = async () => {
+    let t = ''; for(const x of f.files) t += '\n' + await x.text();
+    nhanKQ(t); f.value = '';
+  };
+};
+function nhanKQ(txt){
+  const de = deDangChon(); if(!de) return bao('Chưa có đề');
+  if(S.mau) return bao('Đang xem dữ liệu thử — mở app bình thường để nhận bài thật');
+  const ma = String(txt).match(/KQ-J[A-Za-z0-9_-]+/g) || [];
+  if(!ma.length) return bao('Không thấy mã kết quả nào (bắt đầu bằng KQ-)');
+  // Bài làm trên link học sinh dùng ngân hàng mẫu: tự đưa ngân hàng mẫu vào kho nếu thầy cô chưa lưu
+  if(ma.some(m => { try{ return docMaKQ(m).d === ID_MAU; }catch(e){ return false; } }) && !kho().some(d => d.id === ID_MAU)){
+    luuKho(kho().concat([nganHangMau()])); S.deChon = ID_MAU; return nhanKQ(txt);
+  }
+  if(de.id !== ID_MAU && ma.every(m => { try{ return docMaKQ(m).d === ID_MAU; }catch(e){ return false; } })){ S.deChon = ID_MAU; return nhanKQ(txt); }
+  const ds = kqCua(de.id); let moi = 0, lech = 0, trung = 0;
+  ma.forEach(m => {
+    try{
+      const k = docMaKQ(m);
+      if(k.d !== de.id){ lech++; return; }
+      if(ds.some(x => x.h === k.h && x.n === k.n)){ trung++; return; }
+      ds.push(k); moi++;
+    }catch(e){ lech++; }
+  });
+  luu('tvn_kq_' + de.id, ds); ve();
+  bao(`Nhận ${moi} bài mới` + (trung ? ` · ${trung} bài đã có` : '') + (lech ? ` · ${lech} mã của đề khác/hỏng` : ''));
+  if(moi) am('dung');
+}
+function bangXuat(de){
+  const {hang} = tongHop(de);
+  const dau = ['STT','Mã HS','Lớp','Điểm (thang 10)','Nhận biết','Thông hiểu','Vận dụng'].concat(daiDien(de).map((c, i) => 'Câu ' + (i + 1) + ' (' + c.muc + ')'), ['Đề đã trộn (đề nguồn từng câu)','Thời gian làm (phút)','Nộp lúc','Số lần làm','Ghi chú']);
+  const dong = hang.map((h, i) => [i + 1, h.h, h.l, h.r.diem, h.r.NB, h.r.TH, h.r.VD].concat(h.r.cau.map((k, j) => Math.round(k.f * daiDien(de)[j].diem * 100) / 100), [(h.p || daiDienP(de)).map(i => de.cau[i].deSo || 1).join('-'), Math.round(h.s / 6) / 10, gio(h.n), Math.max(h.soLan, h.lanMax), h.hong ? 'Mã bị sửa/chép thiếu' : '']));
+  return {dau, dong, ten: 'Diem - ' + tenFile(de.ten)};
+}
+
+/* ---------- XLSX tối giản (tự viết, không thư viện) ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u){ let c = 0xFFFFFFFF; for(let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(tep){
+  const en = new TextEncoder(), phan = [], tt = []; let off = 0;
+  const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+  const ngay = ((2026 - 1980) << 9) | (10 << 5) | 28;
+  tep.forEach(([ten, nd]) => {
+    const tn = en.encode(ten), du = en.encode(nd), c = crc32(du);
+    const dau = [].concat([0x50,0x4b,3,4], u16(20), u16(0x0800), u16(0), u16(0), u16(ngay), u32(c), u32(du.length), u32(du.length), u16(tn.length), u16(0));
+    phan.push(new Uint8Array(dau), tn, du);
+    tt.push([].concat([0x50,0x4b,1,2], u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(ngay), u32(c), u32(du.length), u32(du.length), u16(tn.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off)), tn);
+    off += dau.length + tn.length + du.length;
+  });
+  let cd = 0; const tail = [];
+  for(let i = 0; i < tt.length; i += 2){ tail.push(new Uint8Array(tt[i]), tt[i + 1]); cd += tt[i].length + tt[i + 1].length; }
+  tail.push(new Uint8Array([].concat([0x50,0x4b,5,6], u16(0), u16(0), u16(tep.length), u16(tep.length), u32(cd), u32(off), u16(0))));
+  return new Blob(phan.concat(tail), {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xlsx(dau, dong, tenSheet){
+  const x = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const cot = i => { let s = ''; i++; while(i){ const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const o = (v, r, c, st) => typeof v === 'number' ? `<c r="${cot(c)}${r}" s="${st}"><v>${v}</v></c>` : `<c r="${cot(c)}${r}" t="inlineStr" s="${st}"><is><t>${x(v)}</t></is></c>`;
+  const rows = [`<row r="1">${dau.map((v, c) => o(v, 1, c, 1)).join('')}</row>`].concat(dong.map((d, r) => `<row r="${r + 2}">${d.map((v, c) => o(v, r + 2, c, c === 3 ? 2 : 0)).join('')}</row>`));
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="6" customWidth="1"/><col min="2" max="3" width="10" customWidth="1"/><col min="4" max="4" width="15" customWidth="1"/><col min="5" max="${dau.length}" width="12" customWidth="1"/></cols><sheetData>${rows.join('')}</sheetData></worksheet>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4F46E5"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  return zip([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${x(tenSheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/worksheets/sheet1.xml', sheet],
+    ['xl/styles.xml', styles]
+  ]);
+}
+async function taiVe(ten, nd, kieu){
+  const b = nd instanceof Blob ? nd : new Blob([nd], {type: kieu || 'text/plain'});
+  // Đăng trên claude.ai: trang không tự tải được, phải xin qua «downloads» (người xem bấm đồng ý)
+  if(window.claude && window.claude.use){
+    try{
+      const dl = await window.claude.use('downloads');
+      if(dl){ await dl.save({filename: ten, data: b}); return true; }
+      return bao('Trang này không tải file được — dùng nút Chép rồi dán vào Zalo'), false;
+    }catch(e){
+      if(e && e.code === 'declined') return bao('Đã huỷ tải file'), false;
+      if(e && e.code === 'rate_limited') return bao('Đang có một hộp tải file mở — chờ chút rồi bấm lại'), false;
+      return bao('Trang web này chưa tải file được — mở file app trên máy để tải'), false;
+    }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = ten;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  return true;
+}
+async function chep(t){
+  try{ await navigator.clipboard.writeText(t); bao('Đã chép ✔ — dán vào nơi cần gửi'); am('dung'); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); bao('Đã chép ✔'); }catch(e2){ bao('Chưa chép được — bôi đen rồi bấm Ctrl+C'); }
+    ta.remove();
+  }
+}
+
+/* ---------- KHO ĐỀ ---------- */
+MAN['gv-kho'] = () => {
+  const ds = kho();
+  return `
+<div class="anh-chu" style="margin-bottom:14px">${svgCu(64)}<div><h2>🗂️ Kho đề của tôi</h2><p class="mo" style="margin:0">Đề và kết quả lưu trong trình duyệt máy này. Cuối tuần bấm <b>Sao lưu</b> để giữ an toàn.</p></div></div>
+<div class="hang" style="margin-bottom:12px"><button class="nut ngoc" data-act="sao-luu">💾 Sao lưu tất cả (.json)</button><label class="nut phu" style="cursor:pointer">📂 Nhập bản sao lưu<input type="file" id="f-sl" accept=".json,application/json" style="display:none"></label></div>
+${ds.length ? `<div class="luoi l2">${ds.slice().reverse().map(d => `<div class="the-de">${svgVong(d, 72)}<div class="tt"><b>${esc(d.ten)}</b><small>Lớp ${esc(d.lop || '?')} · ${soDeCua(d)} đề · ${d.cau.length} câu · ${kqCua(d.id).length} bài đã nhận · lưu ${gio(d.tao || Date.now())}</small>
+<div class="hang" style="margin-top:6px"><button class="nut nho" data-act="mo-giao" data-id="${d.id}">📤 Giao</button><button class="nut nho ngoc" data-act="mo-diem" data-id="${d.id}">📊 Điểm</button><button class="nut nho phu" data-act="sua-de" data-id="${d.id}">✏️ Sửa</button><button class="nut nho do" data-act="xoa-de" data-id="${d.id}">🗑️</button></div></div></div>`).join('')}</div>`
+  : `<div class="the" style="text-align:center">${svgCu(90)}<p class="mo">Kho đang trống. Bắt đầu từ <b>① AI ra đề</b> hoặc <b>② Dán & kiểm đề</b>.</p><button class="nut" data-act="di" data-man="gv-ai">🤖 Nhờ AI ra đề</button></div>`}`;
+};
+MAN['gv-kho'].sau = () => {
+  const f = $('#f-sl'); if(!f) return;
+  f.onchange = async () => {
+    try{
+      const o = JSON.parse(await f.files[0].text());
+      if(!Array.isArray(o.kho)) throw 0;
+      const ds = kho(); let n = 0;
+      o.kho.forEach(d => { if(!ds.some(x => x.id === d.id)){ ds.push(d); n++; } });
+      luuKho(ds);
+      Object.entries(o.kq || {}).forEach(([id, ls]) => { const cu = doc('tvn_kq_' + id, []); ls.forEach(k => { if(!cu.some(x => x.h === k.h && x.n === k.n)) cu.push(k); }); luu('tvn_kq_' + id, cu); });
+      bao('Đã nhập ' + n + ' đề mới và kết quả kèm theo'); ve();
+    }catch(e){ bao('File sao lưu không đúng'); }
+    f.value = '';
+  };
+};
+
+/* ---------- HỌC SINH ---------- */
+MAN['hs'] = () => {
+  const de = S.hs.de;
+  return `<div class="lop-hs">
+<div class="linh-vat" style="margin-bottom:14px">${svgCu(90)}<div class="bong-noi">Chào em! Tắt game 30 phút, làm một đề Toán nhé. Làm xong biết điểm ngay và xem lời giải. 💪</div></div>
+<div class="the">
+  ${de ? `<div class="the-de">${svgVong(de, 80)}<div class="tt"><b>${esc(de.ten)}</b><small>Toán ${esc(de.lop)} · ${daiDien(de).length} câu · ${de.tg} phút · <b>mỗi lần làm là một đề mới</b> (ngân hàng ${soDeCua(de)} đề)</small>${chuMuc(de)}</div></div>`
+  : `<label class="nhan">Dán mã đề thầy cô gửi (TVN-…)</label><textarea class="ma" id="o-ma-hs" placeholder="TVN-…" style="min-height:90px"></textarea><button class="nut phu nho" data-act="hs-mo-ma" style="margin-top:8px">🔓 Mở đề</button>`}
+  <div class="luoi l2" style="gap:10px;margin-top:6px">
+    <div><label class="nhan">Mã học sinh của em</label><input type="text" id="hs-ma" value="${esc(S.hs.ma)}" placeholder="VD: HS07" autocomplete="off"></div>
+    <div><label class="nhan">Lớp</label><input type="text" id="hs-lop" value="${esc(S.hs.lop)}" placeholder="VD: 6A" autocomplete="off"></div>
+  </div>
+  <p class="mo" style="font-size:14px;margin:8px 0 12px">Chỉ ghi mã thầy cô đã phát, <b>không ghi họ tên</b>.</p>
+  <button class="nut cam" data-act="hs-bat-dau" style="width:100%;justify-content:center;font-size:19px">🚀 Bắt đầu làm bài</button>
+</div></div>`;
+};
+MAN['hs'].sau = () => {
+  const m = $('#hs-ma'), l = $('#hs-lop');
+  if(m) m.oninput = e => { S.hs.ma = e.target.value.toUpperCase().replace(/\s/g, ''); };
+  if(l) l.oninput = e => { S.hs.lop = e.target.value.toUpperCase().replace(/\s/g, ''); };
+};
+function batDau(){
+  const h = S.hs;
+  if(!h.de) return bao('Em dán mã đề trước nhé');
+  if(!/^[A-Z]{0,4}\d{1,3}$/.test(h.ma)) return bao('Mã học sinh dạng HS07 — không ghi họ tên');
+  const tr = tronDe(h.de); h.p = tr.p; h.hv = tr.hv; h.q = h.p.map(i => h.de.cau[i]);
+  h.tl = h.q.map(c => c.loai === 'DS' ? [null, null, null, null] : c.loai === 'TN' ? null : '');
+  h.cau = 0; h.bd = Date.now(); h.xong = null; h.luyen = null; h.kiem = {}; h.xacNhan = false;
+  di('hs-lam');
+}
+function dsCauDangLam(){ const h = S.hs; return h.luyen ? h.luyen : h.q.map((c, i) => i); }
+const chuHV = (i, goc) => 'ABCD'[S.hs.hv && S.hs.hv[i] ? S.hs.hv[i].indexOf(goc) : goc];   // chữ hiển thị của phương án gốc
+function dapAnChu(c, i){ return c.loai === 'DS' ? c.da.map((x, k) => 'abcd'[k] + ') ' + (x ? 'Đ' : 'S')).join('  ') : c.loai === 'TN' && i != null ? chuHV(i, 'ABCD'.indexOf(c.da)) : esc(c.da); }
+MAN['hs-lam'] = () => {
+  const h = S.hs, de = h.de; if(!de) return MAN['hs']();
+  const ds = dsCauDangLam(), vt = Math.min(h.cau, ds.length - 1), i = ds[vt], c = h.q[i], tl = h.tl[i], hv = h.hv[i] || [0, 1, 2, 3];
+  const kt = h.luyen ? h.kiem[i] : null;
+  let o = '';
+  if(c.loai === 'TN') o = `<div class="pa">${hv.map((g, k) => { const L = 'ABCD'[g]; let cls = tl === L ? 'on' : ''; if(kt){ if(L === c.da) cls = 'dung'; else if(tl === L) cls = 'sai'; } return `<button data-act="hs-chon" data-v="${L}" class="${cls}"><i>${'ABCD'[k]}</i><span>${toan(c.lc[g])}</span></button>`; }).join('')}</div>`;
+  else if(c.loai === 'DS') o = `<div class="ds">${c.y.map((x, k) => `<div class="y ${kt ? (tl[k] === c.da[k] ? 'dung' : 'sai') : ''}"><b>${'abcd'[k]})</b><span class="nd">${toan(x)}</span><span class="dsn"><button data-act="hs-ds" data-k="${k}" data-v="1" class="d ${tl[k] === 1 ? 'on' : ''}">Đúng</button><button data-act="hs-ds" data-k="${k}" data-v="0" class="s ${tl[k] === 0 ? 'on' : ''}">Sai</button></span></div>`).join('')}</div>`;
+  else o = `<div class="tln" style="margin-top:14px"><label class="nhan">Đáp số của em</label><input type="text" id="hs-tln" inputmode="decimal" value="${esc(tl)}" placeholder="Nhập một số" autocomplete="off" style="${kt ? `border-color:${kt.f ? 'var(--dung)' : 'var(--sai)'};background:${kt.f ? 'var(--dungnhat)' : 'var(--sainhat)'}` : ''}"><p class="mo" style="font-size:14px;margin:6px 0 0">Số thập phân dùng dấu phẩy, VD 12,5. Không cần ghi đơn vị.</p></div>`;
+  const xong = ds.filter(j => daTraLoi(h.q[j], h.tl[j])).length;
+  return `<div class="lop-hs">
+${h.luyen ? '<div class="canh tim" style="text-align:center"><b>🔁 Chế độ luyện lại câu sai</b> — không tính điểm, bấm <b>Kiểm tra</b> để biết đúng sai ngay.</div>' : ''}
+<div class="hang" style="justify-content:space-between"><b>${esc(h.ma)} · ${esc(de.ten)} <span class="chip loai">🎲 Đề trộn riêng — mỗi lần làm một đề khác</span></b>${h.luyen ? '' : `<span class="dong-ho" id="dong-ho">⏱ ${phut((Date.now() - h.bd) / 1000)}</span>`}</div>
+<div class="cham">${ds.map((j, k) => { const kq = h.luyen && h.kiem[j]; return `<button data-act="hs-den" data-v="${k}" class="${k === vt ? 'on ' : ''}${kq ? (kq.f === 1 ? 'dung' : kq.f > 0 ? 'mot' : 'sai') : daTraLoi(h.q[j], h.tl[j]) ? 'co' : ''}" title="Câu ${j + 1}">${j + 1}</button>`; }).join('')}</div>
+<div style="height:8px;background:#e0e7ff;border-radius:99px;overflow:hidden"><i style="display:block;height:100%;width:${xong / ds.length * 100}%;background:linear-gradient(90deg,#6366f1,#f97316);border-radius:99px"></i></div>
+<div class="cau" style="margin-top:14px;box-shadow:var(--bong)">
+  <div class="dau"><b style="font-size:19px">Câu ${i + 1}</b><span class="chip ${c.muc}">${MUC[c.muc].ten}</span><span class="chip loai">${LOAI[c.loai]}</span><small style="color:var(--phu)">${so(c.diem)} điểm</small></div>
+  <div class="noi">${toan(c.de)}</div>${o}
+  ${kt ? `<div class="canh ${kt.f === 1 ? 'xanh' : 'do'}" style="margin-top:12px">${kt.f === 1 ? '🎉 Chính xác!' : c.loai === 'DS' ? `Em đúng ${kt.k}/4 ý.` : 'Chưa đúng.'} Đáp án: <b>${dapAnChu(c, i)}</b></div>${c.lg ? `<div class="loi-giai">💡 ${toan(c.lg)}</div>` : ''}` : ''}
+</div>
+<div class="hang" style="justify-content:space-between;margin-top:6px">
+  <button class="nut phu" data-act="hs-lui" ${vt === 0 ? 'disabled style="opacity:.4"' : ''}>← Câu trước</button>
+  ${h.luyen ? `<button class="nut ngoc" data-act="hs-kiem">✔ Kiểm tra</button>` : ''}
+  ${vt < ds.length - 1 ? `<button class="nut" data-act="hs-toi">Câu sau →</button>` : h.luyen ? `<button class="nut cam" data-act="hs-het-luyen">🏁 Xong luyện tập</button>` : `<button class="nut cam" data-act="hs-nop">📨 Nộp bài</button>`}
+</div>
+${!h.luyen ? `<div class="linh-vat" style="margin-top:16px">${svgCu(56)}<div class="bong-noi">${['Đọc kĩ đề, gạch chân dữ kiện nhé.','Câu Đúng – Sai: xét từng ý một.','Trả lời ngắn: tính xong thử lại bằng cách khác.','Không chắc? Loại trừ phương án sai trước.'][i % 4]} · Đã làm ${xong}/${ds.length} câu.</div></div>` : ''}
+</div>`;
+};
+MAN['hs-lam'].sau = () => {
+  const t = $('#hs-tln'); if(t) t.oninput = e => { S.hs.tl[dsCauDangLam()[Math.min(S.hs.cau, dsCauDangLam().length - 1)]] = e.target.value; capCham(); };
+  clearInterval(S.donghoH);
+  S.donghoH = setInterval(() => { const d = $('#dong-ho'); if(!d || S.man !== 'hs-lam') return clearInterval(S.donghoH); d.textContent = '⏱ ' + phut((Date.now() - S.hs.bd) / 1000); }, 1000);
+};
+function capCham(){ const h = S.hs, ds = dsCauDangLam(); document.querySelectorAll('.cham button').forEach((b, k) => { const j = ds[k]; if(!h.luyen) b.classList.toggle('co', daTraLoi(h.q[j], h.tl[j])); }); }
+function nopBai(){
+  const h = S.hs, de = h.de;
+  const thieu = h.q.filter((c, i) => !daTraLoi(c, h.tl[i])).length;
+  if(thieu && !h.xacNhan){ h.xacNhan = true; return bao(`Còn ${thieu} câu chưa làm — bấm Nộp bài lần nữa nếu em chắc chắn`); }
+  const khoaLan = 'tvn_lan_' + de.id + '_' + h.ma, lan = doc(khoaLan, 0) + 1; luu(khoaLan, lan);
+  h.xong = {d: de.id, h: h.ma, l: h.lop, s: Math.round((Date.now() - h.bd) / 1000), n: Date.now(), a: h.tl.slice(), p: h.p.slice(), lan};
+  h.ma_kq = maKQ(h.xong);
+  di('hs-kq');
+}
+MAN['hs-kq'] = () => {
+  const h = S.hs, de = h.de; if(!de || !h.xong) return MAN['hs']();
+  const r = chamBai(de, h.xong.a, h.xong.p), sai = h.q.map((c, i) => i).filter(i => r.cau[i].f < 1);
+  const loiKhen = r.diem >= 9 ? 'Xuất sắc! Em nắm bài rất chắc.' : r.diem >= 7 ? 'Tốt lắm! Xem lại vài câu sai là trọn điểm.' : r.diem >= 5 ? 'Em đã qua mốc 5 — luyện lại câu sai để lên điểm nhé.' : 'Đừng nản! Đọc lời giải rồi bấm «Luyện lại câu sai».';
+  return `<div class="lop-hs">
+<div class="the" style="text-align:center">
+  <div class="hang" style="justify-content:center;gap:24px">${svgDongHo(r.diem)}<div style="text-align:left;min-width:240px"><h2>${esc(h.xong.h)} · lần ${h.xong.lan}</h2><p class="mo" style="margin:0 0 6px">${loiKhen}</p>
+  ${['NB','TH','VD'].map(m => `<div class="muc-bar" style="grid-template-columns:96px 1fr 64px"><span class="chip ${m}">${MUC[m].ten}</span><span class="ong"><i style="width:${r.muc[m][1] ? r.muc[m][0] / r.muc[m][1] * 100 : 0}%;background:${MUC[m].mau}"></i></span><b>${so(r[m])}/${so(r.muc[m][1] / r.toi * 10)}</b></div>`).join('')}
+  <small style="color:var(--phu)">⏱ ${phut(h.xong.s)}</small></div></div>
+</div>
+<div class="the" style="margin-top:14px;border:2px solid var(--nhan)">
+  <h3>📨 Gửi kết quả cho thầy cô</h3>
+  <p class="mo" style="margin:0 0 8px;font-size:15px">Bấm <b>Chép mã kết quả</b> rồi dán vào nhóm Zalo lớp (hoặc tải file gửi).</p>
+  <textarea class="ma" readonly style="min-height:70px">${esc(h.ma_kq)}</textarea>
+  <div class="hang" style="margin-top:8px"><button class="nut cam" data-act="hs-chep-kq">📋 Chép mã kết quả</button><button class="nut phu" data-act="hs-tai-kq">⬇️ Tải file kết quả</button></div>
+</div>
+<div class="hang" style="margin:16px 0">${sai.length ? `<button class="nut" data-act="hs-luyen">🔁 Luyện lại ${sai.length} câu chưa đúng (không tính điểm)</button>` : ''}<button class="nut phu" data-act="hs-lam-lai">↺ Làm lại cả đề</button></div>
+<h3>Xem lại bài làm</h3>
+${h.q.map((c, i) => { const k = r.cau[i], tl = h.xong.a[i], hv = h.hv[i] || [0, 1, 2, 3];
+  const em = c.loai === 'DS' ? (tl || []).map((x, j) => 'abcd'[j] + ') ' + (x === 1 ? 'Đ' : x === 0 ? 'S' : '—')).join('  ') : c.loai === 'TN' ? (tl ? chuHV(i, 'ABCD'.indexOf(tl)) : '—') : (tl || '—');
+  return `<div class="cau" style="border-left:6px solid ${k.f === 1 ? 'var(--dung)' : k.f > 0 ? '#f59e0b' : 'var(--sai)'}"><div class="dau"><b>Câu ${i + 1}</b><span class="chip ${c.muc}">${MUC[c.muc].ten}</span><span class="chip loai">${LOAI[c.loai]}</span><b style="margin-left:auto;color:${k.f === 1 ? 'var(--dung)' : k.f > 0 ? '#b45309' : 'var(--sai)'}">${k.f === 1 ? '✔' : k.f > 0 ? '◐' : '✘'} ${so(k.f * c.diem)}/${so(c.diem)} đ</b></div><div class="noi">${toan(c.de)}</div>
+  ${c.loai === 'TN' ? `<div style="font-size:15px;margin-top:6px">${hv.map((g, j) => `<div style="${'ABCD'[g] === c.da ? 'color:var(--dung);font-weight:700' : 'ABCD'[g] === tl ? 'color:var(--sai);text-decoration:line-through' : ''}">${'ABCD'[j]}. ${toan(c.lc[g])}</div>`).join('')}</div>` : c.loai === 'DS' ? `<div style="font-size:15px;margin-top:6px">${c.y.map((x, j) => `<div>${'abcd'[j]}) ${toan(x)}</div>`).join('')}</div>` : ''}
+  <div style="margin-top:8px;font-size:15.5px">Em chọn: <b style="color:${k.f === 1 ? 'var(--dung)' : 'var(--sai)'}">${esc(em)}</b> · Đáp án: <b style="color:var(--dung)">${dapAnChu(c, i)}</b></div>${c.lg ? `<div class="loi-giai">💡 ${toan(c.lg)}</div>` : ''}</div>`; }).join('')}
+</div>`;
+};
+MAN['hs-kq'].sau = () => { const r = chamBai(S.hs.de, S.hs.xong.a, S.hs.xong.p); am(r.diem >= 5 ? 'xong' : 'sai'); if(r.diem >= 8 && !S.mau) phao(); };
+
+/* ---------- sự kiện ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if(!b || b.tagName === 'SELECT' || (b.tagName === 'INPUT' && b.type !== 'checkbox')) return;
+  const act = b.dataset.act, h = S.hs;
+  switch(act){
+    case 'di': if(S.cheDoHS) return; di(b.dataset.man); break;
+    case 'ai-lop': S.ai.lop = b.dataset.v; S.ai.chuong = 0; S.ai.bai = []; ve(); break;
+    case 'ai-khung': S.ai.khung = b.dataset.v; ve(); break;
+    case 'ai-sode': S.ai.soDe = +b.dataset.v; ve(); break;
+    case 'xem-tron': S.soan.xem = tronDe(S.soan.kq.de); ve(); break;
+    case 'ai-bai': { const v = +b.value; S.ai.bai = b.checked ? S.ai.bai.concat(v) : S.ai.bai.filter(x => x !== v); const l = $('#lenh'); if(l) l.textContent = cauLenhAI(); break; }
+    case 'chep-lenh': chep(cauLenhAI()); break;
+    case 'de-mau': S.soan.txt = DE_MAU; S.soan.kq = phanTichDe(DE_MAU); ve(); am('dung'); break;
+    case 'xoa-o': S.soan.txt = ''; S.soan.kq = null; ve(); break;
+    case 'kiem-de': { S.soan.txt = $('#o-de').value; S.soan.kq = phanTichDe(S.soan.txt); ve(); am(S.soan.kq.loi.length ? 'sai' : 'dung'); break; }
+    case 'luu-de': {
+      const k = S.soan.kq; if(!k || k.loi.length) return bao('Đề còn lỗi — sửa rồi Kiểm đề lại');
+      const ds = kho(), de = Object.assign({}, k.de);
+      if(S.soan.suaId && ds.some(d => d.id === S.soan.suaId)){ de.id = S.soan.suaId; de.tao = Date.now(); ds.splice(ds.findIndex(d => d.id === de.id), 1, de); }
+      else if(S.soan.txt.trim() === DE_MAU.trim() && !ds.some(d => d.id === ID_MAU)){ Object.assign(de, nganHangMau()); ds.push(de); }
+      else { de.id = 'D' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); de.tao = Date.now(); ds.push(de); }
+      if(luuKho(ds)){ S.deChon = de.id; S.soan.suaId = null; bao('Đã lưu đề vào kho ✔'); am('xong'); di('gv-giao'); }
+      break;
+    }
+    case 'tai-file-hs': {
+      const de = deDangChon(); if(!de) return;
+      const m = await maDe(de);
+      let t = NGUON_GOC.replace(new RegExp('<script id="' + ID_NHUNG + '"[^>]*>[^<]*<' + '/script>\\n?'), '');
+      t = t.replace('</head>', '<script id="' + ID_NHUNG + '" type="text/plain">' + m + '<' + '/script>\n</head>');
+      taiVe('Bai tap Toan ' + tenFile(de.ten) + '.html', t, 'text/html'); bao('Đã tải file — gửi file này vào nhóm Zalo lớp'); break;
+    }
+    case 'chep-ma-de': chep(($('#o-ma-de') || {}).value || ''); break;
+    case 'chep-link': chep(($('#o-link') || {}).value || ''); break;
+    case 'chep-tin': { const de = deDangChon(); if(de) chep(tinNhan(de)); break; }
+    case 'nhan-kq': nhanKQ(($('#o-kq') || {}).value || ''); break;
+    case 'chinh-sach': S.chinhSach = b.dataset.v; ve(); break;
+    case 'tai-xlsx': case 'tai-csv': {
+      const de = deDangChon(); if(!de) return; const x = bangXuat(de);
+      if(!x.dong.length) return bao('Chưa có bài nộp để tải');
+      if(act === 'tai-xlsx') taiVe(x.ten + '.xlsx', xlsx(x.dau, x.dong, 'Diem'));
+      else taiVe(x.ten + '.csv', '\ufeff' + [x.dau].concat(x.dong).map(r => r.map(v => typeof v === 'number' ? String(v) : '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n'), 'text/csv');
+      bao('Đã tải file điểm ✔'); break;
+    }
+    case 'lenh-phan-tich': {
+      const de = deDangChon(); if(!de) return; const {hang, tiLe} = tongHop(de);
+      if(!hang.length) return bao('Chưa có bài nộp');
+      const d = hang.map(x => x.r.diem);
+      chep(`Tôi là giáo viên Toán lớp ${de.lop} (SGK Kết nối tri thức). Lớp vừa làm bài tập về nhà «${de.ten}» (${hang.length} bài, điểm trung bình ${so(d.reduce((a, b) => a + b, 0) / d.length, 1)}/10). Tỉ lệ làm đúng từng câu:\n` + de.cau.map((c, i) => `- Câu ${i + 1} [${LOAI[c.loai]} – ${MUC[c.muc].ten}] đúng ${Math.round(tiLe[i] * 100)}%: ${c.de.replace(/\n/g, ' ')}`).join('\n') + `\n\nHãy: (1) chỉ ra 2–3 lỗi tư duy học sinh có thể đang mắc ở các câu dưới 50%; (2) gợi ý 10 phút chữa bài đầu tiết sau; (3) đề xuất 3 câu luyện thêm cùng dạng, có đáp án. Không đoán về từng học sinh.`);
+      break;
+    }
+    case 'xoa-kq': {
+      const de = deDangChon(); if(!de || S.mau) return;
+      if(b.dataset.chac !== '1'){ b.dataset.chac = '1'; b.textContent = '⚠️ Bấm lần nữa để xoá hẳn'; return; }
+      luu('tvn_kq_' + de.id, []); bao('Đã xoá kết quả của đề này'); ve(); break;
+    }
+    case 'sao-luu': {
+      const ds = kho(), kq = {}; ds.forEach(d => { kq[d.id] = kqCua(d.id); });
+      taiVe('Sao luu Toan Ve Nha ' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({app:'toan-ve-nha', v:1, kho:ds, kq}, null, 1), 'application/json');
+      bao('Đã tải bản sao lưu ✔'); break;
+    }
+    case 'mo-giao': S.deChon = b.dataset.id; di('gv-giao'); break;
+    case 'mo-diem': S.deChon = b.dataset.id; di('gv-diem'); break;
+    case 'sua-de': { const de = layDe(b.dataset.id); if(!de) return; S.soan.txt = deThanhChu(de); S.soan.kq = phanTichDe(S.soan.txt); S.soan.suaId = de.id; di('gv-soan'); break; }
+    case 'xoa-de': {
+      if(b.dataset.chac !== '1'){ b.dataset.chac = '1'; b.textContent = '⚠️ Xoá?'; return; }
+      luuKho(kho().filter(d => d.id !== b.dataset.id)); try{ localStorage.removeItem('tvn_kq_' + b.dataset.id); }catch(e2){}
+      bao('Đã xoá đề'); ve(); break;
+    }
+    case 'hs-mo-ma': {
+      try{ h.de = await docMaDe(($('#o-ma-hs') || {}).value || ''); bao('Đã mở đề ✔'); am('dung'); ve(); }
+      catch(err){ bao(err.message || 'Mã đề không đúng'); am('sai'); }
+      break;
+    }
+    case 'hs-bat-dau': batDau(); break;
+    case 'hs-chon': { const i = dsCauDangLam()[h.cau]; if(h.luyen && h.kiem[i]) return; h.tl[i] = b.dataset.v; h.xacNhan = false; ve(); break; }
+    case 'hs-ds': { const i = dsCauDangLam()[h.cau]; if(h.luyen && h.kiem[i]) return; h.tl[i] = h.tl[i].slice(); h.tl[i][+b.dataset.k] = +b.dataset.v; h.xacNhan = false; ve(); break; }
+    case 'hs-den': h.cau = +b.dataset.v; ve(); break;
+    case 'hs-lui': if(h.cau > 0){ h.cau--; ve(); } break;
+    case 'hs-toi': if(h.cau < dsCauDangLam().length - 1){ h.cau++; ve(); } break;
+    case 'hs-kiem': {
+      const i = dsCauDangLam()[h.cau], c = h.q[i];
+      if(!daTraLoi(c, h.tl[i])) return bao('Em trả lời trước rồi bấm Kiểm tra');
+      h.kiem[i] = chamCau(c, h.tl[i]); ve(); am(h.kiem[i].f === 1 ? 'dung' : 'sai'); if(h.kiem[i].f === 1) phao(50);
+      break;
+    }
+    case 'hs-het-luyen': {
+      const n = h.luyen.filter(i => h.kiem[i] && h.kiem[i].f === 1).length;
+      bao(`Luyện xong: đúng ${n}/${h.luyen.length} câu` + (n === h.luyen.length ? ' 🎉' : ''));
+      h.luyen = null; h.tl = h.xong.a.slice(); di('hs-kq'); break;
+    }
+    case 'hs-nop': nopBai(); break;
+    case 'hs-chep-kq': chep(h.ma_kq); break;
+    case 'hs-tai-kq': taiVe('Ket qua ' + h.ma + ' - ' + tenFile(h.de.ten) + '.txt', 'Mã kết quả bài tập Toán — gửi cho thầy cô:\n' + h.ma_kq + '\n', 'text/plain'); break;
+    case 'hs-luyen': {
+      const r = chamBai(h.de, h.xong.a, h.xong.p);
+      h.luyen = h.q.map((c, i) => i).filter(i => r.cau[i].f < 1);
+      h.tl = h.q.map(c => c.loai === 'DS' ? [null, null, null, null] : c.loai === 'TN' ? null : '');
+      h.kiem = {}; h.cau = 0; di('hs-lam'); break;
+    }
+    case 'hs-lam-lai': batDau(); break;
+  }
+});
+document.addEventListener('change', e => {
+  const s = e.target.closest('select[data-act="chon-de"]'); if(!s) return;
+  S.deChon = s.value; ve();
+});
+function deThanhChu(de){
+  return `TIÊU ĐỀ: ${de.ten}\nLỚP: ${de.lop}\nTHỜI GIAN: ${de.tg}\n\n` + de.cau.map((c, i) => {
+    let t = (c.vt === 1 || i === 0 ? `=== ĐỀ ${c.deSo || 1} ===\n` : '') + `Câu ${c.vt || i + 1} [${c.loai === 'DS' ? 'ĐS' : c.loai}-${c.muc}] ${c.de}\n`;
+    if(c.diem !== 1) t += `Điểm: ${String(c.diem).replace('.', ',')}\n`;
+    if(c.loai === 'TN') t += c.lc.map((x, k) => 'ABCD'[k] + '. ' + x).join('\n') + `\nĐáp án: ${c.da}\n`;
+    else if(c.loai === 'DS') t += c.y.map((x, k) => 'abcd'[k] + ') ' + x).join('\n') + `\nĐáp án: ${c.da.map(x => x ? 'Đ' : 'S').join(' ')}\n`;
+    else t += `Đáp án: ${c.da}\n`;
+    return t + (c.lg ? `Lời giải: ${c.lg}\n` : '');
+  }).join('\n');
+}
+
+/* ---------- khởi động: đề nhúng, link, chế độ chụp ---------- */
+(async function(){
+  const ts = {}; const [man, ...ps] = (location.hash.slice(1) || '').split('&');
+  ps.forEach(p => { const i = p.indexOf('='); if(i > 0) ts[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); });
+  const nhung = document.getElementById(ID_NHUNG);
+  if(nhung){
+    S.cheDoHS = true;
+    try{ S.hs.de = nhung.textContent.trim() === 'MAU' ? nganHangMau() : await docMaDe(nhung.textContent); }catch(e){ bao('File bài tập bị hỏng — xin thầy cô gửi lại'); }
+    return di('hs');
+  }
+  if(ts.de){ try{ S.hs.de = await docMaDe(ts.de); S.cheDoHS = true; return di('hs'); }catch(e){ bao('Link bài tập bị hỏng'); } }
+  if(ts.mau === '1'){
+    S.mau = true; document.body.classList.add('tat-hieu-ung');
+    const de = deMau(); S.deChon = 'mau';
+    if(man === 'gv-soan'){ S.soan.txt = DE_MAU; S.soan.kq = phanTichDe(DE_MAU); }
+    if(man === 'gv-ai'){ S.ai.lop = ts.lop || '7'; S.ai.chuong = +(ts.chuong || 5); S.ai.bai = [20, 21]; S.ai.khung = ts.khung || 'B'; }
+    if(man && man.startsWith('hs')){
+      const h = S.hs, tr = tronDe(de, ngauNhien(+(ts.tron || 7)));
+      h.de = de; h.ma = 'HS07'; h.lop = '9B4'; h.bd = Date.now() - 754000; h.p = tr.p; h.hv = tr.hv; h.q = h.p.map(i => de.cau[i]);
+      h.tl = h.q.map(c => c.loai === 'DS' ? c.da.slice() : c.da);
+      const loai = l => h.q.map((c, i) => c.loai === l ? i : -1).filter(i => i >= 0), iTN = loai('TN'), iDS = loai('DS'), iTL = loai('TLN');
+      const sai = [iTN[1], iTN[5], iDS[0], iDS[2], iTL[2]];
+      h.tl[sai[0]] = 'ABCD'.replace(h.tl[sai[0]], '')[0]; h.tl[sai[1]] = 'ABCD'.replace(h.tl[sai[1]], '')[1];
+      h.tl[sai[2]][2] = 1 - h.tl[sai[2]][2]; h.tl[sai[3]][0] = 1 - h.tl[sai[3]][0]; h.tl[sai[3]][3] = 1 - h.tl[sai[3]][3]; h.tl[sai[4]] = String(+h.tl[sai[4]] + 2);
+      h.cau = +(ts.cau || 4);
+      if(man === 'hs-kq' || ts.luyen === '1'){ h.xong = {d:'mau', h:'HS07', l:'9B4', s:754, n:Date.now(), a:h.tl.slice(), p:h.p.slice(), lan:1}; h.ma_kq = maKQ(h.xong); }
+      if(ts.luyen === '1'){ h.luyen = sai; h.cau = 4; const j = sai[4]; h.tl = h.q.map(c => c.loai === 'DS' ? [null, null, null, null] : c.loai === 'TN' ? null : ''); h.tl[j] = h.q[j].da; h.kiem = {[j]: chamCau(h.q[j], h.q[j].da)}; }
+    }
+  }
+  di(MAN[man] ? man : 'trang-chu', ts.mau === '1' ? {mau:1} : {});
+})();
+</script>
+</body>
+</html>

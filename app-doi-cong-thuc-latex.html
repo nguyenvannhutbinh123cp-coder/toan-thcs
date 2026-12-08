@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đổi công thức LaTeX — Thầy Nhựt Bình</title>
+<!-- App «Đổi công thức LaTeX» — một file, chạy không cần mạng, không gửi dữ liệu đi.
+     Đọc file Word (.docx) có mã LaTeX $...$ → trả file Word có công thức Toán thật (OMML, Word 2010+)
+     hoặc file chuẩn hoá cho MathType (Toggle TeX). Không dùng thư viện ngoài. -->
+<style>
+:root{
+  --nen1:#eef6f1; --nen2:#e6eef9; --mat:#ffffff; --chu:#1f2d27; --mo:#5d6b64;
+  --chinh:#1b6b3a; --chinh2:#2e8b57; --nhan:#e8650a; --xanhduong:#1f6f9f;
+  --dung:#1e9e5a; --sai:#d62828; --vien:#d7e2dc; --bong:0 10px 30px rgba(20,60,40,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--chu);
+  background:radial-gradient(circle at 8% 10%,#d8f0e2 0,transparent 40%),radial-gradient(circle at 95% 0%,#dbe8fb 0,transparent 45%),linear-gradient(160deg,var(--nen1),var(--nen2));min-height:100vh}
+.vo{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+header h1{margin:0;font-size:30px;line-height:1.15;background:linear-gradient(90deg,var(--chinh),var(--xanhduong));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:4px 0 0;color:var(--mo);font-size:15px}
+.n.cam{background:#e8650a;color:#fff}
+.dsfile{margin-top:10px;border:1px solid #d7e6dd;border-radius:12px;overflow:hidden}
+.dsfile .dong{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid #eef4f0;font-size:14px;cursor:pointer}
+.dsfile .dong:first-child{border-top:0}
+.dsfile .dong.dang{background:#eef7f1}
+.dsfile .ten{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsfile .tt{font-weight:600;white-space:nowrap}
+.dsfile .tt.tot{color:#1b7a43}.dsfile .tt.xau{color:#c0392b}
+.dsfile .dau{padding:8px 12px;background:#f3f8f5;font-weight:700;font-size:14px}
+.giay .hinh{text-align:center;margin:8px 0}.giay .hinh svg{max-width:100%;height:auto}
+.giay pre.mahinh{background:#fff3cd;border:1px dashed #e0b000;padding:6px 8px;font-size:11px;white-space:pre-wrap;max-height:160px;overflow:auto}
+.tac-gia{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:999px;background:#e8f3ec;color:var(--chinh);font-size:14px;font-weight:600}
+.buoc{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.buoc div{flex:1 1 220px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.75);border:1px solid var(--vien);border-radius:16px;padding:10px 14px;box-shadow:var(--bong)}
+.buoc b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-size:17px;flex:none}
+.luoi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:900px){.luoi{grid-template-columns:1fr}}
+.the{background:var(--mat);border:1px solid var(--vien);border-radius:20px;box-shadow:var(--bong);padding:16px}
+.the h2{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
+.tha{border:3px dashed #9cc7ad;border-radius:18px;padding:22px 14px;text-align:center;background:linear-gradient(180deg,#f6fbf8,#eef7f2);cursor:pointer;transition:.2s}
+.tha:hover,.tha.keo{border-color:var(--chinh);background:#e5f4ea;transform:translateY(-2px)}
+.tha strong{display:block;font-size:19px;margin-top:6px;color:var(--chinh)}
+.tha span{color:var(--mo);font-size:14px}
+.tenfile{margin-top:10px;font-weight:600;color:var(--xanhduong);word-break:break-all}
+.tab{display:flex;gap:6px;margin:14px 0 8px}
+.tab button{flex:1;border:1px solid var(--vien);background:#f4f7f5;border-radius:12px;padding:8px;font:inherit;cursor:pointer}
+.tab button.chon{background:var(--chinh);color:#fff;border-color:var(--chinh)}
+textarea{width:100%;min-height:210px;border:1px solid var(--vien);border-radius:14px;padding:12px;font:14px/1.5 Consolas,"Courier New",monospace;resize:vertical;background:#fbfcfb}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.n{min-height:44px;border:0;border-radius:14px;padding:10px 16px;font:600 15px "Segoe UI",system-ui,sans-serif;cursor:pointer;transition:.15s;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+button.n:hover{transform:translateY(-2px)} button.n:active{transform:translateY(1px)}
+button.n:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.n.xanh{background:linear-gradient(135deg,#1e9e5a,#1b6b3a)} .n.duong{background:linear-gradient(135deg,#2f8ccc,#1f5f8f)}
+.n.phu{background:#fff;color:var(--chu);border:1px solid var(--vien);box-shadow:none}
+.so{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.chip{flex:1 1 140px;border-radius:16px;padding:10px 12px;color:#fff;box-shadow:var(--bong)}
+.chip b{display:block;font-size:30px;line-height:1}
+.chip span{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#25a866,#1b6b3a)} .c2{background:linear-gradient(135deg,#ef5350,#c62828)} .c3{background:linear-gradient(135deg,#3d9bd6,#1f5f8f)}
+.giay{background:#fff;border:1px solid #e3e3e3;border-radius:6px;min-height:340px;max-height:62vh;overflow:auto;padding:22px 26px;box-shadow:inset 0 0 0 1px #f3f3f3;font-family:"Times New Roman",serif;font-size:17px;line-height:1.55}
+.giay p{margin:0 0 6px} .giay .h1{text-align:center;font-weight:700;font-size:20px} .giay .h2,.giay .h3{font-weight:700}
+.giay table{border-collapse:collapse;width:100%;margin:6px 0} .giay td{border:1px solid #999;padding:4px 6px;vertical-align:top}
+.giay .trong{color:var(--mo);font-family:"Segoe UI",sans-serif;text-align:center;padding:40px 10px}
+math{font-family:"Cambria Math","STIX Two Math",serif;font-size:1.05em}
+.ok{background:rgba(30,158,90,.10);border-radius:4px;padding:0 2px}
+.loi{background:#ffe3e3;color:var(--sai);border-bottom:2px solid var(--sai);font-family:Consolas,monospace;font-size:14px;cursor:help;border-radius:3px;padding:0 3px}
+.dsloi{margin-top:10px;font-size:14px}
+.dsloi div{padding:6px 10px;border-left:4px solid var(--sai);background:#fff4f4;border-radius:8px;margin-bottom:6px;cursor:pointer}
+.dsloi code{color:var(--sai)}
+.nhay{animation:nhay .9s 2}
+@keyframes nhay{50%{background:#ffd54f}}
+.thong{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:14px;display:none}
+.thong.hien{display:block} .thong.tot{background:#e6f6ec;color:#155c33} .thong.xau{background:#fdeaea;color:#8b1c1c}
+.tick{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:12px;background:#eef7f2;border:1px solid var(--vien);font-size:15px;cursor:pointer}
+.tick input{width:22px;height:22px;accent-color:var(--chinh)}
+.huongdan{margin-top:12px;font-size:14px;color:var(--mo);background:#f7faf8;border-radius:12px;padding:10px 12px}
+.huongdan b{color:var(--chu)}
+footer{margin-top:18px;text-align:center;color:var(--mo);font-size:13px}
+.ban-nhap{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:999px;padding:4px 12px;font-weight:600;margin-bottom:6px}
+.phao{position:fixed;pointer-events:none;width:10px;height:14px;border-radius:2px;top:-20px;animation:roi 1.6s ease-in forwards;z-index:9}
+@keyframes roi{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e8b57"/><stop offset="1" stop-color="#1f5f8f"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f3ee"/></linearGradient>
+</defs></svg>
+<div class="vo">
+<header>
+  <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
+    <rect x="3" y="3" width="68" height="68" rx="18" fill="url(#gA)"/>
+    <rect x="13" y="12" width="32" height="42" rx="5" fill="url(#gB)"/>
+    <text x="19" y="30" font-family="Consolas,monospace" font-size="9" fill="#1b6b3a">$\frac$</text>
+    <path d="M18 38h22M18 44h16M18 49h19" stroke="#9db8a8" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M46 36l8 0m-3-4l4 4-4 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(51 44)"><rect x="-6" y="-12" width="20" height="24" rx="4" fill="#fff"/>
+    <text x="4" y="-2" text-anchor="middle" font-family="Cambria Math,serif" font-size="9" font-style="italic" fill="#1f2d27">x</text>
+    <line x1="-1" y1="1" x2="9" y2="1" stroke="#1f2d27" stroke-width="1.3"/>
+    <text x="4" y="9.5" text-anchor="middle" font-family="Cambria Math,serif" font-size="9" fill="#1f2d27">2</text></g>
+  </svg>
+  <div>
+    <h1>Đổi công thức LaTeX → Word · MathType</h1>
+    <p>Chọn <b>file bất kỳ</b> có mã LaTeX ($…$, \(…\), \[…\]) — Word, văn bản từ AI, tài liệu tự gõ → nhận lại file có <b>công thức Toán thật</b> hoặc file <b>sẵn sàng cho MathType</b>. Mã hình <b>TikZ</b> tự vẽ thành <b>hình ảnh</b>; đề viết dạng <code>\begin{ex}…\choice</code> tự thành câu A, B, C, D.</p>
+    <div class="tac-gia">Tác giả: Thầy Nguyễn Văn Nhựt Bình · THCS Vĩnh Thạnh Trung</div>
+  </div>
+</header>
+
+<div class="buoc">
+  <div><b style="background:var(--chinh)">1</b><span>Chọn file có mã LaTeX (.docx, .txt, .md, .tex) hoặc dán văn bản</span></div>
+  <div><b style="background:var(--nhan)">2</b><span>Xem trước — chỗ <span style="color:var(--sai);font-weight:700">đỏ</span> là mã cần sửa</span></div>
+  <div><b style="background:var(--xanhduong)">3</b><span>Tải file công thức Toán hoặc file cho MathType</span></div>
+</div>
+
+<div class="luoi">
+  <section class="the">
+    <h2>📄 File của thầy cô</h2>
+    <div class="tha" id="tha" tabindex="0" role="button" aria-label="Chọn file Word">
+      <svg width="84" height="70" viewBox="0 0 84 70" aria-hidden="true">
+        <rect x="18" y="4" width="44" height="58" rx="6" fill="#fff" stroke="#2b579a" stroke-width="3"/>
+        <rect x="8" y="20" width="30" height="26" rx="5" fill="#2b579a"/>
+        <text x="23" y="39" text-anchor="middle" font-family="Segoe UI,Arial" font-weight="700" font-size="17" fill="#fff">W</text>
+        <path d="M44 20h12M44 28h12M44 36h12M44 44h12" stroke="#9fb3d6" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="66" cy="54" r="13" fill="#1e9e5a"/><path d="M66 47v14m-6-6l6 6 6-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 66 54)"/>
+      </svg>
+      <strong>Bấm để chọn file</strong>
+      <span>Word .docx · .txt · .md · .tex — chọn <b>một hoặc nhiều file</b> cùng lúc, hoặc kéo thả vào đây</span>
+      <div class="tenfile" id="tenfile"></div>
+    </div>
+    <input type="file" id="chonfile" multiple accept=".docx,.txt,.md,.tex,.markdown,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+
+    <div class="tab">
+      <button id="tabFile" class="chon">Dùng file</button>
+      <button id="tabDan">Dán văn bản (dự phòng)</button>
+    </div>
+    <div id="vungDan" hidden>
+      <textarea id="vanban" placeholder="Dán văn bản có mã LaTeX vào đây (cả dấu $...$)…"></textarea>
+      <div class="nut">
+        <button class="n phu" id="nutViDu">Dán ví dụ</button>
+        <button class="n phu" id="nutXoa">Xoá</button>
+      </div>
+    </div>
+
+    <label class="tick"><input type="checkbox" id="chuan13" checked> Chữ <b>Times New Roman</b>, cỡ <b>13</b> cho cả file (kể cả công thức)</label>
+    <div class="nut" style="margin-top:8px">
+      <button class="n xanh" id="nutWord" disabled>⬇ Tải file công thức Toán (Word)</button>
+      <button class="n duong" id="nutMT" disabled>⬇ Tải file cho MathType (rồi bấm Toggle TeX)</button>
+    </div>
+    <div class="nut" id="vungKhac" hidden style="margin-top:8px">
+      <button class="n cam" id="nutKhac">🔄 Đổi file khác</button>
+    </div>
+    <div class="thong" id="thong"></div>
+    <div class="dsfile" id="dsfile" hidden></div>
+    <div class="huongdan">
+      <b>File công thức Toán:</b> mở bằng Word 2010 trở lên, công thức đã sẵn, bấm vào sửa được.<br>
+      <b>File cho MathType:</b> mở file → <b>Ctrl + A</b> → thẻ <b>MathType</b> → <b>Toggle TeX</b>.<br><b>Tự động hoàn toàn:</b> kéo <b>một hoặc nhiều</b> file MathType vừa tải, thả một lượt vào công cụ <b>«Doi-sang-MathType (keo tha file vao day)»</b> đi kèm app → máy tự đổi, ra file «… (MathType xong).docx».<br>
+      <button class="n phu" id="nutQD" style="margin-top:8px;min-height:36px;padding:6px 12px">📋 Chép quy định công thức để dán vào câu lệnh AI (NotebookLM, Gemini, ChatGPT…)</button>
+    </div>
+  </section>
+
+  <section class="the">
+    <h2>👀 Xem trước</h2>
+    <div class="so">
+      <div class="chip c1"><b id="soOk">0</b><span>công thức đổi được</span></div>
+      <div class="chip c2"><b id="soLoi">0</b><span>chỗ mã cần sửa</span></div>
+      <div class="chip c3"><b id="soKieu">—</b><span>kiểu mã</span></div>
+    </div>
+    <div class="giay" id="giay"><div class="trong">
+      <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="8" width="76" height="74" rx="8" fill="#f1f6f3" stroke="#cfe0d6" stroke-width="2"/>
+      <text x="60" y="44" text-anchor="middle" font-family="Cambria Math,serif" font-size="20" font-style="italic" fill="#1b6b3a">x =</text>
+      <line x1="34" y1="58" x2="86" y2="58" stroke="#cfe0d6" stroke-width="3" stroke-linecap="round"/><line x1="34" y1="68" x2="72" y2="68" stroke="#cfe0d6" stroke-width="3" stroke-linecap="round"/></svg>
+      <div>Chọn file để xem công thức ở đây.</div></div></div>
+    <div class="dsloi" id="dsloi"></div>
+  </section>
+</div>
+<footer><div>© Thầy Nguyễn Văn Nhựt Bình — THCS Vĩnh Thạnh Trung</div>Chạy ngay trên máy, không cần mạng, không gửi file đi đâu. Nội dung toán giữ nguyên — thầy cô soát lại đáp án.</footer>
+</div>
+
+<script id="loi">
+"use strict";
+/* ===================== 1. ĐỌC MÃ CÔNG THỨC (LaTeX + dạng tuyến tính) ===================== */
+const KY_HIEU = {
+  triangle:"△",in:"∈",notin:"∉",ni:"∋",parallel:"∥",nparallel:"∦",perp:"⊥",cdot:"⋅",times:"×",div:"÷",ast:"∗",star:"⋆",
+  Rightarrow:"⇒",Leftrightarrow:"⇔",Leftarrow:"⇐",rightarrow:"→",to:"→",leftarrow:"←",leftrightarrow:"↔",implies:"⇒",iff:"⇔",mapsto:"↦",
+  le:"≤",leq:"≤",ge:"≥",geq:"≥",ne:"≠",neq:"≠",pm:"±",mp:"∓",approx:"≈",equiv:"≡",sim:"∼",simeq:"≃",cong:"≅",propto:"∝",
+  circ:"∘",angle:"∠",degree:"°",infty:"∞",subset:"⊂",subseteq:"⊆",supset:"⊃",supseteq:"⊇",cup:"∪",cap:"∩",setminus:"∖",
+  emptyset:"∅",varnothing:"∅",forall:"∀",exists:"∃",ldots:"…",dots:"…",cdots:"⋯",vdots:"⋮",prime:"′",neg:"¬",land:"∧",lor:"∨",
+  sum:"∑",prod:"∏",int:"∫",partial:"∂",nabla:"∇",lbrace:"{",rbrace:"}",langle:"⟨",rangle:"⟩",lfloor:"⌊",rfloor:"⌋",mid:"∣",
+  alpha:"α",beta:"β",gamma:"γ",delta:"δ",Delta:"Δ",epsilon:"ε",varepsilon:"ε",theta:"θ",lambda:"λ",mu:"μ",pi:"π",rho:"ρ",
+  sigma:"σ",Sigma:"Σ",tau:"τ",varphi:"φ",phi:"φ",omega:"ω",Omega:"Ω",Gamma:"Γ",Pi:"Π",Phi:"Φ",
+  "{":"{","}":"}","%":"%","|":"‖","#":"#","&":"&","_":"_","$":"$"
+};
+const CHU_TOAN = new Set(["alpha","beta","gamma","delta","Delta","epsilon","varepsilon","theta","lambda","mu","pi","rho","sigma","tau","varphi","phi","omega","Omega","Gamma","Pi","Phi","infty","emptyset","varnothing","triangle","angle","partial","nabla"]);
+const SO_DAC_BIET = {R:"ℝ",N:"ℕ",Z:"ℤ",Q:"ℚ",C:"ℂ"};
+const HAM = new Set(["sin","cos","tan","cot","log","ln","lg","max","min","lim","exp","sinh","cosh","gcd","arcsin","arccos","arctan"]);
+const KHOANG = {",":"\u2009",";":"\u2005",":":"\u2005"," ":" ",quad:"\u2003",qquad:"\u2003\u2003","!":""};
+const BO_QUA = new Set(["displaystyle","textstyle","limits","nolimits","big","Big","bigg","Bigg","bigl","bigr","Bigl","Bigr","middle","mathstrut","nonumber"]);
+const CU_PHAP_SAI = (m) => { const e = new Error(m); e.loiMa = true; return e; };
+
+function tach(s){
+  const t=[]; let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(c==="\\"){ const m=s.slice(i).match(/^\\([A-Za-z]+|[\s\S])/); t.push({k:"cmd",v:m[1],raw:m[0]}); i+=m[0].length; continue; }
+    if(/\s/.test(c)){ let j=i; while(j<s.length&&/\s/.test(s[j])) j++; t.push({k:"sp",raw:s.slice(i,j)}); i=j; continue; }
+    if(/[0-9]/.test(c)){ const m=s.slice(i).match(/^\d+(?:[.,]\d+)*/); t.push({k:"num",v:m[0],raw:m[0]}); i+=m[0].length; continue; }
+    const cp=s.codePointAt(i), ch=String.fromCodePoint(cp); t.push({k:"ch",v:ch,raw:ch}); i+=ch.length;
+  }
+  return t;
+}
+
+class BoDoc{
+  constructor(src){ this.src=src; this.t=tach(src); this.i=0; this.tuyenTinh = !/\\[A-Za-z]/.test(src); }
+  xem(){ return this.t[this.i]; }
+  lay(){ return this.t[this.i++]; }
+  boCach(){ while(this.xem() && this.xem().k==="sp") this.i++; }
+  la(t,k,v){ return t && t.k===k && (v===undefined || t.v===v); }
+  doc(){ const r=this.chuoi(()=>false); if(this.i<this.t.length) throw CU_PHAP_SAI("thừa dấu "+this.xem().raw); return {t:"row",c:r}; }
+  chuoi(dung){
+    let ds=[];
+    for(;;){
+      if(!this.tuyenTinh) this.boCach();
+      const t=this.xem();
+      if(!t || dung(t)) break;
+      if(t.k==="ch" && (t.v==="^"||t.v==="_")){
+        this.lay(); const a=this.doiSo();
+        let goc = ds.length ? ds.pop() : {t:"mi",v:""};
+        if(goc.t==="sp"){ ds.push(goc); goc={t:"mi",v:""}; }
+        ds.push(this.gan(goc,t.v,a)); continue;
+      }
+      if(t.k==="sp"){ this.lay(); ds.push({t:"sp"}); continue; }
+      if(t.k==="ch" && t.v==="'"){ this.lay(); const goc = ds.length? ds.pop() : {t:"mi",v:""}; ds.push(this.gan(goc,"^",{t:"mo",v:"′"})); continue; }
+      ds.push(this.nguyenTo());
+    }
+    if(this.tuyenTinh) ds = gachCheo(ds);
+    return ds.filter(n=>n.t!=="sp");
+  }
+  gan(goc,loai,a){
+    if(loai==="^"){ if(goc.t==="sub") return {t:"subsup",b:goc.b,sub:goc.s,sup:a}; return {t:"sup",b:goc,s:a}; }
+    if(goc.t==="sup") return {t:"subsup",b:goc.b,sub:a,sup:goc.s};
+    return {t:"sub",b:goc,s:a};
+  }
+  doiSo(){
+    this.boCach(); const t=this.xem();
+    if(!t) throw CU_PHAP_SAI("công thức bị cụt (thiếu phần sau ^, _ hoặc lệnh)");
+    if(this.la(t,"ch","{")){ this.lay(); const c=this.chuoi(x=>this.la(x,"ch","}")); if(!this.la(this.lay(),"ch","}")) throw CU_PHAP_SAI("thiếu dấu }"); return {t:"row",c}; }
+    if(this.tuyenTinh && this.la(t,"ch","(")){ const g=this.nguyenTo(); return {t:"row",c:g.c}; }
+    if(t.k==="num" && !this.tuyenTinh && t.v.length>1){ this.lay(); this.t.splice(this.i,0,{k:"num",v:t.v.slice(1),raw:t.v.slice(1)}); return {t:"mn",v:t.v[0]}; }
+    return this.nguyenTo();
+  }
+  thoTrongNgoac(){
+    this.boCach(); const t=this.lay();
+    if(!this.la(t,"ch","{")) return t? t.raw : "";
+    let sau=1, s="";
+    for(;;){ const x=this.lay(); if(!x) throw CU_PHAP_SAI("thiếu dấu }");
+      if(this.la(x,"ch","{")) sau++; if(this.la(x,"ch","}")){ sau--; if(!sau) break; }
+      s += (x.k==="cmd" && x.v===" ")? " " : (x.k==="cmd"? (KY_HIEU[x.v]||x.raw) : x.raw); }
+    return s.replace(/~/g," ");
+  }
+  tamGiacHayDelta(v){
+    // △ABC (tên tam giác) giữ là tam giác; △ = b^2 − 4ac, √(△), △ > 0 … là biệt thức Δ
+    let j=this.i; while(this.t[j] && this.t[j].k==="sp") j++;
+    const sau=this.t[j];
+    if(v!=="Δ" && sau && sau.k==="ch" && /[A-Z]/.test(sau.v)) return {t:"mi",v:"△",dung:true};
+    return {t:"mi",v:"Δ",dung:true};
+  }
+  nguyenTo(){
+    if(!this.tuyenTinh) this.boCach();
+    const t=this.lay();
+    if(!t) throw CU_PHAP_SAI("công thức bị cụt");
+    if(t.k==="num") return {t:"mn",v:t.v};
+    if(t.k==="ch"){
+      const v=t.v;
+      if(v==="{"){ const tu=this.i; const c=this.chuoi(x=>this.la(x,"ch","}")); if(!this.la(this.lay(),"ch","}")) throw CU_PHAP_SAI("thiếu dấu }");
+        // dạng tuyến tính: {−1; 8}, {2}, {x | x>0} là ngoặc TẬP HỢP thật; {AB}, {D, E} chỉ là nhóm
+        if(this.tuyenTinh && this.t.slice(tu,this.i-1).some(x=>x.k==="num"||(x.k==="ch"&&";|-−∅".includes(x.v)))) return {t:"row",c,paren:"{"};
+        return {t:"row",c}; }
+      if(v==="}") throw CU_PHAP_SAI("thừa dấu }");
+      if(this.tuyenTinh && v==="("){ const c=this.chuoi(x=>this.la(x,"ch",")")); if(!this.la(this.lay(),"ch",")")) throw CU_PHAP_SAI("thiếu dấu )"); return {t:"row",c,paren:"("}; }
+      if(this.tuyenTinh && (v==="√"||v==="∛"||v==="∜")){ const e=this.doiSo(); return v==="√"? {t:"sqrt",e} : {t:"root",deg:{t:"mn",v:v==="∛"?"3":"4"},e}; }
+      if(/\p{L}/u.test(v)) return {t:"mi",v};
+      if(v==="π"||v==="∞") return {t:"mi",v};
+      if(v==="△"||v==="∆"||v==="Δ") return this.tamGiacHayDelta(v);
+      if(v==="-") return {t:"mo",v:"−"};
+      if(v==="*") return {t:"mo",v:"⋅"};
+      if(v==="&") return {t:"mo",v:" "};
+      return {t:"mo",v};
+    }
+    // lệnh
+    const c=t.v;
+    if(c==="frac"||c==="dfrac"||c==="tfrac"||c==="cfrac") return {t:"frac",n:this.doiSo(),d:this.doiSo()};
+    if(c==="sqrt"){ this.boCach();
+      if(this.la(this.xem(),"ch","[")){ this.lay(); const deg=this.chuoi(x=>this.la(x,"ch","]")); if(!this.la(this.lay(),"ch","]")) throw CU_PHAP_SAI("thiếu dấu ]"); return {t:"root",deg:{t:"row",c:deg},e:this.doiSo()}; }
+      return {t:"sqrt",e:this.doiSo()}; }
+    if(["text","textrm","mbox","textit","textbf","textnormal","hbox"].includes(c)) return {t:"text",v:this.thoTrongNgoac()};
+    if(c==="mathrm"||c==="operatorname"||c==="mathup") return {t:"fn",v:this.thoTrongNgoac()};
+    if(c==="mathbb"){ const s=this.thoTrongNgoac(); return {t:"mi",v:[...s].map(k=>SO_DAC_BIET[k]||k).join(""),dung:true}; }
+    if(["mathbf","mathit","boldsymbol","bm","mathcal","mathsf","mathscr"].includes(c)) return this.doiSo();
+    if(c==="widehat"||c==="hat") return {t:"acc",e:this.doiSo(),k:"mu"};
+    if(c==="overrightarrow"||c==="vec") return {t:"acc",e:this.doiSo(),k:"vec"};
+    if(c==="overline"||c==="bar") return {t:"bar",e:this.doiSo()};
+    if(c==="underline") return this.doiSo();
+    if(c==="left"||c==="right"){ this.boCach(); const d=this.lay(); if(!d) return {t:"row",c:[]};
+      if(d.k==="ch") return d.v==="."? {t:"row",c:[]} : {t:"mo",v:d.v};
+      return {t:"mo",v:KY_HIEU[d.v]||d.v}; }
+    if(BO_QUA.has(c)) return {t:"row",c:[]};
+    if(c in KHOANG) return KHOANG[c]? {t:"text",v:KHOANG[c]} : {t:"row",c:[]};
+    if(c==="\\") return {t:"row",c:[]};
+    if(c==="begin"){
+      const ten=this.thoTrongNgoac(); const hang=[]; let o=[];
+      if(ten==="array"){ this.boCach(); if(this.la(this.xem(),"ch","{")) this.thoTrongNgoac(); }
+      for(;;){
+        const c2=this.chuoi(x=>(x.k==="cmd"&&(x.v==="\\"||x.v==="end"))||this.la(x,"ch","&"));
+        o.push(...c2);
+        const x=this.lay(); if(!x) throw CU_PHAP_SAI("thiếu \\end{"+ten+"}");
+        if(this.la(x,"ch","&")){ o.push({t:"text",v:"  "}); continue; }
+        if(x.k==="cmd"&&x.v==="\\"){ hang.push({t:"row",c:o}); o=[]; continue; }
+        if(x.k==="cmd"&&x.v==="end"){ this.thoTrongNgoac(); if(o.length) hang.push({t:"row",c:o}); break; }
+      }
+      return {t: ten==="cases"? "cases" : "eqarr", rows:hang};
+    }
+    if(HAM.has(c)) return {t:"fn",v:c};
+    if(c==="triangle") return this.tamGiacHayDelta("△");
+    if(c in KY_HIEU){ const k=KY_HIEU[c]; return CHU_TOAN.has(c)? {t:"mi",v:k,dung:c==="triangle"||c==="angle"} : {t:"mo",v:k}; }
+    throw CU_PHAP_SAI("lệnh chưa hỗ trợ: \\"+c);
+  }
+}
+const DONG = {"(":")","{":"}"};
+function laBien(n){ return n.t==="sp" || (n.t==="mo" && n.v!=="′"); }
+function gachCheo(ds){
+  const ra=[];
+  for(let i=0;i<ds.length;i++){
+    const n=ds[i];
+    if(n.t==="mo" && n.v==="/"){
+      const tu=[]; while(ra.length && !laBien(ra[ra.length-1])) tu.unshift(ra.pop());
+      const mau=[]; let j=i+1; while(j<ds.length && !laBien(ds[j])){ mau.push(ds[j]); j++; }
+      if(!tu.length||!mau.length){ ra.push(...tu); ra.push(n); continue; }
+      i=j-1; ra.push({t:"frac",n:boNgoac(tu),d:boNgoac(mau)});
+    } else ra.push(n);
+  }
+  return ra;
+}
+function boNgoac(ds){ if(ds.length===1 && ds[0].t==="row" && ds[0].paren==="(") return {t:"row",c:ds[0].c}; return {t:"row",c:ds}; }
+function docCongThuc(src){ return new BoDoc(src).doc(); }
+
+/* ===================== 2. XUẤT: MathML (xem trước) · OMML (Word) · LaTeX (MathType) ===================== */
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function mml(n){
+  switch(n.t){
+    case "row": { const s=n.c.map(mml).join(""); return n.paren? `<mo>${n.paren}</mo>${s}<mo>${DONG[n.paren]}</mo>` : `<mrow>${s}</mrow>`; }
+    case "mi": return n.dung? `<mi mathvariant="normal">${esc(n.v)}</mi>` : `<mi>${esc(n.v)}</mi>`;
+    case "mn": return `<mn>${esc(n.v)}</mn>`;
+    case "mo": return `<mo>${esc(n.v)}</mo>`;
+    case "fn": return `<mi mathvariant="normal">${esc(n.v)}</mi>`;
+    case "text": return `<mtext>${esc(n.v.replace(/ /g,"\u00a0"))}</mtext>`;
+    case "frac": return `<mfrac>${mml(n.n)}${mml(n.d)}</mfrac>`;
+    case "sup": return `<msup>${mml(n.b)}${mml(n.s)}</msup>`;
+    case "sub": return `<msub>${mml(n.b)}${mml(n.s)}</msub>`;
+    case "subsup": return `<msubsup>${mml(n.b)}${mml(n.sub)}${mml(n.sup)}</msubsup>`;
+    case "sqrt": return `<msqrt>${mml(n.e)}</msqrt>`;
+    case "root": return `<mroot>${mml(n.e)}${mml(n.deg)}</mroot>`;
+    case "acc": return `<mover accent="true">${mml(n.e)}<mo stretchy="true">${n.k==="vec"?"→":"^"}</mo></mover>`;
+    case "bar": return `<mover accent="true">${mml(n.e)}<mo stretchy="true">‾</mo></mover>`;
+    case "cases": case "eqarr": {
+      const t=`<mtable columnalign="left">${n.rows.map(r=>`<mtr><mtd>${mml(r)}</mtd></mtr>`).join("")}</mtable>`;
+      return n.t==="cases"? `<mrow><mo>{</mo>${t}</mrow>` : t; }
+  }
+  return "";
+}
+function omR(text, co, sz){
+  if(text==="") return "";
+  const font = co==="nor"? "Times New Roman" : "Cambria Math";
+  const mrpr = co==="nor"? "<m:rPr><m:nor/></m:rPr>" : co==="p"? '<m:rPr><m:sty m:val="p"/></m:rPr>' : "";
+  return `<m:r>${mrpr}<w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${sz||""}</w:rPr><m:t xml:space="preserve">${esc(text)}</m:t></m:r>`;
+}
+function omml(n, sz){
+  const o = x => omml(x, sz);
+  switch(n.t){
+    case "row": { const s=n.c.map(o).join(""); return n.paren? omR(n.paren,"",sz)+s+omR(DONG[n.paren],"",sz) : s; }
+    case "mi": return omR(n.v, n.dung? "p":"", sz);
+    case "mn": case "mo": return omR(n.v,"",sz);
+    case "fn": return omR(n.v+(HAM.has(n.v)? " " : ""),"p",sz);
+    case "text": return omR(n.v,"nor",sz);
+    case "frac": return `<m:f><m:num>${o(n.n)}</m:num><m:den>${o(n.d)}</m:den></m:f>`;
+    case "sup": return `<m:sSup><m:e>${o(n.b)}</m:e><m:sup>${o(n.s)}</m:sup></m:sSup>`;
+    case "sub": return `<m:sSub><m:e>${o(n.b)}</m:e><m:sub>${o(n.s)}</m:sub></m:sSub>`;
+    case "subsup": return `<m:sSubSup><m:e>${o(n.b)}</m:e><m:sub>${o(n.sub)}</m:sub><m:sup>${o(n.sup)}</m:sup></m:sSubSup>`;
+    case "sqrt": return `<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${o(n.e)}</m:e></m:rad>`;
+    case "root": return `<m:rad><m:deg>${o(n.deg)}</m:deg><m:e>${o(n.e)}</m:e></m:rad>`;
+    case "acc": return `<m:acc><m:accPr><m:chr m:val="${n.k==="vec"?"\u20D7":"\u0302"}"/></m:accPr><m:e>${o(n.e)}</m:e></m:acc>`;
+    case "bar": return `<m:bar><m:barPr><m:pos m:val="top"/></m:barPr><m:e>${o(n.e)}</m:e></m:bar>`;
+    case "cases": case "eqarr": {
+      const a=`<m:eqArr>${n.rows.map(r=>`<m:e>${o(r)}</m:e>`).join("")}</m:eqArr>`;
+      return n.t==="cases"? `<m:d><m:dPr><m:begChr m:val="{"/><m:endChr m:val=""/></m:dPr><m:e>${a}</m:e></m:d>` : a; }
+  }
+  return "";
+}
+const NGUOC = {}; for(const [k,v] of Object.entries(KY_HIEU)){ if(/^[A-Za-z]+$/.test(k) && !(v in NGUOC)) NGUOC[v]="\\"+k; }
+Object.assign(NGUOC,{"≤":"\\le","≥":"\\ge","≠":"\\ne","⇒":"\\Rightarrow","→":"\\rightarrow","∅":"\\emptyset","°":"^\\circ","−":"-","⋅":"\\cdot","·":"\\cdot","{":"\\{","}":"\\}","%":"\\%","‖":"\\|","∣":"|","′":"'"});
+const NGUOC_SO = {"ℝ":"R","ℕ":"N","ℤ":"Z","ℚ":"Q","ℂ":"C"};
+function latex(n){
+  const L=latex, g=x=>"{"+L(x)+"}";
+  const goc=x=>(["mi","mn","mo","fn"].includes(x.t)? L(x).trim() : g(x));
+  if(n.t==="sup" && n.s.t==="mo" && n.s.v==="′") return goc(n.b)+"'";
+  switch(n.t){
+    case "row": { const s=n.c.map(L).join(""); return n.paren==="{"? "\\{"+s+"\\}" : n.paren? "("+s+")" : s; }
+    case "mi": { if(NGUOC_SO[n.v]) return "\\mathbb{"+NGUOC_SO[n.v]+"}"; if(NGUOC[n.v]) return NGUOC[n.v]+" "; return n.v; }
+    case "mn": return n.v;
+    case "mo": { const k=NGUOC[n.v]; return k? (k.startsWith("\\")&&/[A-Za-z]$/.test(k)? " "+k+" " : k) : n.v; }
+    case "fn": return HAM.has(n.v)? "\\"+n.v+" " : "\\mathrm{"+n.v+"}";
+    case "text": return "\\text{"+n.v+"}";
+    case "frac": return "\\frac"+g(n.n)+g(n.d);
+    case "sup": return goc(n.b)+"^"+g(n.s);
+    case "sub": return goc(n.b)+"_"+g(n.s);
+    case "subsup": return goc(n.b)+"_"+g(n.sub)+"^"+g(n.sup);
+    case "sqrt": return "\\sqrt"+g(n.e);
+    case "root": return "\\sqrt["+L(n.deg)+"]"+g(n.e);
+    case "acc": return (n.k==="vec"?"\\overrightarrow":"\\widehat")+g(n.e);
+    case "bar": return "\\overline"+g(n.e);
+    case "cases": return "\\begin{cases}"+n.rows.map(L).join(" \\\\ ")+"\\end{cases}";
+    case "eqarr": return "\\begin{array}{l}"+n.rows.map(L).join(" \\\\ ")+"\\end{array}";
+  }
+  return "";
+}
+function latexChoMathType(ast){
+  let s = latex(ast).replace(/\s+/g," ").trim();
+  if(/^[A-Za-z0-9 ,.;]*$/.test(s) && s) s = "{"+s+"}";   // MathType bỏ qua công thức chỉ toàn chữ cái / chỉ toàn số (VD $28$)
+  return s;
+}
+
+/* ===================== 3. TÌM CÔNG THỨC TRONG ĐOẠN CHỮ ===================== */
+const RE_CT = /\$\$([\s\S]+?)\$\$|\$((?:\\\$|[^$\n])+?)\$|\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g;
+function timCongThuc(chu){
+  const kq=[]; RE_CT.lastIndex=0; let m;
+  while((m=RE_CT.exec(chu))){
+    if(m.index>0 && chu[m.index-1]==="\\") continue;
+    const src=(m[1]||m[2]||m[3]||m[4]||"").trim(); if(!src) continue;
+    kq.push({a:m.index,b:m.index+m[0].length,src,hien:!!(m[1]||m[4])});
+  }
+  return kq;
+}
+function thu(src){ try{ return {ok:true,ast:docCongThuc(src)}; } catch(e){ if(!e.loiMa) console.error(e); return {ok:false,loi:e.loiMa? e.message : "mã không đọc được"}; } }
+
+/* ===================== 4. FILE ZIP (.docx) — đọc & ghi, không thư viện ===================== */
+const CRC = (()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(b){ let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c = CRC[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+async function giaiNen(du){
+  if(typeof DecompressionStream==="undefined") throw new Error("Trình duyệt này cũ quá, chưa mở được file .docx. Thầy cô dùng Chrome hoặc Edge bản mới, hoặc dùng mục «Dán văn bản».");
+  const s=new Blob([du]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function docZip(buf){
+  const u=new Uint8Array(buf), dv=new DataView(u.buffer,u.byteOffset,u.byteLength);
+  let e=-1; for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--){ if(dv.getUint32(i,true)===0x06054b50){ e=i; break; } }
+  if(e<0) throw new Error("File này không phải file Word .docx (hoặc file bị hỏng).");
+  const so=dv.getUint16(e+10,true); let p=dv.getUint32(e+16,true); const ra=[];
+  const td=new TextDecoder();
+  for(let k=0;k<so;k++){
+    if(dv.getUint32(p,true)!==0x02014b50) throw new Error("File Word bị hỏng (mục lục nén).");
+    const cach=dv.getUint16(p+10,true), csz=dv.getUint32(p+20,true), nlen=dv.getUint16(p+28,true), xlen=dv.getUint16(p+30,true), clen=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
+    const ten=td.decode(u.subarray(p+46,p+46+nlen));
+    const ln=dv.getUint16(off+26,true), lx=dv.getUint16(off+28,true), bd=off+30+ln+lx;
+    const tho=u.subarray(bd,bd+csz);
+    ra.push({ten, du: cach===0? tho.slice() : cach===8? await giaiNen(tho) : (()=>{throw new Error("File nén kiểu lạ ("+cach+").")})()});
+    p += 46+nlen+xlen+clen;
+  }
+  return ra;
+}
+function ghiZip(tep){
+  const te=new TextEncoder(), phan=[], tm=[]; let off=0;
+  for(const f of tep){
+    const ten=te.encode(f.ten), du = typeof f.du==="string"? te.encode(f.du) : f.du, c=crc32(du);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+    h.setUint16(10,0,true); h.setUint16(12,0x21,true); h.setUint32(14,c,true); h.setUint32(18,du.length,true); h.setUint32(22,du.length,true);
+    h.setUint16(26,ten.length,true); h.setUint16(28,0,true);
+    phan.push(new Uint8Array(h.buffer),ten,du);
+    const d=new DataView(new ArrayBuffer(46));
+    d.setUint32(0,0x02014b50,true); d.setUint16(4,20,true); d.setUint16(6,20,true); d.setUint16(8,0x0800,true); d.setUint16(10,0,true);
+    d.setUint16(12,0,true); d.setUint16(14,0x21,true); d.setUint32(16,c,true); d.setUint32(20,du.length,true); d.setUint32(24,du.length,true);
+    d.setUint16(28,ten.length,true); d.setUint32(42,off,true);
+    tm.push(new Uint8Array(d.buffer),ten);
+    off += 30+ten.length+du.length;
+  }
+  const cd=tm.reduce((a,b)=>a+b.length,0), e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,tep.length,true); e.setUint16(10,tep.length,true); e.setUint32(12,cd,true); e.setUint32(16,off,true);
+  return new Blob([...phan,...tm,new Uint8Array(e.buffer)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+
+/* ===================== 5. SỬA document.xml CỦA FILE WORD ===================== */
+const NS_W="http://schemas.openxmlformats.org/wordprocessingml/2006/main", NS_M="http://schemas.openxmlformats.org/officeDocument/2006/math";
+const BOC = (x)=>`<goc xmlns:w="${NS_W}" xmlns:m="${NS_M}">${x}</goc>`;
+function chuRun(text, rprXml, dam, nghieng){
+  if(text==="") return "";
+  let rp = rprXml || "<w:rPr></w:rPr>";
+  if(dam && !/<w:b\/>|<w:b [^>]*\/>/.test(rp)) rp = rp.replace(/<w:rPr([^>]*)\/>/,"<w:rPr$1></w:rPr>").replace(/<w:rPr([^>]*)>/,"<w:rPr$1><w:b/>");
+  if(nghieng && !/<w:i\/>/.test(rp)) rp = rp.replace(/<w:rPr([^>]*)\/>/,"<w:rPr$1></w:rPr>").replace(/<w:rPr([^>]*)>/,"<w:rPr$1><w:i/>");
+  return text.split("\n").map((d,i)=>(i? "<w:r>"+rp+"<w:br/></w:r>":"")+(d? `<w:r>${rp}<w:t xml:space="preserve">${esc(d.replace(/\t/g," "))}</w:t></w:r>` : "")).join("");
+}
+function coChu(rprXml){ const m=rprXml && rprXml.match(/<w:sz w:val="(\d+)"/); return m? `<w:sz w:val="${m[1]}"/>` : ""; }
+// chia một đoạn chữ thành phần thường / đậm / nghiêng (markdown **, *)
+function chuMarkdown(text, trangThai){
+  const ra=[]; const manh=text.split(/(\*\*|__)/);
+  for(const m of manh){
+    if(m==="**"||m==="__"){ trangThai.dam=!trangThai.dam; continue; }
+    const nn=m.split(/(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])/);
+    nn.forEach((x,i)=>{ if(x) ra.push({v:x,dam:trangThai.dam,nghieng:i%2===1}); });
+  }
+  return ra;
+}
+function xuLyChuoi(ky, cheDo, thongKe, coTieuDe){
+  // ky: [{c, rpr}] ; trả XML các run thay thế + HTML xem trước
+  const chu = ky.map(k=>k.c).join("");
+  let batDau=0, tieuDe=0;
+  const mt = chu.match(/^\s*(#{1,6})\s+/);
+  if(mt && coTieuDe){ batDau=mt[0].length; tieuDe=mt[1].length; }
+  const ct = timCongThuc(chu).filter(x=>x.a>=batDau);
+  let xml="", html="", i=batDau; const tt={dam:false};
+  const phanChu=(a,b)=>{
+    let k=a;
+    while(k<b){ const rp=ky[k].rpr; let j=k; while(j<b && ky[j].rpr===rp) j++;
+      const doan = chu.slice(k,j).replace(/\\\$/g,"$");
+      for(const p of chuMarkdown(doan,tt)){ xml+=chuRun(p.v,rp,p.dam||tieuDe>0,p.nghieng);
+        html += (p.dam||tieuDe? "<b>":"")+(p.nghieng?"<i>":"")+esc(p.v).replace(/\n/g,"<br>")+(p.nghieng?"</i>":"")+(p.dam||tieuDe? "</b>":""); }
+      k=j; }
+  };
+  for(const f of ct){
+    phanChu(i,f.a);
+    const r=thu(f.src), rp=ky[f.a].rpr;
+    if(r.ok){
+      thongKe.ok++;
+      if(cheDo==="mathtype"){ xml += chuRun("$"+latexChoMathType(r.ast)+"$", rp);
+        // công thức đứng một mình trên dòng → MathType hỏi «Display Style?»; thêm 1 kí tự vô hình để khỏi hỏi
+        if(ct.length===1 && !chu.slice(batDau,f.a).trim() && !chu.slice(f.b).trim()) xml += chuRun("​", rp); }
+      else xml += `<m:oMath>${omml(r.ast, coChu(rp))}</m:oMath>`;
+      html += `<span class="ok"><math display="inline">${mml(r.ast)}</math></span>`;
+    } else {
+      thongKe.loi.push({src:f.src,loi:r.loi});
+      const rpDo = (rp||"<w:rPr></w:rPr>").replace(/<w:rPr([^>]*)\/>/,"<w:rPr$1></w:rPr>").replace(/<w:color [^>]*\/>/,"").replace(/<w:rPr([^>]*)>/,'<w:rPr$1><w:color w:val="C00000"/>');
+      xml += chuRun("$"+f.src+"$", rpDo);
+      html += `<span class="loi" id="loi${thongKe.loi.length}" title="${esc(r.loi)}">$${esc(f.src)}$</span>`;
+    }
+    i=f.b;
+  }
+  phanChu(i,chu.length);
+  return {xml, html, tieuDe, doi: ct.length>0 || tieuDe>0 || /\*\*|__/.test(chu)};
+}
+function suaTaiLieu(xmlStr, cheDo, hinh){
+  const doc=new DOMParser().parseFromString(xmlStr,"application/xml");
+  if(doc.getElementsByTagName("parsererror").length) throw new Error("Không đọc được nội dung file Word.");
+  const tk={ok:0,loi:[],hinh:0}, xem=[], ser=new XMLSerializer();
+  const root=doc.documentElement;
+  if(!root.getAttribute("xmlns:m")) root.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:m",NS_M);
+  const anh=[], xemAnh=new Map(), boQua=new Set();
+  thayHinhTrongDoc(doc, hinh, tk, anh, xemAnh, boQua);
+  const doan=[...doc.getElementsByTagNameNS(NS_W,"p")];
+  const trongBang = p=>{ let x=p.parentNode; while(x){ if(x.localName==="tc") return true; x=x.parentNode; } return false; };
+  for(const p of doan){
+    if(xemAnh.has(p)){ xem.push({html:xemHinh(xemAnh.get(p)), raw:true}); continue; }
+    if(boQua.has(p)){ xem.push({html:'<pre class="mahinh">'+esc(chuDoan(p))+'</pre>', raw:true}); continue; }
+    const con=[...p.childNodes].filter(x=>x.nodeType===1);
+    const runs=con.filter(x=>x.localName==="r" && x.namespaceURI===NS_W);
+    const ky=[];
+    for(const r of runs){
+      const rprEl=[...r.childNodes].find(x=>x.localName==="rPr");
+      const rpr=rprEl? ser.serializeToString(rprEl) : null;
+      for(const x of r.childNodes){
+        if(x.localName==="t") for(const c of x.textContent) ky.push({c,rpr});
+        else if(x.localName==="tab") ky.push({c:"\t",rpr});
+        else if(x.localName==="br") ky.push({c:"\n",rpr});
+      }
+    }
+    const chu=ky.map(k=>k.c).join("");
+    if(!chu.trim()) continue;
+    const laCon = con.some(x=>!["pPr","r","proofErr","bookmarkStart","bookmarkEnd","oMath"].includes(x.localName));
+    if(laCon || !runs.length){ xem.push({html:esc(chu), bang:trongBang(p)}); if(/\$[^$]+\$/.test(chu)) tk.loi.push({src:chu.slice(0,60),loi:"đoạn có liên kết / khung đặc biệt — em chưa đổi đoạn này, thầy cô đổi tay"}); continue; }
+    const kq=xuLyChuoi(ky, cheDo, tk, true);
+    xem.push({html:kq.html, tieuDe:kq.tieuDe, bang:trongBang(p)});
+    if(!kq.doi) continue;
+    const moi=new DOMParser().parseFromString(BOC(kq.xml),"application/xml").documentElement;
+    const moc = runs[0];
+    for(const n of [...moi.childNodes]) p.insertBefore(doc.importNode(n,true), moc);
+    for(const x of con) if(x!==moc && (x.localName==="r"||x.localName==="proofErr")) p.removeChild(x);
+    p.removeChild(moc);
+  }
+  if(cheDo==="mathtype" && tk.ok){
+    const body=doc.getElementsByTagNameNS(NS_W,"body")[0];
+    const nhac=new DOMParser().parseFromString(BOC(NHAC_MT),"application/xml").documentElement;
+    for(const n of [...nhac.childNodes].reverse()) body.insertBefore(doc.importNode(n,true), body.firstChild);
+  }
+  return {xml:ser.serializeToString(doc), tk, xem, anh};
+}
+// Dòng nhắc đầu file MathType (KHÔNG chứa dấu đô la để Toggle TeX không bắt nhầm)
+const NHAC_MT = '<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="FFF2CC"/><w:spacing w:after="120"/></w:pPr>'
+  + '<w:r><w:rPr><w:b/><w:color w:val="C00000"/></w:rPr><w:t xml:space="preserve">⚠ CÒN 1 BƯỚC: bấm Ctrl + A → thẻ MathType → Toggle TeX để đổi các mã LaTeX thành công thức MathType. </w:t></w:r>'
+  + '<w:r><w:rPr><w:color w:val="7A5B00"/></w:rPr><w:t xml:space="preserve">Nếu Word hiện «Chế độ xem được bảo vệ» thì bấm «Bật chỉnh sửa» trước. Đổi xong thì xoá dòng nhắc này.</w:t></w:r></w:p>';
+/* Chuẩn hoá chữ: mọi chữ Times New Roman, cỡ 13 (26 nửa-điểm); công thức Word giữ phông Cambria Math nhưng cũng cỡ 13 */
+const CHU_CHUAN = "Times New Roman", CO_CHUAN = "26";
+const SAU_SZ = new Set(["highlight","u","effect","bdr","shd","fitText","vertAlign","rtl","cs","em","lang","eastAsianLayout","specVanish","oMath"]);
+function datRPr(doc, rPr, doiPhong){
+  const con = () => [...rPr.childNodes].filter(x=>x.nodeType===1);
+  for(const x of con()) if((doiPhong && x.localName==="rFonts") || x.localName==="sz" || x.localName==="szCs") rPr.removeChild(x);
+  const tao = (ten, thuocTinh) => { const e=doc.createElementNS(NS_W,"w:"+ten); for(const [k,v] of Object.entries(thuocTinh)) e.setAttributeNS(NS_W,"w:"+k,v); return e; };
+  if(doiPhong){
+    const f = tao("rFonts",{ascii:CHU_CHUAN,hAnsi:CHU_CHUAN,cs:CHU_CHUAN,eastAsia:CHU_CHUAN});
+    const rs = con().find(x=>x.localName==="rStyle");
+    rPr.insertBefore(f, rs? rs.nextSibling : rPr.firstChild);
+  }
+  const moc = con().find(x=>SAU_SZ.has(x.localName)) || null;
+  rPr.insertBefore(tao("sz",{val:CO_CHUAN}), moc);
+  rPr.insertBefore(tao("szCs",{val:CO_CHUAN}), moc);
+}
+function chuanHoaXml(xmlStr, laStyles){
+  const doc=new DOMParser().parseFromString(xmlStr,"application/xml");
+  if(doc.getElementsByTagName("parsererror").length) return xmlStr;
+  const ds=[...doc.getElementsByTagNameNS(NS_W,"rPr")];
+  for(const r of ds){
+    const trongCongThuc = r.parentNode && r.parentNode.namespaceURI===NS_M;   // w:rPr nằm trong m:r
+    datRPr(doc, r, !trongCongThuc);
+  }
+  if(laStyles){   // kiểu chữ mặc định của file + các kiểu chưa có rPr
+    let dd=doc.getElementsByTagNameNS(NS_W,"rPrDefault")[0];
+    if(dd && ![...dd.childNodes].some(x=>x.localName==="rPr")){ const r=doc.createElementNS(NS_W,"w:rPr"); dd.appendChild(r); datRPr(doc,r,true); }
+  }
+  return new XMLSerializer().serializeToString(doc);
+}
+async function doiFileWord(buf, cheDo, chuan, veAnh){
+  const tep=await docZip(buf);
+  const d=tep.find(f=>f.ten==="word/document.xml");
+  if(!d) throw new Error("Không thấy nội dung chính trong file — có phải file Word .docx không ạ?");
+  const xml0=new TextDecoder().decode(d.du);
+  const doc0=new DOMParser().parseFromString(xml0,"application/xml");
+  // file Word chứa nguyên mã LaTeX (dán từ file .tex) → xử lý như văn bản LaTeX
+  const chuToan=[...doc0.getElementsByTagNameNS(NS_W,"p")].map(chuDoan).join("\n");
+  if(/\\begin\{document\}|\\documentclass/.test(chuToan) || (chuToan.match(/\\begin\{ex\}/g)||[]).length>=2) return taoTuVanBan(chuToan, cheDo, chuan, veAnh);
+  const hinh=await chuanBiHinh(timKhoiTikz(doc0).map(k=>k.ma), veAnh);
+  const kq=suaTaiLieu(xml0, cheDo, hinh);
+  themAnhVaoZip(tep, kq.anh);
+  d.du=new TextEncoder().encode(chuan? chuanHoaXml(kq.xml,false) : kq.xml);
+  if(chuan){ const st=tep.find(f=>f.ten==="word/styles.xml"); if(st) st.du=new TextEncoder().encode(chuanHoaXml(new TextDecoder().decode(st.du),true)); }
+  return {blob:ghiZip(tep), tk:kq.tk, xem:kq.xem};
+}
+
+/* ===================== 6. DÁN VĂN BẢN → TẠO FILE WORD MỚI ===================== */
+function docxTuVanBan(van, cheDo, chuan, hinh){
+  const tk={ok:0,loi:[],hinh:0}, xem=[], anh=[]; let body="";
+  let dong=van.replace(/\r/g,"").split("\n").filter(d=>!/^\s*```/.test(d));
+  const ky = s => [...s].map(c=>({c,rpr:null}));
+  const doan = (s, pPr, coTieuDe=true) => { const k=xuLyChuoi(ky(s),cheDo,tk,coTieuDe); return {p:`<w:p>${pPr||""}${k.xml}</w:p>`, h:k.html, td:k.tieuDe}; };
+  for(let i=0;i<dong.length;i++){
+    let d=dong[i];
+    if(d.includes("\\begin{tikzpicture}")){
+      let ma=d; while(!ma.includes("\\end{tikzpicture}") && i+1<dong.length){ i++; ma+="\n"+dong[i]; }
+      const r=hinh && hinh.get(khoaTikz(ma));
+      if(r && r.ok){ tk.hinh++; const so=anh.length+1, rid="rIdHinhTikz"+so; if(r.png) anh.push({ten:`word/media/hinh_tikz_${so}.png`, rid, du:r.png});
+        body+=`<w:p><w:pPr><w:jc w:val="center"/></w:pPr>${r.png? anhRun(so,rid,r.rongCm,r.caoCm) : ""}</w:p>`; xem.push({html:xemHinh(r),raw:true}); }
+      else { const loi=r? r.loi : "chưa vẽ"; tk.loi.push({src:"Hình TikZ", loi}); body+=NHAC_HINH(loi)+ma.split("\n").map(x=>`<w:p>${chuRun(x,'<w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/></w:rPr>')}</w:p>`).join(""); xem.push({html:`<pre class="mahinh">${esc(ma)}</pre>`,raw:true}); }
+      continue;
+    }
+    if(!d.trim() || /^\s*([-*_])\1{2,}\s*$/.test(d)) continue;
+    if(d.trim()==="$$"){ let s=""; i++; while(i<dong.length && dong[i].trim()!=="$$"){ s+=dong[i]+" "; i++; } d="$$"+s+"$$"; }
+    if(/^\s*\|/.test(d)){
+      const hang=[]; while(i<dong.length && /^\s*\|/.test(dong[i])){ if(!/^\s*\|?\s*:?-{2,}/.test(dong[i])) hang.push(tachO(dong[i])); i++; } i--;
+      const so=Math.max(...hang.map(h=>h.length));
+      let t=`<w:tbl><w:tblPr><w:tblStyle w:val="LuoiBang"/><w:tblW w:w="5000" w:type="pct"/></w:tblPr><w:tblGrid>${"<w:gridCol/>".repeat(so)}</w:tblGrid>`; let th="<table>";
+      hang.forEach((h,r)=>{ t+="<w:tr>"; th+="<tr>"; for(let c=0;c<so;c++){ const o=doan((r===0?"**"+(h[c]||"")+"**":(h[c]||"")),"",false); t+=`<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr>${o.p}</w:tc>`; th+=`<td>${o.h}</td>`; } t+="</w:tr>"; th+="</tr>"; });
+      body+=t+"</w:tbl><w:p/>"; xem.push({html:th+"</table>",raw:true}); continue;
+    }
+    const mh=d.match(/^\s*(#{1,6})\s+/), ml=d.match(/^\s*[-*•]\s+(.*)$/), mq=d.match(/^\s*>\s?(.*)$/);
+    let pPr="";
+    if(mh) pPr=`<w:pPr><w:pStyle w:val="TieuDe${Math.min(mh[1].length,3)}"/>${mh[1].length===1?'<w:jc w:val="center"/>':""}</w:pPr>`;
+    else if(ml){ d="– "+ml[1]; pPr='<w:pPr><w:ind w:left="567" w:hanging="283"/></w:pPr>'; }
+    else if(mq) d=mq[1];
+    const hien = /^\s*\$\$[\s\S]*\$\$\s*$/.test(d) || /^\s*\\\[[\s\S]*\\\]\s*$/.test(d);
+    if(hien && cheDo!=="mathtype"){ const src=d.trim().replace(/^\$\$|\$\$$|^\\\[|\\\]$/g,""); const r=thu(src);
+      if(r.ok){ tk.ok++; body+=`<w:p><w:pPr><w:jc w:val="center"/></w:pPr><m:oMathPara><m:oMath>${omml(r.ast,"")}</m:oMath></m:oMathPara></w:p>`; xem.push({html:`<div style="text-align:center"><math display="block">${mml(r.ast)}</math></div>`,raw:true}); continue; } }
+    const o=doan(d,pPr); body+=o.p; xem.push({html:o.h,tieuDe:o.td});
+  }
+  const ns=`xmlns:w="${NS_W}" xmlns:m="${NS_M}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"`;
+  const document=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${ns}><w:body>${cheDo==="mathtype"&&tk.ok? NHAC_MT : ""}${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1418" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="${NS_W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="26"/><w:szCs w:val="26"/><w:lang w:val="vi-VN"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
+<w:style w:type="paragraph" w:styleId="TieuDe1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="120"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="30"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="TieuDe2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="60"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="TieuDe3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/></w:rPr></w:style>
+<w:style w:type="table" w:styleId="LuoiBang"><w:name w:val="Table Grid"/><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:left w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:right w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="808080"/></w:tblBorders><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
+  const tep=[
+    {ten:"[Content_Types].xml",du:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`},
+    {ten:"_rels/.rels",du:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`},
+    {ten:"word/_rels/document.xml.rels",du:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {ten:"word/document.xml",du: chuan? chuanHoaXml(document,false) : document},
+    {ten:"word/styles.xml",du: chuan? chuanHoaXml(styles,true) : styles}
+  ];
+  themAnhVaoZip(tep, anh);
+  return {blob:ghiZip(tep), tk, xem};
+}
+function tachO(d){
+  const o=[]; let s="", trongCT=false; const x=d.trim().replace(/^\|/,"").replace(/\|$/,"");
+  for(let i=0;i<x.length;i++){ const c=x[i];
+    if(c==="$" && x[i-1]!=="\\") trongCT=!trongCT;
+    if(c==="|" && !trongCT && x[i-1]!=="\\"){ o.push(s.trim()); s=""; } else s+=c; }
+  o.push(s.trim()); return o;
+}
+/* ===================== 7. HÌNH TIKZ → SVG (vẽ ngay trong app, không cần LaTeX) ===================== */
+const TK_S = 40;                 // px trong SVG cho 1 cm
+const TK_PT = 1/28.4527;         // 1pt tính ra cm
+const TK_MAU = {black:[0,0,0],white:[255,255,255],red:[255,0,0],green:[0,160,0],blue:[0,0,255],cyan:[0,255,255],magenta:[255,0,255],yellow:[255,255,0],gray:[128,128,128],grey:[128,128,128],darkgray:[64,64,64],lightgray:[191,191,191],brown:[191,128,64],lime:[191,255,0],olive:[128,128,0],orange:[255,128,0],pink:[255,191,191],purple:[191,0,64],teal:[0,128,128],violet:[128,0,128],darkblue:[0,0,139],darkgreen:[0,100,0],darkred:[139,0,0]};
+const TK_LOI = (m) => { const e=new Error(m); e.loiHinh=true; return e; };
+function tkMau(s){
+  s=String(s||"").trim().replace(/^\{|\}$/g,""); if(!s) return null;
+  if(s==="none") return "none";
+  const ph=s.split("!").map(x=>x.trim());
+  let cur=TK_MAU[ph[0]]; if(!cur) return null;
+  for(let i=1;i<ph.length;i+=2){ const p=Math.max(0,Math.min(100,parseFloat(ph[i])))/100; const kia=TK_MAU[ph[i+1]]||TK_MAU.white; cur=cur.map((v,k)=>v*p+kia[k]*(1-p)); }
+  return "#"+cur.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+}
+/* --- tính biểu thức kiểu pgfmath (góc theo độ) --- */
+function tkTinh(bt, bien){
+  const s=String(bt).trim(); let i=0; const t=[];
+  while(i<s.length){
+    const c=s[i];
+    if(/\s/.test(c)){ i++; continue; }
+    const truoc=t[t.length-1];
+    const laSoAm = c==="-" && /[0-9.]/.test(s[i+1]||"") && (!truoc || (truoc.k==="op" && truoc.v!==")"));
+    if(/[0-9.]/.test(c) || laSoAm){ const m=s.slice(i).match(/^-?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/i); let v=parseFloat(m[0]); i+=m[0].length;
+      const dv=s.slice(i).match(/^\s*(cm|mm|pt|in|em|ex)(?![A-Za-z])/); if(dv){ v*= {cm:1,mm:.1,pt:TK_PT,in:2.54,em:10*TK_PT,ex:4.3*TK_PT}[dv[1]]; i+=dv[0].length; }
+      t.push({k:"so",v}); continue; }
+    if(c==="\\"){ const m=s.slice(i).match(/^\\([A-Za-z]+)/); if(!m) throw TK_LOI("biểu thức lạ: "+s); i+=m[0].length; t.push({k:"bien",v:m[1]}); continue; }
+    if(/[A-Za-z]/.test(c)){ const m=s.slice(i).match(/^[A-Za-z]+\d*/); i+=m[0].length; t.push({k:"ten",v:m[0]}); continue; }
+    if("+-*/^(),<>=?:!".includes(c)){ t.push({k:"op",v:c}); i++; continue; }
+    if(c==="{"||c==="}"){ i++; continue; }
+    throw TK_LOI("biểu thức lạ: "+s);
+  }
+  let p=0; const xem=()=>t[p], la=(v)=>t[p]&&t[p].k==="op"&&t[p].v===v;
+  const D=Math.PI/180;
+  const HAMS={sin:a=>Math.sin(a*D),cos:a=>Math.cos(a*D),tan:a=>Math.tan(a*D),cot:a=>1/Math.tan(a*D),asin:a=>Math.asin(a)/D,acos:a=>Math.acos(a)/D,atan:a=>Math.atan(a)/D,
+    atan2:(y,x)=>Math.atan2(y,x)/D,sqrt:Math.sqrt,abs:Math.abs,exp:Math.exp,ln:Math.log,log10:Math.log10,log2:Math.log2,pow:Math.pow,min:Math.min,max:Math.max,
+    round:Math.round,floor:Math.floor,ceil:Math.ceil,int:Math.trunc,mod:(a,b)=>a%b,deg:a=>a/D,rad:a=>a*D,veclen:(a,b)=>Math.hypot(a,b),sign:Math.sign,frac:a=>a-Math.floor(a)};
+  function bieuThuc(){ let v=tong(); if(la("?")){ p++; const a=bieuThuc(); if(!la(":")) throw TK_LOI("thiếu dấu :"); p++; const b=bieuThuc(); v= v? a : b; } return v; }
+  function tong(){ let v=tich(); while(la("+")||la("-")){ const o=t[p++].v; const w=tich(); v= o==="+"? v+w : v-w; } return v; }
+  function tich(){ let v=mot(); while(la("*")||la("/")){ const o=t[p++].v; const w=mot(); v= o==="*"? v*w : v/w; } return v; }
+  function mot(){ if(la("-")){ p++; return -mot(); } if(la("+")){ p++; return mot(); } return luy(); }
+  function luy(){ let v=nguyenTo(); if(la("^")){ p++; v=Math.pow(v,mot()); } return v; }
+  function nguyenTo(){
+    const x=t[p++]; if(!x) throw TK_LOI("biểu thức bị cụt: "+s);
+    let v;
+    if(x.k==="so") v=x.v;
+    else if(x.k==="op" && x.v==="("){ v=bieuThuc(); if(!la(")")) throw TK_LOI("thiếu dấu ) trong "+s); p++; }
+    else if(x.k==="bien"){ if(!(x.v in bien)) throw TK_LOI("chưa biết \\"+x.v); v=bien[x.v]; if(typeof v==="string") v=tkTinh(v,{...bien,[x.v]:0}); }
+    else if(x.k==="ten"){
+      if(x.v==="pi") v=Math.PI; else if(x.v==="e") v=Math.E;
+      else if(HAMS[x.v]){ if(!la("(")) throw TK_LOI("thiếu ( sau "+x.v); p++; const ds=[bieuThuc()]; while(la(",")){ p++; ds.push(bieuThuc()); } if(!la(")")) throw TK_LOI("thiếu )"); p++; v=HAMS[x.v](...ds); }
+      else if(x.v in bien) v=bien[x.v];
+      else throw TK_LOI("hàm chưa hỗ trợ: "+x.v);
+    } else throw TK_LOI("biểu thức lạ: "+s);
+    if(xem() && xem().k==="ten" && xem().v==="r"){ p++; v=v/D; }   // 1.2r = radian
+    return v;
+  }
+  const v=bieuThuc(); if(p<t.length) throw TK_LOI("biểu thức lạ: "+s); return v;
+}
+/* --- tách chuỗi theo dấu ở mức ngoài cùng --- */
+function tkTach(s, dau){
+  const ra=[]; let sau=0, cu=0, toan=false;
+  for(let i=0;i<s.length;i++){ const c=s[i];
+    if(c==="$" && s[i-1]!=="\\") toan=!toan;
+    if(c==="{"||c==="("||c==="[") sau++; else if(c==="}"||c===")"||c==="]") sau--;
+    else if(!sau && !toan && s.startsWith(dau,i)){ ra.push(s.slice(cu,i)); cu=i+dau.length; i+=dau.length-1; } }
+  ra.push(s.slice(cu)); return ra;
+}
+function tkBoNgoac(s){ s=s.trim(); while(s[0]==="{" && tkNhom(s,0)===s.length-1) s=s.slice(1,-1).trim(); return s; }
+function tkNhom(s, i){ // s[i] là { ( [ → trả vị trí dấu đóng
+  const mo=s[i], dong={"{":"}","(":")","[":"]"}[mo]; let sau=0;
+  for(let j=i;j<s.length;j++){ const c=s[j]; if(c==="\\"){ j++; continue; } if(c===mo) sau++; else if(c===dong){ sau--; if(!sau) return j; } }
+  throw TK_LOI("thiếu dấu "+dong);
+}
+function tkTuyChon(s){ // "red, thick, fill=blue!20" → [[k,v]...]
+  if(!s) return [];
+  return tkTach(s,",").map(x=>x.trim()).filter(Boolean).map(x=>{ const k=tkTach(x,"="); return k.length>1? [k[0].trim(), tkBoNgoac(k.slice(1).join("="))] : [x,null]; });
+}
+/* --- ma trận biến đổi --- */
+const TK_I={a:1,b:0,c:0,d:1,e:0,f:0};
+function tkNhan(m,n){ return {a:m.a*n.a+m.c*n.b, b:m.b*n.a+m.d*n.b, c:m.a*n.c+m.c*n.d, d:m.b*n.c+m.d*n.d, e:m.a*n.e+m.c*n.f+m.e, f:m.b*n.e+m.d*n.f+m.f}; }
+const tkAD = (m,x,y)=>[m.a*x+m.c*y+m.e, m.b*x+m.d*y+m.f];
+const tkTT = (m,x,y)=>[m.a*x+m.c*y, m.b*x+m.d*y];
+const TK_DAU_MUI = {"->":[0,1],"<-":[1,0],"<->":[1,1],"-stealth":[0,1],"stealth-":[1,0],"stealth-stealth":[1,1],"-latex":[0,1],"latex-":[1,0],"latex-latex":[1,1],"-to":[0,1],"to-":[1,0],"|<->|":[1,1],"-Stealth":[0,1],"Stealth-":[1,0],"Stealth-Stealth":[1,1],"-Latex":[0,1],"Latex-Latex":[1,1],"->>":[0,1],"-{Stealth}":[0,1],"-{Latex}":[0,1]};
+const TK_NET = {"ultra thin":.1,"very thin":.2,thin:.4,semithick:.6,thick:.8,"very thick":1.2,"ultra thick":1.6};
+const TK_CO = {tiny:.5,scriptsize:.7,footnotesize:.8,small:.9,normalsize:1,large:1.2,Large:1.44,LARGE:1.73,huge:2.07,Huge:2.49};
+const TK_NEO = {above:"south",below:"north",left:"east",right:"west","above left":"south east","above right":"south west","below left":"north east","below right":"north west"};
+
+function tikzSangSvg(maGoc){
+  let ma=String(maGoc).replace(/\r/g,"");
+  ma=ma.split("\n").map(d=>{ let j=-1; for(let i=0;i<d.length;i++){ if(d[i]==="\\"){ i++; continue; } if(d[i]==="%"){ j=i; break; } } return j>=0? d.slice(0,j) : d; }).join("\n");
+  const b0=ma.indexOf("\\begin{tikzpicture}"), b1=ma.lastIndexOf("\\end{tikzpicture}");
+  if(b0<0||b1<0) throw TK_LOI("thiếu \\begin{tikzpicture} hoặc \\end{tikzpicture}");
+  let than=ma.slice(b0+19,b1), tuyChonHinh="";
+  const mt=than.match(/^\s*\[/); if(mt){ const j=tkNhom(than,mt[0].length-1); tuyChonHinh=than.slice(mt[0].length,j); than=than.slice(j+1); }
+  const kieu={}, macro={}, ten={}, ve=[], hop={x0:Infinity,y0:Infinity,x1:-Infinity,y1:-Infinity};
+  const moRong = p=>{ if(isFinite(p[0])&&isFinite(p[1])){ hop.x0=Math.min(hop.x0,p[0]); hop.x1=Math.max(hop.x1,p[0]); hop.y0=Math.min(hop.y0,p[1]); hop.y1=Math.max(hop.y1,p[1]); } };
+  // trạng thái mặc định
+  const goc={m:TK_I, ux:[1,0], uy:[0,1], lw:.4, mau:"#000000", font:1, muiTen:"to", nut:[], duong:[]};
+  let tt=apDung(goc, tkTuyChon(tuyChonHinh), true);
+  const ngan=[];
+  function soVoiDonVi(v){ return tkTinh(v, macro); }
+  function apDung(cha, ds, laKhung){
+    const s={...cha, nut:[...cha.nut], duong:[...cha.duong]};
+    for(let [k,v] of ds){
+      if(/\/\.style$/.test(k)||/\/\.append style$/.test(k)){ kieu[k.replace(/\/\.(append )?style$/,"").trim()]=v||""; continue; }
+      if(k==="every node"||k==="every label") continue;
+      if(kieu[k]!==undefined && v===null){ Object.assign(s, apDung(s, tkTuyChon(kieu[k]), laKhung)); continue; }
+      if(k==="scale"){ const a=soVoiDonVi(v); s.m=tkNhan(s.m,{a,b:0,c:0,d:a,e:0,f:0}); continue; }
+      if(k==="xscale"){ s.m=tkNhan(s.m,{a:soVoiDonVi(v),b:0,c:0,d:1,e:0,f:0}); continue; }
+      if(k==="yscale"){ s.m=tkNhan(s.m,{a:1,b:0,c:0,d:soVoiDonVi(v),e:0,f:0}); continue; }
+      if(k==="rotate" && laKhung!=="nut"){ const g=soVoiDonVi(v)*Math.PI/180; s.m=tkNhan(s.m,{a:Math.cos(g),b:Math.sin(g),c:-Math.sin(g),d:Math.cos(g),e:0,f:0}); continue; }
+      if(k==="xshift"){ s.m=tkNhan({a:1,b:0,c:0,d:1,e:soVoiDonVi(/[a-z]/.test(v)?v:v+"pt"),f:0}, s.m); continue; }
+      if(k==="yshift"){ s.m=tkNhan({a:1,b:0,c:0,d:1,e:0,f:soVoiDonVi(/[a-z]/.test(v)?v:v+"pt")}, s.m); continue; }
+      if(k==="shift"){ const q=diemTho(tkBoNgoac(v).replace(/^\(|\)$/g,""), s); s.m=tkNhan({a:1,b:0,c:0,d:1,e:q[0],f:q[1]}, s.m); continue; }
+      if(k==="x"){ const q=/^\(/.test(v)? diemTho(v.slice(1,-1),s) : [soVoiDonVi(/[a-z]/.test(v)?v:v+"cm"),0]; s.ux=q; s.m=tkNhan(s.m,{a:q[0],b:q[1],c:0,d:1,e:0,f:0}); continue; }
+      if(k==="y"){ const q=/^\(/.test(v)? diemTho(v.slice(1,-1),s) : [0,soVoiDonVi(/[a-z]/.test(v)?v:v+"cm")]; s.uy=q; s.m=tkNhan(s.m,{a:1,b:0,c:q[0],d:q[1],e:0,f:0}); continue; }
+      if(k==="line width"){ s.lw=soVoiDonVi(/[a-z]/.test(v)?v:v+"pt")/TK_PT; continue; }
+      if(k in TK_NET){ s.lw=TK_NET[k]; continue; }
+      if(k===">"){ s.muiTen=v; continue; }
+      if(k==="font"){ const m=String(v).match(/\\([A-Za-z]+)/g)||[]; for(const x of m){ const n=x.slice(1); if(TK_CO[n]) s.font=TK_CO[n]; } continue; }
+      if(k==="color"){ const c=tkMau(v); if(c) s.mau=c; continue; }
+      if(v===null && tkMau(k)){ s.mau=tkMau(k); continue; }
+      s.duong.push([k,v]);
+    }
+    return s;
+  }
+  // điểm thô (không biến đổi) "x,y" hoặc "a:r"
+  function diemTho(s, st){
+    s=s.trim(); const ph=tkTach(s,",");
+    if(ph.length>=2){
+      const xs=ph[0].trim(), ys=ph[1].trim();
+      const x=soVoiDonVi(xs), y=soVoiDonVi(ys);
+      const coDV = v=>/\d\s*(cm|mm|pt|in)\b/.test(v);
+      let p = [ coDV(xs)? x : x*1, coDV(ys)? y : y*1 ];
+      if(ph.length===3){ const z=soVoiDonVi(ph[2]); p=[p[0]-0.385*z, p[1]-0.385*z]; }
+      return p;
+    }
+    const pc=tkTach(s,":");
+    if(pc.length===2){ const g=soVoiDonVi(pc[0]); const rr=tkTach(pc[1]," and "); const rx=soVoiDonVi(rr[0]), ry=rr[1]? soVoiDonVi(rr[1]) : rx; return [rx*Math.cos(g*Math.PI/180), ry*Math.sin(g*Math.PI/180)]; }
+    throw TK_LOI("toạ độ lạ: ("+s+")");
+  }
+  // điểm trên giấy (cm) từ nội dung trong ngoặc (...)
+  function diem(s, st){
+    s=s.trim();
+    if(/^\$[\s\S]*\$$/.test(s)) return tinhCalc(s.slice(1,-1), st);
+    if(/^[A-Za-z][\w']*(\.[\w ]+)?$/.test(s) && !/^\d/.test(s)){ const n=s.replace(/\.[\w ]+$/,""); if(ten[n]) return ten[n].slice(); if(!/[,:]/.test(s)) throw TK_LOI("chưa có điểm ("+s+")"); }
+    const q=diemTho(s, st); return tkAD(st.m, q[0], q[1]);
+  }
+  function tinhCalc(s, st){
+    // ($(A)!0.5!(B)$), ($(A)+(1,0)$), ($0.5*(A)+0.5*(B)$), ($(A)!(C)!(B)$)
+    let i=0, kq=[0,0], dau=1;
+    const boCach=()=>{ while(/\s/.test(s[i]||"")) i++; };
+    while(i<s.length){
+      boCach(); if(i>=s.length) break;
+      if(s[i]==="+"){ dau=1; i++; continue; } if(s[i]==="-"){ dau=-1; i++; continue; }
+      let heSo=1;
+      if(s[i]!=="("){ const j=s.indexOf("*(",i); if(j<0) throw TK_LOI("toạ độ tính toán lạ: "+s); heSo=soVoiDonVi(s.slice(i,j)); i=j+1; }
+      let j=tkNhom(s,i); let p=diem(s.slice(i+1,j), st); i=j+1; boCach();
+      while(s[i]==="!"){
+        const k=s.indexOf("!",i+1); if(k<0) throw TK_LOI("toạ độ tính toán lạ: "+s);
+        const giua=s.slice(i+1,k).trim(); i=k+1; boCach();
+        const e=tkNhom(s,i); const q=diem(s.slice(i+1,e), st); i=e+1; boCach();
+        if(/^\(/.test(giua)){ const c=diem(giua.slice(1,-1), st); const dx=q[0]-p[0], dy=q[1]-p[1], L=dx*dx+dy*dy||1, t=((c[0]-p[0])*dx+(c[1]-p[1])*dy)/L; p=[p[0]+t*dx, p[1]+t*dy]; }
+        else if(/\d\s*(cm|mm|pt)/.test(giua)){ const d=soVoiDonVi(giua), dx=q[0]-p[0], dy=q[1]-p[1], L=Math.hypot(dx,dy)||1; p=[p[0]+d*dx/L, p[1]+d*dy/L]; }
+        else { const t=soVoiDonVi(giua); p=[p[0]+t*(q[0]-p[0]), p[1]+t*(q[1]-p[1])]; }
+      }
+      kq=[kq[0]+dau*heSo*p[0], kq[1]+dau*heSo*p[1]]; dau=1;
+    }
+    return kq;
+  }
+  // ---- vẽ chữ: chuỗi TeX → các đoạn có kiểu ----
+  function chuSangDoan(s, co){
+    const ra=[]; let cs=co;
+    const them=(t,kieu)=>{ if(t) ra.push({t, it:!!kieu.it, b:!!kieu.b, dy:kieu.dy||0, sc:kieu.sc||1}); };
+    const tuToan=(n,k)=>{ switch(n.t){
+      case "row": if(n.paren) them(n.paren,k); n.c.forEach(x=>tuToan(x,k)); if(n.paren) them(DONG[n.paren],k); break;
+      case "mi": them(n.v,{...k,it:!n.dung && /^[A-Za-z]$/.test(n.v)}); break;
+      case "mn": case "mo": them(n.v===" "?" ":n.v,{...k,it:false}); break;
+      case "fn": case "text": them(n.v,{...k,it:false}); break;
+      case "frac": tuToan(n.n,k); them("/",k); tuToan(n.d,k); break;
+      case "sup": if(n.s.t==="mo"&&n.s.v==="′"){ tuToan(n.b,k); them("′",{...k,it:false}); break; } tuToan(n.b,k); tuToan(n.s,{...k,dy:(k.dy||0)-.38*(k.sc||1),sc:(k.sc||1)*.7}); break;
+      case "sub": tuToan(n.b,k); tuToan(n.s,{...k,dy:(k.dy||0)+.22*(k.sc||1),sc:(k.sc||1)*.7}); break;
+      case "subsup": tuToan(n.b,k); tuToan(n.sub,{...k,dy:(k.dy||0)+.22,sc:.7}); tuToan(n.sup,{...k,dy:(k.dy||0)-.38,sc:.7}); break;
+      case "sqrt": them("√",{...k,it:false}); tuToan(n.e,k); break;
+      case "root": them("√",{...k,it:false}); tuToan(n.e,k); break;
+      case "acc": tuToan(n.e,k); them(n.k==="vec"?"⃗":"̂",k); break;
+      case "bar": tuToan(n.e,k); break;
+      default: break; } };
+    let kieuChu={};
+    let i=0;
+    while(i<s.length){
+      const c=s[i];
+      if(c==="$"){ const j=s.indexOf("$",i+1); if(j<0) throw TK_LOI("nhãn thiếu dấu $"); const src=s.slice(i+1,j); i=j+1;
+        let ast; try{ ast=docCongThuc(src); }catch(e){ them(src,{it:true}); continue; } tuToan(ast,{...kieuChu}); continue; }
+      if(c==="\\"){ const m=s.slice(i).match(/^\\([A-Za-z]+|.)/); i+=m[0].length; const n=m[1];
+        if(TK_CO[n]){ cs=co*TK_CO[n]; continue; }
+        if(n==="textbf"||n==="bf"||n==="bfseries"){ if(s[i]==="{"){ const j=tkNhom(s,i); const con=chuSangDoan(s.slice(i+1,j),1); con.forEach(x=>{x.b=true; ra.push(x);}); i=j+1; } else kieuChu.b=true; continue; }
+        if(n==="textit"||n==="emph"||n==="it"||n==="itshape"){ if(s[i]==="{"){ const j=tkNhom(s,i); const con=chuSangDoan(s.slice(i+1,j),1); con.forEach(x=>{x.it=true; ra.push(x);}); i=j+1; } else kieuChu.it=true; continue; }
+        if(n==="text"||n==="textrm"||n==="mbox"||n==="textnormal"){ continue; }
+        if(n==="\\"){ ra.push({xuong:true}); continue; }
+        if(KY_HIEU[n]){ them(KY_HIEU[n],kieuChu); continue; }
+        if(n===" "||n===","||n===";"){ them(" ",kieuChu); continue; }
+        continue; }
+      if(c==="{"||c==="}"){ i++; continue; }
+      if(c==="~"){ them(" ",kieuChu); i++; continue; }
+      let j=i; while(j<s.length && !"$\\{}~".includes(s[j])) j++;
+      them(s.slice(i,j).replace(/\s+/g," "),kieuChu); i=j;
+    }
+    ra.co=cs; return ra;
+  }
+  function doRong(doan, fs){ let w=0; for(const d of doan){ if(d.xuong) continue; for(const ch of d.t){ const r = /[̀-ͯ⃐-⃿]/.test(ch)? 0 : /[A-ZĐ]/.test(ch)? .68 : /[mwMW]/.test(ch)? .8 : /[il.,;:'’|!]/.test(ch)? .3 : ch===" "? .28 : .52; w+=r*fs*d.sc; } } return w; }
+  // ---- nút chữ ----
+  function veNut(p, ds, chu, st){
+    let neo="center", dich=[0,0], isep=.3333*10*TK_PT, ve=false, to=null, tron=false, mauChu=st.mau, co=st.font, xoay=0, vienMau=st.mau;
+    let tenNut=null;
+    for(const [k,v] of ds){
+      if(TK_NEO[k]!==undefined){ neo=TK_NEO[k]; if(v){ const d=soVoiDonVi(/[a-z]/.test(v)?v:v+"cm"); const h={south:[0,1],north:[0,-1],east:[-1,0],west:[1,0],"south east":[-.707,.707],"south west":[.707,.707],"north east":[-.707,-.707],"north west":[.707,-.707]}[neo]; dich=[dich[0]+h[0]*d, dich[1]+h[1]*d]; } continue; }
+      if(k==="anchor"){ neo=v; continue; }
+      if(k==="inner sep"){ isep=soVoiDonVi(/[a-z]/.test(v)?v:v+"pt"); continue; }
+      if(k==="draw"){ ve=true; if(v && tkMau(v)) vienMau=tkMau(v); continue; }
+      if(k==="fill"){ to= v? tkMau(v) : st.mau; continue; }
+      if(k==="circle"){ tron=true; continue; }
+      if(k==="text"){ const c=tkMau(v); if(c) mauChu=c; continue; }
+      if(k==="font"){ const m=String(v).match(/\\([A-Za-z]+)/g)||[]; for(const x of m){ const n=x.slice(1); if(TK_CO[n]) co=TK_CO[n]; } continue; }
+      if(k==="scale"){ co*=soVoiDonVi(v); continue; }
+      if(k==="rotate"){ xoay=soVoiDonVi(v); continue; }
+      if(k==="xshift"){ dich[0]+=soVoiDonVi(/[a-z]/.test(v)?v:v+"pt"); continue; }
+      if(k==="yshift"){ dich[1]+=soVoiDonVi(/[a-z]/.test(v)?v:v+"pt"); continue; }
+      if(v===null && tkMau(k)){ mauChu=tkMau(k); vienMau=mauChu; continue; }
+      if(k==="label"){ const m=String(v).match(/^(?:\[[^\]]*\])?\s*([a-z ]+):([\s\S]*)$/); if(m){ veNut(p,[[m[1].trim(),null]],tkBoNgoac(m[2]),st); } else veNut(p,[["above",null]],tkBoNgoac(v),st); continue; }
+    }
+    const fs=12*co; // pt (cỡ chữ đề 12pt như LaTeX)
+    const doan=chuSangDoan(chu, 1); const fsT=fs*(doan.co||1);
+    const dong=[[]]; for(const d of doan){ if(d.xuong) dong.push([]); else dong[dong.length-1].push(d); }
+    const rong=Math.max(0,...dong.map(d=>doRong(d,fsT)))*TK_PT, cao=(dong.some(d=>d.length)? dong.length*fsT*1.15 : 0)*TK_PT;
+    let w=rong+2*isep, h=cao+2*isep;
+    if(tron){ const r=Math.max(w,h)/2; w=h=2*r; }
+    const nx={center:0,north:0,south:0,east:.5,west:-.5,"north east":.5,"north west":-.5,"south east":.5,"south west":-.5,base:0,"base east":.5,"base west":-.5}[neo]; const ny={center:0,north:.5,south:-.5,east:0,west:0,"north east":.5,"north west":-.5,"south east":-.5,"south west":-.5,base:-.5,"base east":-.5,"base west":-.5}[neo];
+    const tam=[p[0]+dich[0]-(nx||0)*w, p[1]+dich[1]-(ny||0)*h];
+    moRong([tam[0]-w/2,tam[1]-h/2]); moRong([tam[0]+w/2,tam[1]+h/2]);
+    if(ve||to){
+      const k=[]; if(tron){ for(let a=0;a<=64;a++){ const g=a/64*2*Math.PI; k.push([tam[0]+w/2*Math.cos(g), tam[1]+h/2*Math.sin(g)]); } }
+      else k.push([tam[0]-w/2,tam[1]-h/2],[tam[0]+w/2,tam[1]-h/2],[tam[0]+w/2,tam[1]+h/2],[tam[0]-w/2,tam[1]+h/2]);
+      veHinh.push({k:"duong", ds:[{d:k,dong:true}], net: ve? vienMau : null, to: to, lw:st.lw, gach:null, mui:[0,0]});
+    }
+    if(dong.some(d=>d.length)){
+      const canh = nx>0? "end" : nx<0? "start" : "middle";
+      const xChu = nx>0? tam[0]+w/2-isep : nx<0? tam[0]-w/2+isep : tam[0];
+      dong.forEach((d,i)=>{ if(!d.length) return; const yTren=tam[1]+h/2-isep-i*fsT*1.15*TK_PT; veHinh.push({k:"chu", x:xChu, y:yTren-0.80*fsT*TK_PT, doan:d, fs:fsT, canh, mau:mauChu, xoay}); });
+    }
+    return tam;
+  }
+  const veHinh=[];
+  // ---- mũi tên ----
+  function kieuMui(st){ let mui=[0,0]; for(const [k] of st.duong){ if(TK_DAU_MUI[k]) mui=TK_DAU_MUI[k]; } return mui; }
+  // ---- đường ----
+  function chayDuong(chuoi, st, cmd){
+    const subs=[]; let cur=null, sub=null, doanCuoi=null, batDau=null;
+    const moi = p=>{ sub={d:[p],dong:false}; subs.push(sub); batDau=p; };
+    const toi = p=>{ if(!sub) moi(cur||p); else sub.d.push(p); };
+    let i=0; const s=chuoi;
+    const boCach=()=>{ while(i<s.length && /\s/.test(s[i])) i++; };
+    const docToaDo=()=>{ boCach(); let tuongDoi=0; if(s.startsWith("++",i)){ tuongDoi=2; i+=2; } else if(s[i]==="+"){ tuongDoi=1; i++; } boCach();
+      if(s[i]!=="(") throw TK_LOI("cần toạ độ tại: "+s.slice(i,i+25)); const j=tkNhom(s,i); const noi=s.slice(i+1,j); i=j+1;
+      if(tuongDoi){ const q=diemTho(noi,st), v=tkTT(st.m,q[0],q[1]); const p=[(cur||[0,0])[0]+v[0], (cur||[0,0])[1]+v[1]]; return {p, capNhat: tuongDoi===2}; }
+      return {p:diem(noi,st), capNhat:true}; };
+    const docTuyChon=()=>{ boCach(); if(s[i]==="["){ const j=tkNhom(s,i); const o=s.slice(i+1,j); i=j+1; return tkTuyChon(o); } return []; };
+    const docNhomChu=()=>{ boCach(); if(s[i]!=="{") throw TK_LOI("nút chữ thiếu { }"); const j=tkNhom(s,i); const t=s.slice(i+1,j); i=j+1; return t; };
+    const cungElip=(tam, rx, ry, g0, g1, m)=>{ const ra=[]; const n=Math.max(8,Math.ceil(Math.abs(g1-g0)/3)); for(let k=0;k<=n;k++){ const g=(g0+(g1-g0)*k/n)*Math.PI/180; const v=tkTT(m, rx*Math.cos(g), ry*Math.sin(g)); ra.push([tam[0]+v[0], tam[1]+v[1]]); } return ra; };
+    const docBanKinh=(txt)=>{ const r=tkTach(txt," and "); return [soVoiDonVi(r[0]), r[1]? soVoiDonVi(r[1]) : soVoiDonVi(r[0])]; };
+    while(i<s.length){
+      boCach(); if(i>=s.length) break;
+      const con=s.slice(i);
+      if(con[0]==="["){ const o=docTuyChon(); st=apDung(st,o); continue; }
+      if(con[0]==="("||con.startsWith("+(")||con.startsWith("++(")){ const r=docToaDo(); if(r.capNhat){ moi(r.p); cur=r.p; } else { moi(r.p); } continue; }
+      if(con.startsWith("--")){ i+=2; boCach(); if(s.startsWith("cycle",i)){ i+=5; if(sub){ sub.dong=true; cur=batDau; } continue; }
+        if(s.startsWith("plot",i)) continue;
+        const a=cur; const r=docToaDo(); toi(r.p); doanCuoi=[a,r.p]; if(r.capNhat) cur=r.p; continue; }
+      if(con.startsWith("-|")||con.startsWith("|-")){ const ngang=con[0]==="-"; i+=2; const a=cur; const r=docToaDo(); const goc= ngang? [r.p[0],a[1]] : [a[0],r.p[1]]; toi(goc); toi(r.p); doanCuoi=[goc,r.p]; cur=r.p; continue; }
+      if(con.startsWith("..")){ i+=2; boCach(); if(!s.startsWith("controls",i)) throw TK_LOI("đường cong .. lạ"); i+=8; const c1=docToaDo().p; boCach(); let c2=c1; if(s.startsWith("and",i)){ i+=3; c2=docToaDo().p; } boCach(); if(!s.startsWith("..",i)) throw TK_LOI("đường cong .. thiếu .."); i+=2; const r=docToaDo(); const a=cur; const ds=[]; for(let k=1;k<=30;k++){ const t=k/30, u=1-t; ds.push([u*u*u*a[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*r.p[0], u*u*u*a[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*r.p[1]]); } ds.forEach(toi); doanCuoi=[a,...ds]; cur=r.p; continue; }
+      if(/^to\b/.test(con)){ i+=2; const o=docTuyChon(); const a=cur; boCach(); const r=docToaDo(); let ra=null, vao=null;
+        for(const [k,v] of o){ if(k==="out") ra=soVoiDonVi(v); if(k==="in") vao=soVoiDonVi(v); if(k==="bend left"||k==="bend right"){ const g=Math.atan2(r.p[1]-a[1],r.p[0]-a[0])*180/Math.PI, b=(v?soVoiDonVi(v):30)*(k==="bend left"?1:-1); ra=g+b; vao=g+180-b; } }
+        if(ra===null){ toi(r.p); doanCuoi=[a,r.p]; }
+        else { const d=Math.hypot(r.p[0]-a[0],r.p[1]-a[1])*.3915, c1=[a[0]+d*Math.cos(ra*Math.PI/180), a[1]+d*Math.sin(ra*Math.PI/180)], c2=[r.p[0]+d*Math.cos(vao*Math.PI/180), r.p[1]+d*Math.sin(vao*Math.PI/180)]; const ds=[]; for(let k=1;k<=30;k++){ const t=k/30,u=1-t; ds.push([u*u*u*a[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*r.p[0], u*u*u*a[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*r.p[1]]); } ds.forEach(toi); doanCuoi=[a,...ds]; }
+        cur=r.p; continue; }
+      if(/^rectangle\b/.test(con)){ i+=9; const a=cur; const r=docToaDo(); const b=r.p; moi(a); sub.d.push([b[0],a[1]],b,[a[0],b[1]]); sub.dong=true; doanCuoi=[a,b]; cur=b; continue; }
+      if(/^(circle|ellipse)\b/.test(con)){ i+= con.startsWith("circle")? 6:7; boCach(); let rx, ry;
+        if(s[i]==="["){ const o=docTuyChon(); for(const [k,v] of o){ if(k==="radius") rx=ry=soVoiDonVi(v); if(k==="x radius") rx=soVoiDonVi(v); if(k==="y radius") ry=soVoiDonVi(v); } }
+        else { const j=tkNhom(s,i); [rx,ry]=docBanKinh(s.slice(i+1,j)); i=j+1; }
+        const k=cungElip(cur, rx, ry===undefined?rx:ry, 0, 360, st.m); sub={d:k,dong:true}; subs.push(sub); sub=null; continue; }
+      if(/^arc\b/.test(con)){ i+=3; boCach(); let g0,g1,rx,ry;
+        if(s[i]==="["){ const o=docTuyChon(); let del=null; for(const [k,v] of o){ if(k==="start angle") g0=soVoiDonVi(v); if(k==="end angle") g1=soVoiDonVi(v); if(k==="delta angle") del=soVoiDonVi(v); if(k==="radius") rx=ry=soVoiDonVi(v); if(k==="x radius") rx=soVoiDonVi(v); if(k==="y radius") ry=soVoiDonVi(v); } if(g1===undefined && del!==null) g1=g0+del; if(g0===undefined && del!==null) g0=g1-del; }
+        else { const j=tkNhom(s,i); const ph=tkTach(s.slice(i+1,j),":"); i=j+1; g0=soVoiDonVi(ph[0]); g1=soVoiDonVi(ph[1]); [rx,ry]=docBanKinh(ph[2]); }
+        const v0=tkTT(st.m, rx*Math.cos(g0*Math.PI/180), ry*Math.sin(g0*Math.PI/180)); const tam=[cur[0]-v0[0], cur[1]-v0[1]];
+        const k=cungElip(tam, rx, ry, g0, g1, st.m); if(!sub) moi(cur); k.slice(1).forEach(toi); doanCuoi=k; cur=k[k.length-1]; continue; }
+      if(/^grid\b/.test(con)){ i+=4; const o=docTuyChon(); const a=cur; const r=docToaDo(); const b=r.p; let bx=1, by=1;
+        for(const [k,v] of [...st.duong,...o]){ if(k==="step"){ if(/^\(/.test(v)){ const q=diemTho(v.slice(1,-1),st); bx=q[0]; by=q[1]; } else bx=by=soVoiDonVi(v); } if(k==="xstep") bx=soVoiDonVi(v); if(k==="ystep") by=soVoiDonVi(v); }
+        const sx=Math.hypot(st.m.a,st.m.b)*bx, sy=Math.hypot(st.m.c,st.m.d)*by; const x0=Math.min(a[0],b[0]), x1=Math.max(a[0],b[0]), y0=Math.min(a[1],b[1]), y1=Math.max(a[1],b[1]);
+        for(let x=Math.ceil(x0/sx-1e-9)*sx; x<=x1+1e-9; x+=sx) subs.push({d:[[x,y0],[x,y1]],dong:false});
+        for(let y=Math.ceil(y0/sy-1e-9)*sy; y<=y1+1e-9; y+=sy) subs.push({d:[[x0,y],[x1,y]],dong:false});
+        sub=null; cur=b; continue; }
+      if(/^plot\b/.test(con)){ const noi = /--\s*$/.test(s.slice(0,i)); i+=4; const o=docTuyChon(); const tc=[...st.duong,...o]; boCach(); const ds=[];
+        let mien=[-5,5], mau=25, bienTen="x", tron=false;
+        for(const [k,v] of tc){ if(k==="domain"){ const q=tkTach(v,":"); mien=[soVoiDonVi(q[0]),soVoiDonVi(q[1])]; } if(k==="samples") mau=Math.max(2,Math.round(soVoiDonVi(v))); if(k==="variable") bienTen=v.replace(/^\\/,""); if(k==="smooth") tron=true; }
+        if(s.startsWith("coordinates",i)){ i+=11; boCach(); const j=tkNhom(s,i); const noiDung=s.slice(i+1,j); i=j+1; let k=0; while(k<noiDung.length){ if(noiDung[k]==="("){ const e=tkNhom(noiDung,k); ds.push(diem(noiDung.slice(k+1,e),st)); k=e+1; } else k++; } }
+        else { if(s[i]!=="(") throw TK_LOI("plot lạ"); const j=tkNhom(s,i); const bt=s.slice(i+1,j); i=j+1; const ph=tkTach(bt,","); if(ph.length<2) throw TK_LOI("plot lạ: ("+bt+")");
+          for(let k=0;k<mau;k++){ const t=mien[0]+(mien[1]-mien[0])*k/(mau-1); const bien={...macro,[bienTen]:t}; let x,y; try{ x=tkTinh(tkBoNgoac(ph[0]),bien); y=tkTinh(tkBoNgoac(ph[1]),bien); }catch(e){ throw e; } if(isFinite(x)&&isFinite(y)) ds.push(tkAD(st.m,x,y)); } }
+        let dd=ds; if(tron && ds.length>2){ dd=[]; for(let k=0;k<ds.length-1;k++){ const p0=ds[k-1]||ds[k], p1=ds[k], p2=ds[k+1], p3=ds[k+2]||ds[k+1]; for(let q=0;q<8;q++){ const t=q/8, t2=t*t, t3=t2*t; dd.push([0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3), 0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)]); } } dd.push(ds[ds.length-1]); }
+        if(!dd.length) continue;
+        if(noi && sub) dd.forEach(toi); else { moi(dd[0]); dd.slice(1).forEach(toi); }
+        doanCuoi=dd; cur=dd[dd.length-1]; continue; }
+      if(/^node\b/.test(con)){ i+=4; let o=[], tn=null, viTri=null;
+        for(;;){ boCach(); if(s[i]==="["){ o=o.concat(docTuyChon()); continue; } if(s[i]==="("){ const j=tkNhom(s,i); tn=s.slice(i+1,j).trim(); i=j+1; continue; } if(s.startsWith("at",i) && /\s|\(/.test(s[i+2]||"")){ i+=2; viTri=docToaDo().p; continue; } break; }
+        const chu=docNhomChu();
+        let p=viTri||cur||[0,0];
+        const pos = (()=>{ for(const [k,v] of o){ if(k==="midway") return .5; if(k==="pos") return soVoiDonVi(v); if(k==="near end") return .75; if(k==="near start") return .25; if(k==="very near end") return .875; if(k==="very near start") return .125; if(k==="at start") return 0; if(k==="at end") return 1; } return null; })();
+        if(pos!==null && doanCuoi && !viTri){ p=diemTheoTiLe(doanCuoi,pos); }
+        const tam=veNut(p,[...st.nut,...o],chu,st); if(tn) ten[tn]=tam; continue; }
+      if(/^coordinate\b/.test(con)){ i+=10; let o=docTuyChon(); boCach(); let tn=null; if(s[i]==="("){ const j=tkNhom(s,i); tn=s.slice(i+1,j).trim(); i=j+1; } boCach(); let p=cur; if(s.startsWith("at",i)){ i+=2; p=docToaDo().p; } if(tn) ten[tn]=p; for(const [k,v] of o) if(k==="label") veNut(p,[["label",v]],"",st); continue; }
+      if(/^edge\b/.test(con)){ i+=4; docTuyChon(); const r=docToaDo(); subs.push({d:[cur,r.p],dong:false}); continue; }
+      if(/^pic\b/.test(con)){ i+=3; const o=docTuyChon(); const noiDung=docNhomChu(); const m=noiDung.match(/^\s*(right angle|angle)\s*=\s*([^-]+?)\s*--\s*([^-]+?)\s*--\s*([^-]+?)\s*$/);
+        if(!m) throw TK_LOI("pic chưa hỗ trợ: "+noiDung);
+        const A=diem(m[2],st), B=diem(m[3],st), C=diem(m[4],st); let r=null, nhan=null, veNet=false, toPic=null; let nhanXa=0.6;
+        for(const [k,v] of o){ if(k==="angle radius") r=soVoiDonVi(/[a-z]/.test(v)?v:v+"cm"); if(k==="draw") veNet=true; if(k==="\"") 0; if(/^".*"$/.test(k)) nhan=k.slice(1,-1); if(k==="angle eccentricity") nhanXa=soVoiDonVi(v); if(k==="fill") toPic=tkMau(v); }
+        if(r===null) r= m[1]==="right angle"? 0.25 : 0.5;
+        const ua=Math.atan2(A[1]-B[1],A[0]-B[0]), uc=Math.atan2(C[1]-B[1],C[0]-B[0]);
+        if(m[1]==="right angle"){ const p1=[B[0]+r*Math.cos(ua),B[1]+r*Math.sin(ua)], p3=[B[0]+r*Math.cos(uc),B[1]+r*Math.sin(uc)], p2=[p1[0]+p3[0]-B[0], p1[1]+p3[1]-B[1]]; veHinh.push({k:"duong",ds:[{d:[p1,p2,p3],dong:false}],net:st.mau,to:null,lw:st.lw,gach:null,mui:[0,0]}); [p1,p2,p3].forEach(moRong); }
+        else { let g0=ua*180/Math.PI, g1=uc*180/Math.PI; while(g1<g0) g1+=360; if(g1-g0>180){ const t=g0; g0=g1-360; g1=t; } const k=cungElip(B,r,r,g0,g1,TK_I); if(toPic) veHinh.push({k:"duong",ds:[{d:[B,...k],dong:true}],net:null,to:toPic,lw:st.lw,gach:null,mui:[0,0]}); veHinh.push({k:"duong",ds:[{d:k,dong:false}],net:st.mau,to:null,lw:st.lw,gach:null,mui:[0,0]}); k.forEach(moRong);
+          if(nhan){ const gm=(g0+g1)/2*Math.PI/180, rr=r*nhanXa; veNut([B[0]+rr*Math.cos(gm),B[1]+rr*Math.sin(gm)],[],nhan,st); } }
+        continue; }
+      if(/^cycle\b/.test(con)){ i+=5; if(sub){ sub.dong=true; cur=batDau; } continue; }
+      if(con[0]===";"){ i++; continue; }
+      throw TK_LOI("lệnh vẽ chưa hỗ trợ: "+con.slice(0,30));
+    }
+    return {subs, st};
+  }
+  function diemTheoTiLe(ds, t){
+    if(ds.length<2) return ds[0]; let L=0; const dd=[]; for(let k=1;k<ds.length;k++){ const d=Math.hypot(ds[k][0]-ds[k-1][0],ds[k][1]-ds[k-1][1]); dd.push(d); L+=d; }
+    let can=t*L; for(let k=1;k<ds.length;k++){ if(can<=dd[k-1]||k===ds.length-1){ const u=dd[k-1]? can/dd[k-1] : 0; return [ds[k-1][0]+u*(ds[k][0]-ds[k-1][0]), ds[k-1][1]+u*(ds[k][1]-ds[k-1][1])]; } can-=dd[k-1]; }
+    return ds[ds.length-1];
+  }
+  // ---- một câu lệnh vẽ ----
+  function lenh(cau, st){
+    cau=cau.trim(); if(!cau) return;
+    for(const [k,v] of Object.entries(macro)) if(typeof v==="string") cau=cau.split("\\"+k).join(v);
+    const m=cau.match(/^\\([A-Za-z]+)\*?/); if(!m) throw TK_LOI("không hiểu dòng: "+cau.slice(0,30));
+    const c=m[1]; let du=cau.slice(m[0].length);
+    if(["draw","fill","filldraw","path","shade","shadedraw","useasboundingbox"].includes(c)){
+      let o=[]; const mo=du.match(/^\s*\[/); if(mo){ const j=tkNhom(du,mo[0].length-1); o=tkTuyChon(du.slice(mo[0].length,j)); du=du.slice(j+1); }
+      // \foreach bên trong đường vẽ → trải ra
+      du=traiForeachTrongDuong(du);
+      const s2=apDung(st,o);
+      const kq=chayDuong(du, s2, c);
+      const k2=kq.st;
+      const veNet = c==="draw"||c==="filldraw"||c==="shadedraw"|| k2.duong.some(([k])=>k==="draw");
+      let to=null, mauVan=null, loaiVan=null, dut=null, trongSuot=1, toTrongSuot=1, mauNet=k2.mau;
+      if(c==="fill"||c==="filldraw"||c==="shade"||c==="shadedraw") to=k2.mau;
+      for(const [k,v] of k2.duong){
+        if(k==="draw" && v){ const cc=tkMau(v); if(cc) mauNet=cc; }
+        if(k==="fill") to= v? (tkMau(v)||"#000000") : k2.mau;
+        if(k==="pattern") loaiVan=v;
+        if(k==="pattern color") mauVan=tkMau(v);
+        if(k==="dashed") dut=[3,3]; if(k==="densely dashed") dut=[3,2]; if(k==="loosely dashed") dut=[3,6];
+        if(k==="dotted") dut=["d",2]; if(k==="densely dotted") dut=["d",1]; if(k==="loosely dotted") dut=["d",4];
+        if(k==="dash pattern"){ const q=String(v).match(/on\s*([\d.]+)\s*pt\s*off\s*([\d.]+)\s*pt/); if(q) dut=[+q[1],+q[2]]; }
+        if(k==="opacity") trongSuot=toTrongSuot=tkTinh(v,macro); if(k==="fill opacity") toTrongSuot=tkTinh(v,macro); if(k==="draw opacity") trongSuot=tkTinh(v,macro);
+        if(["top color","bottom color","ball color","left color","right color","inner color","outer color"].includes(k)) to=tkMau(v)||to;
+      }
+      if((c==="shade"||c==="shadedraw") && !to) to="#dddddd";
+      const mui = veNet? kieuMui(k2) : [0,0];
+      for(const sb of kq.subs) sb.d.forEach(moRong);
+      if(c==="useasboundingbox"||(c==="path" && !veNet && !to && !loaiVan)) return;
+      if(kq.subs.length) veHinh.push({k:"duong", ds:kq.subs.filter(sb=>sb.d.length>1), net: veNet? mauNet : null, to, van: loaiVan? {loai:loaiVan, mau: mauVan||"#000000"} : null, lw:k2.lw, gach:dut, mui, muiTen:k2.muiTen, op:trongSuot, fop:toTrongSuot});
+      return;
+    }
+    if(c==="pic"){ chayDuong("pic"+du, st, "path"); return; }
+    if(c==="node"){ // \node[o] (ten) at (p) {chu};
+      let o=[], tn=null, p=null, i=0; const s=du;
+      for(;;){ while(/\s/.test(s[i]||"")) i++; if(s[i]==="["){ const j=tkNhom(s,i); o=o.concat(tkTuyChon(s.slice(i+1,j))); i=j+1; continue; } if(s[i]==="("){ const j=tkNhom(s,i); tn=s.slice(i+1,j).trim(); i=j+1; continue; } if(s.startsWith("at",i)){ i+=2; while(/\s/.test(s[i]||"")) i++; const j=tkNhom(s,i); p=diem(s.slice(i+1,j),st); i=j+1; continue; } break; }
+      if(s[i]!=="{") throw TK_LOI("\\node thiếu { }"); const j=tkNhom(s,i); const chu=s.slice(i+1,j);
+      const s2=apDung(st,o.filter(([k])=>!TK_NEO[k]&&!["anchor","inner sep","draw","fill","circle","text","label","xshift","yshift","rotate","scale","font"].includes(k)));
+      const tam=veNut(p||tkAD(st.m,0,0), [...st.nut,...o], chu, s2); if(tn) ten[tn]=tam;
+      const sau=s.slice(j+1).trim(); if(sau) chayDuong("("+tam[0]/1+"cm,"+tam[1]/1+"cm) "+sau, {...st, m:TK_I}, "path");
+      return;
+    }
+    if(c==="coordinate"){ let o=[], tn=null, p=null, i=0; const s=du;
+      for(;;){ while(/\s/.test(s[i]||"")) i++; if(s[i]==="["){ const j=tkNhom(s,i); o=o.concat(tkTuyChon(s.slice(i+1,j))); i=j+1; continue; } if(s[i]==="("){ const j=tkNhom(s,i); tn=s.slice(i+1,j).trim(); i=j+1; continue; } if(s.startsWith("at",i)){ i+=2; while(/\s/.test(s[i]||"")) i++; const j=tkNhom(s,i); p=diem(s.slice(i+1,j),st); i=j+1; continue; } break; }
+      if(!p) p=tkAD(st.m,0,0); if(tn) ten[tn]=p; for(const [k,v] of o) if(k==="label") veNut(p,[["label",v]],"",st); return; }
+    if(["clip","tikzstyle","centering","small","footnotesize","scriptsize","large","normalsize","usetikzlibrary","pgfsetlinewidth"].includes(c)) return;
+    throw TK_LOI("lệnh chưa hỗ trợ: \\"+c);
+  }
+  function traiForeachTrongDuong(s){
+    let k; while((k=s.indexOf("\\foreach"))>=0){
+      const r=docForeach(s,k); const bo=r.gt.map(g=>thayBien(r.than,r.bien,g)).join(" ");
+      s=s.slice(0,k)+" "+bo+" "+s.slice(r.het);
+    }
+    return s;
+  }
+  function docForeach(s,k){
+    let i=k+8; while(/\s/.test(s[i])) i++;
+    if(s[i]==="[") i=tkNhom(s,i)+1;
+    const inPos=s.indexOf(" in ",i); if(inPos<0) throw TK_LOI("\\foreach thiếu «in»");
+    const bien=s.slice(i,inPos).replace(/\[[^\]]*\]/g,"").trim().split("/").map(x=>x.trim().replace(/^\\/,""));
+    i=inPos+4; while(/\s/.test(s[i])) i++;
+    let ds;
+    if(s[i]==="{"){ const j=tkNhom(s,i); ds=s.slice(i+1,j); i=j+1; } else { const m=s.slice(i).match(/^\\[A-Za-z]+/); ds=macro[m[0].slice(1)]||""; i+=m[0].length; }
+    while(/\s/.test(s[i])) i++;
+    let than, het;
+    if(s[i]==="{"){ const j=tkNhom(s,i); than=s.slice(i+1,j); het=j+1; }
+    else { let j=i, sau=0; for(;j<s.length;j++){ const c=s[j]; if(c==="{"||c==="("||c==="[") sau++; else if(c==="}"||c===")"||c==="]") sau--; else if(c===";"&&!sau) break; } than=s.slice(i,j+1); het=j+1; }
+    return {bien, gt:moRongDanhSach(ds), than, het};
+  }
+  function moRongDanhSach(ds){
+    const ph=tkTach(ds,",").map(x=>x.trim()).filter(x=>x!=="");
+    const ra=[];
+    for(let k=0;k<ph.length;k++){
+      if(ph[k]==="..."){ const a=+ra[ra.length-2], b=+ra[ra.length-1], c=+ph[k+1]; const buoc=(isFinite(a)? b-a : (b<=c?1:-1)); if(!isFinite(b)||!isFinite(c)||!buoc) throw TK_LOI("danh sách ... lạ"); let x=b+buoc; const n=Math.round((c-b)/buoc); for(let q=1;q<n;q++){ ra.push(String(+(b+q*buoc).toFixed(6))); } k++; ra.push(ph[k]); continue; }
+      ra.push(ph[k]);
+    }
+    return ra;
+  }
+  function thayBien(than, bien, gt){
+    const v=tkTach(gt,"/").map(x=>tkBoNgoac(x.trim()));
+    let r=than; bien.forEach((b,q)=>{ const val=v[q]!==undefined? v[q] : v[v.length-1]; r=r.replace(new RegExp("\\\\"+b+"(?![A-Za-z])","g"), val); });
+    return r;
+  }
+  // ---- chạy toàn bộ thân hình ----
+  function chay(s, st){
+    let i=0;
+    while(i<s.length){
+      while(i<s.length && /\s/.test(s[i])) i++; if(i>=s.length) break;
+      const con=s.slice(i);
+      if(con.startsWith("\\begin{scope}")){ i+=13; let o=[]; while(/\s/.test(s[i])) i++; if(s[i]==="["){ const j=tkNhom(s,i); o=tkTuyChon(s.slice(i+1,j)); i=j+1; }
+        let sau=1, j=i; const re=/\\(begin|end)\{scope\}/g; re.lastIndex=i; let m; while((m=re.exec(s))){ if(m[1]==="begin") sau++; else { sau--; if(!sau){ j=m.index; break; } } }
+        if(sau) throw TK_LOI("thiếu \\end{scope}"); chay(s.slice(i,j), apDung(st,o)); i=j+11; continue; }
+      if(con.startsWith("\\foreach")){ const r=docForeach(s,i); for(const g of r.gt) chay(thayBien(r.than,r.bien,g), st); i=r.het; continue; }
+      if(con.startsWith("\\def")){ const m=con.match(/^\\def\s*\\([A-Za-z]+)\s*\{/); if(!m) throw TK_LOI("\\def lạ"); const j=tkNhom(s,i+m[0].length-1); macro[m[1]]=s.slice(i+m[0].length,j); i=j+1; continue; }
+      if(con.startsWith("\\pgfmathsetmacro")){ const m=con.match(/^\\pgfmathsetmacro\s*\{?\\([A-Za-z]+)\}?\s*\{/); if(!m) throw TK_LOI("\\pgfmathsetmacro lạ"); const j=tkNhom(s,i+m[0].length-1); macro[m[1]]=String(tkTinh(s.slice(i+m[0].length,j),macro)); i=j+1; continue; }
+      if(con.startsWith("\\tikzset")){ const j=tkNhom(s,s.indexOf("{",i)); apDung(st,tkTuyChon(s.slice(s.indexOf("{",i)+1,j))); i=j+1; continue; }
+      if(con.startsWith("\\tikzstyle")){ const m=con.match(/^\\tikzstyle\s*\{([^}]*)\}\s*=\s*\[/); if(m){ const j=tkNhom(s,i+m[0].length-1); kieu[m[1].trim()]=s.slice(i+m[0].length,j); i=j+1; while(/[\s;]/.test(s[i]||"")) i++; continue; } }
+      if(/^\\begin\{axis\}/.test(con)) throw TK_LOI("hình dùng pgfplots (axis) — app chưa vẽ được, nhờ AI vẽ lại bằng TikZ thuần");
+      if(/^\\tkz/.test(con)) throw TK_LOI("hình dùng gói tkz (bảng biến thiên / tkz-euclide) — app chưa vẽ được");
+      // câu lệnh tới dấu ; ngoài cùng
+      let j=i, sau=0; for(;j<s.length;j++){ const c=s[j]; if(c==="\\"){ j++; continue; } if(c==="{") sau++; else if(c==="}") sau--; else if(c===";"&&sau<=0) break; }
+      lenh(s.slice(i,j), st); i=j+1;
+    }
+  }
+  chay(than, tt);
+  if(!isFinite(hop.x0)) throw TK_LOI("hình trống");
+  return xuatSvg(veHinh, hop);
+}
+function xuatSvg(veHinh, hop){
+  const le=3*TK_PT, x0=hop.x0-le, y1=hop.y1+le, W=(hop.x1-hop.x0+2*le), H=(hop.y1-hop.y0+2*le);
+  const X=x=>((x-x0)*TK_S).toFixed(2), Y=y=>((y1-y)*TK_S).toFixed(2), P=TK_S*TK_PT;
+  let defs="", body="", soVan=0;
+  const veMui=(dau, sau, lw, mau, kieu)=>{ // dau: điểm mũi, sau: điểm trước đó
+    const g=Math.atan2(dau[1]-sau[1],dau[0]-sau[0]), L=(4+2.2*lw)*TK_PT, R=L*0.55;
+    const a=[dau[0]-L*Math.cos(g)+R*Math.sin(g), dau[1]-L*Math.sin(g)-R*Math.cos(g)], b=[dau[0]-L*Math.cos(g)-R*Math.sin(g), dau[1]-L*Math.sin(g)+R*Math.cos(g)], c=[dau[0]-L*.7*Math.cos(g), dau[1]-L*.7*Math.sin(g)];
+    if(kieu==="to"){ body+=`<path d="M${X(a[0])} ${Y(a[1])} Q${X(dau[0]-L*.25*Math.cos(g))} ${Y(dau[1]-L*.25*Math.sin(g))} ${X(dau[0])} ${Y(dau[1])} Q${X(dau[0]-L*.25*Math.cos(g))} ${Y(dau[1]-L*.25*Math.sin(g))} ${X(b[0])} ${Y(b[1])}" fill="none" stroke="${mau}" stroke-width="${(lw*P).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`; return 0; }
+    body+=`<path d="M${X(dau[0])} ${Y(dau[1])} L${X(a[0])} ${Y(a[1])} L${X(c[0])} ${Y(c[1])} L${X(b[0])} ${Y(b[1])} Z" fill="${mau}" stroke="${mau}" stroke-width="${(lw*P*.5).toFixed(2)}" stroke-linejoin="round"/>`;
+    return L*.7;
+  };
+  const rutNgan=(ds, dau, d)=>{ // rút ngắn đầu/cuối polyline một đoạn d
+    if(!d) return ds; ds=ds.map(p=>p.slice());
+    const i= dau? 0 : ds.length-1, j= dau? 1 : ds.length-2; if(j<0||j>=ds.length) return ds;
+    const dx=ds[j][0]-ds[i][0], dy=ds[j][1]-ds[i][1], L=Math.hypot(dx,dy); if(L<1e-9) return ds;
+    const k=Math.min(d,L*.9)/L; ds[i]=[ds[i][0]+dx*k, ds[i][1]+dy*k]; return ds;
+  };
+  for(const h of veHinh){
+    if(h.k==="duong"){
+      const dP = sbs => sbs.map(sb=>"M"+sb.d.map(p=>X(p[0])+" "+Y(p[1])).join(" L")+(sb.dong?" Z":"")).join(" ");
+      if(h.to && h.to!=="none") body+=`<path d="${dP(h.ds)}" fill="${h.to}"${h.fop!==undefined&&h.fop<1?` fill-opacity="${h.fop}"`:""} fill-rule="evenodd" stroke="none"/>`;
+      if(h.van){ const id="v"+(soVan++); const m=h.van.mau, kc=(4*P).toFixed(2), net=(0.4*P).toFixed(2); let noi="";
+        const l=h.van.loai;
+        if(/dots/.test(l)) noi=`<circle cx="${kc/2}" cy="${kc/2}" r="${(0.55*P).toFixed(2)}" fill="${m}"/>`;
+        else if(l==="north east lines") noi=`<path d="M0 ${kc} L${kc} 0 M${-kc/2} ${kc/2} L${kc/2} ${-kc/2} M${kc/2} ${kc*1.5} L${kc*1.5} ${kc/2}" stroke="${m}" stroke-width="${net}"/>`;
+        else if(l==="north west lines") noi=`<path d="M0 0 L${kc} ${kc} M${-kc/2} ${kc/2} L${kc/2} ${kc*1.5} M${kc/2} ${-kc/2} L${kc*1.5} ${kc/2}" stroke="${m}" stroke-width="${net}"/>`;
+        else if(l==="horizontal lines") noi=`<path d="M0 ${kc/2} L${kc} ${kc/2}" stroke="${m}" stroke-width="${net}"/>`;
+        else if(l==="vertical lines") noi=`<path d="M${kc/2} 0 L${kc/2} ${kc}" stroke="${m}" stroke-width="${net}"/>`;
+        else noi=`<path d="M0 ${kc/2} L${kc} ${kc/2} M${kc/2} 0 L${kc/2} ${kc}" stroke="${m}" stroke-width="${net}"/>`;
+        defs+=`<pattern id="${id}" width="${kc}" height="${kc}" patternUnits="userSpaceOnUse">${noi}</pattern>`;
+        body+=`<path d="${dP(h.ds)}" fill="url(#${id})" stroke="none"/>`; }
+      if(h.net){
+        const ds=h.ds.map(sb=>({...sb,d:sb.d.slice()}));
+        const lw=h.lw*P; let gach="";
+        if(h.gach){ gach= h.gach[0]==="d"? ` stroke-dasharray="${(0.01).toFixed(2)} ${(h.gach[1]*P).toFixed(2)}"` : ` stroke-dasharray="${(h.gach[0]*P).toFixed(2)} ${(h.gach[1]*P).toFixed(2)}"`; if(h.gach[0]==="d") gach=` stroke-dasharray="0.01 ${(Math.max(h.gach[1],1.6)*P).toFixed(2)}"`; }
+        const kieu = /stealth|latex|Stealth|Latex/i.test(String(h.muiTen||""))? "stealth" : "to";
+        if(h.mui[1]){ const sb=ds[ds.length-1]; if(sb && sb.d.length>1 && !sb.dong){ const n=sb.d.length; const r=veMui(sb.d[n-1], sb.d[n-2], h.lw, h.net, kieu); sb.d=rutNgan(sb.d,false,r); } }
+        if(h.mui[0]){ const sb=ds[0]; if(sb && sb.d.length>1 && !sb.dong){ const r=veMui(sb.d[0], sb.d[1], h.lw, h.net, kieu); sb.d=rutNgan(sb.d,true,r); } }
+        const net=`<path d="${dP(ds)}" fill="none" stroke="${h.net}"${h.op!==undefined&&h.op<1?` stroke-opacity="${h.op}"`:""} stroke-width="${lw.toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"${gach}/>`;
+        body += net;
+      }
+    } else if(h.k==="chu"){
+      let t=""; let dyHien=0;
+      for(const d of h.doan){ const dy=(d.dy*h.fs*P)-dyHien; dyHien=d.dy*h.fs*P;
+        t+=`<tspan${dy?` dy="${dy.toFixed(2)}"`:""}${d.it?' font-style="italic"':""}${d.b?' font-weight="bold"':""}${d.sc!==1?` font-size="${(h.fs*d.sc*P).toFixed(2)}"`:""}>${esc(d.t)}</tspan>`; }
+      const x=X(h.x), y=Y(h.y);
+      body+=`<text x="${x}" y="${y}" font-family="Times New Roman, Times, serif" font-size="${(h.fs*P).toFixed(2)}" fill="${h.mau}" text-anchor="${h.canh}"${h.xoay?` transform="rotate(${-h.xoay} ${x} ${y})"`:""} xml:space="preserve">${t}</text>`;
+    }
+  }
+  const w=W*TK_S, hh=H*TK_S;
+  return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" viewBox="0 0 ${w.toFixed(1)} ${hh.toFixed(1)}"><defs>${defs}</defs>${body}</svg>`, rongCm:W, caoCm:H};
+}
+
+/* ===================== 8. ĐƯA HÌNH VÀO FILE WORD ===================== */
+const NS_R="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+function khoaTikz(ma){ const a=ma.indexOf("\\begin{tikzpicture}"), b=ma.lastIndexOf("\\end{tikzpicture}"); return (a>=0&&b>a)? ma.slice(a,b+17).trim() : ma.trim(); }
+async function chuanBiHinh(ds, veAnh){
+  const m=new Map();
+  for(const ma of ds){ const k=khoaTikz(ma); if(m.has(k)) continue;
+    try{ const r=tikzSangSvg(k); r.ok=true; if(veAnh) r.png=await veAnh(r.svg, r.rongCm, r.caoCm); m.set(k,r); }
+    catch(e){ if(!e.loiHinh) console.error(e); m.set(k,{ok:false, loi: e.loiHinh? e.message : "mã hình lỗi ("+e.message+")"}); } }
+  return m;
+}
+function anhRun(so, rid, rongCm, caoCm){
+  let w=rongCm, h=caoCm; if(w>16){ h=h*16/w; w=16; }
+  const cx=Math.round(w*360000), cy=Math.round(h*360000);
+  return `<w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${7000+so}" name="Hinh ${so}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${7000+so}" name="hinh${so}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="${NS_R}" r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+}
+const NHAC_HINH = (loi)=>`<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="FFF2CC"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="C00000"/></w:rPr><w:t xml:space="preserve">⚠ Hình chưa vẽ được (${esc(loi)}). Thầy cô dán ảnh hình vào đây, hoặc nhờ AI vẽ lại bằng TikZ cơ bản. Mã hình giữ nguyên bên dưới.</w:t></w:r></w:p>`;
+const xemHinh = r => `<div class="hinh">${r.svg}</div>`;
+function themAnhVaoZip(tep, anh){
+  if(!anh.length) return;
+  let rel=tep.find(f=>f.ten==="word/_rels/document.xml.rels");
+  if(!rel){ rel={ten:"word/_rels/document.xml.rels",du:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>`}; tep.push(rel); }
+  let r=typeof rel.du==="string"? rel.du : new TextDecoder().decode(rel.du);
+  r=r.replace("</Relationships>", anh.map(a=>`<Relationship Id="${a.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${a.ten.replace(/^word\//,"")}"/>`).join("")+"</Relationships>");
+  rel.du=new TextEncoder().encode(r);
+  const ct=tep.find(f=>f.ten==="[Content_Types].xml");
+  if(ct){ let c=typeof ct.du==="string"? ct.du : new TextDecoder().decode(ct.du); if(!/Extension="png"/i.test(c)) c=c.replace(/(<Types[^>]*>)/,'$1<Default Extension="png" ContentType="image/png"/>'); ct.du=new TextEncoder().encode(c); }
+  for(const a of anh) tep.push({ten:a.ten, du:a.du});
+}
+function chuDoan(p){ let s=""; for(const r of p.getElementsByTagNameNS(NS_W,"r")) for(const x of r.childNodes){ if(x.localName==="t") s+=x.textContent; else if(x.localName==="tab") s+="\t"; else if(x.localName==="br") s+="\n"; } return s; }
+function timKhoiTikz(doc){
+  const ps=[...doc.getElementsByTagNameNS(NS_W,"p")], ra=[];
+  for(let i=0;i<ps.length;i++){
+    let ma=chuDoan(ps[i]); if(!ma.includes("\\begin{tikzpicture}")) continue;
+    const nhom=[ps[i]]; let j=i;
+    while(!ma.includes("\\end{tikzpicture}") && j+1<ps.length && j-i<400){ j++; nhom.push(ps[j]); ma+="\n"+chuDoan(ps[j]); }
+    if(!ma.includes("\\end{tikzpicture}")) break;
+    ra.push({ps:nhom, ma}); i=j;
+  }
+  return ra;
+}
+// thay các khối mã TikZ trong file Word bằng ảnh (hoặc dòng nhắc nếu chưa vẽ được)
+function thayHinhTrongDoc(doc, hinh, tk, anh, xemAnh, boQua){
+  for(const k of timKhoiTikz(doc)){
+    const r=hinh && hinh.get(khoaTikz(k.ma));
+    const p0=k.ps[0];
+    if(!r || !r.ok){
+      tk.loi.push({src:"Hình TikZ", loi: r? r.loi : "chưa vẽ"}); k.ps.forEach(p=>boQua.add(p));
+      const n=new DOMParser().parseFromString(BOC(NHAC_HINH(r? r.loi : "chưa vẽ")),"application/xml").documentElement.firstChild;
+      p0.parentNode.insertBefore(doc.importNode(n,true), p0); continue;
+    }
+    tk.hinh=(tk.hinh||0)+1;
+    const so=anh.length+1, rid="rIdHinhTikz"+so;
+    if(r.png) anh.push({ten:`word/media/hinh_tikz_${so}.png`, rid, du:r.png});
+    const pm=new DOMParser().parseFromString(BOC(`<w:p><w:pPr><w:jc w:val="center"/></w:pPr>${r.png? anhRun(so,rid,r.rongCm,r.caoCm) : ""}</w:p>`),"application/xml").documentElement.firstChild;
+    const moi=doc.importNode(pm,true); xemAnh.set(moi, r);
+    // khối mã nằm một mình trong bảng 1 ô (khung mã) → thay cả bảng
+    let thay=null; const tc=p0.parentNode;
+    if(tc && tc.localName==="tc"){ const tbl=tc.parentNode && tc.parentNode.parentNode;
+      if(tbl && tbl.localName==="tbl" && tbl.getElementsByTagNameNS(NS_W,"tc").length===1 && ![...tc.childNodes].some(x=>x.localName==="p" && !k.ps.includes(x) && chuDoan(x).trim())) thay=tbl; }
+    if(thay){ thay.parentNode.insertBefore(moi, thay); thay.parentNode.removeChild(thay); }
+    else { p0.parentNode.insertBefore(moi, p0); for(const p of k.ps) p.parentNode.removeChild(p); }
+  }
+}
+/* ===================== 9. ĐỀ VIẾT BẰNG LaTeX (môi trường ex, \choice…) → văn bản thường ===================== */
+function ngoaiToan(s, f){ return s.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$|\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\})/).map((x,i)=>i%2? x : f(x)).join(""); }
+function latexVanBan(v, tex){
+  v=v.replace(/(\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\})/g, "\n$1\n");
+  v=ngoaiToan(v, x=>x
+    .replace(tex? /^[ \t]*%.*$/gm : /(?!)/g,"")
+    .replace(/\\(begin|end)\{(center|figure|itemize|enumerate|flushleft|flushright|minipage|tcolorbox|framed|mdframed|quote|multicols|tabularx)\*?\}(\[[^\]]*\])?(\{[^}]*\})?/g,"")
+    .replace(/\\(centering|noindent|medskip|bigskip|smallskip|maketitle|hrule|newpage|clearpage|pagebreak|large|Large|LARGE|small|footnotesize|normalsize|huge|Huge|bfseries|itshape|selectfont)(?![A-Za-z])/g,"")
+    .replace(/\\(thispagestyle|pagestyle|setlength|vspace\*?|hspace\*?)\{[^}]*\}(\{[^}]*\})?/g,"")
+    .replace(/\\rule(\[[^\]]*\])?\{[^}]*\}\{[^}]*\}/g,"").replace(/\\dotfill/g,"……………").replace(/\\hfill/g,"     ")
+    .replace(/\\par(?![A-Za-z])/g,"\n").replace(/\\&/g,"&").replace(/\\%/g,"%").replace(tex? /---?/g : /(?!)/g,"–").replace(tex? /~/g : /(?!)/g," ")
+    .replace(/\\underline\{([^{}]*)\}/g,"$1")
+    .replace(/\\(sub)?section\*?\{([^{}]*)\}/g,(_,sub,t)=>"\n"+(sub?"### ":"## ")+t+"\n")
+    .replace(/\\caption\{([^{}]*)\}/g,"\n$1\n")
+    .replace(/\\textbf\{([^{}]*)\}/g,"**$1**").replace(/\\(textit|emph)\{([^{}]*)\}/g,"*$2*")
+    .replace(/\\\\(\[[^\]]*\])?/g,"\n").replace(/\\item\s*/g,"\n- ").replace(/\\newline/g,"\n"));
+  return v;
+}
+function doiCauTrucEx(van){
+  if(!/\\begin\{ex\}/.test(van)) return van;
+  const docNhom=(s,i)=>{ while(/\s/.test(s[i]||"")) i++; if(s[i]==="["){ i=tkNhom(s,i)+1; while(/\s/.test(s[i]||"")) i++; } if(s[i]!=="{") return null; const j=tkNhom(s,i); return {t:s.slice(i+1,j), het:j+1}; };
+  const re=/\\begin\{ex\}([\s\S]*?)\\end\{ex\}/g; let m, cu=0, so=0, ra="", phan="", daGhiPhan=true; const dapAn=[];
+  while((m=re.exec(van))){
+    const giua=van.slice(cu,m.index); ra+=giua; const mp=giua.match(/PH[ẦA]N\s+([IVX\d]+)/i); if(mp){ so=0; phan="PHẦN "+mp[1].toUpperCase(); daGhiPhan=false; } cu=m.index+m[0].length; so++;
+    let cau=m[1].replace(/^\s*%.*$/mg,"").trim(), da=null, lg=null, pa=[], loai=null;
+    let k=cau.search(/\\loigiai(?![A-Za-z])/); if(k>=0){ const g=docNhom(cau,k+8); if(g){ lg=g.t.trim(); cau=cau.slice(0,k)+cau.slice(g.het); } }
+    k=cau.search(/\\shortans(?![A-Za-z])/); if(k>=0){ const g=docNhom(cau,k+9); if(g){ da=g.t.trim(); cau=cau.slice(0,k)+cau.slice(g.het); } }
+    let dai=9; k=cau.search(/\\choiceTF(?![A-Za-z])/); if(k>=0) loai="TF"; else { k=cau.search(/\\choice(?![A-Za-z])/); dai=7; if(k>=0) loai="MC"; }
+    if(k>=0){ let j=k+dai; for(let q=0;q<4;q++){ const g=docNhom(cau,j); if(!g) break; pa.push(g.t.trim()); j=g.het; } cau=cau.slice(0,k)+cau.slice(j); }
+    const dong=[`**Câu ${so}.** ${cau.trim()}`];
+    const coDung=pa.some(p=>/\\(True|False)(?![A-Za-z])/.test(p));
+    const boDau = p => p.replace(/\\(True|False)(?![A-Za-z])\s*/g,"").trim();
+    if(loai==="MC"){ const d=[]; pa.forEach((p,q)=>{ if(/\\True(?![A-Za-z])/.test(p)) d.push("ABCD"[q]); dong.push(`**${"ABCD"[q]}.** ${boDau(p)}`); }); if(d.length) da=d.join(", "); }
+    if(loai==="TF"){ const d=[]; pa.forEach((p,q)=>{ d.push(`${"abcd"[q]}) ${/\\True(?![A-Za-z])/.test(p)?"Đúng":"Sai"}`); dong.push(`${"abcd"[q]}) ${boDau(p)}`); }); if(coDung) da=d.join("; "); }
+    if((da||lg) && !daGhiPhan){ dapAn.push(`**${phan}**`); daGhiPhan=true; }
+    if(da||lg) dapAn.push(`**Câu ${so}.** `+(da? "Đáp án: "+da : "")+(lg? (da?"\n":"")+lg : ""));
+    ra+="\n"+dong.join("\n")+"\n";
+  }
+  ra+=van.slice(cu);
+  return ra+(dapAn.length? "\n## ĐÁP ÁN VÀ LỜI GIẢI\n"+dapAn.join("\n")+"\n" : "");
+}
+// file .tex đầy đủ: chỉ lấy phần nội dung giữa \begin{document} … \end{document} (bỏ khai báo \documentclass, \usepackage, \newcommand…)
+function layThanTex(v){
+  const a=v.indexOf("\\begin{document}");
+  if(a>=0){ v=v.slice(a+16); const b=v.indexOf("\\end{document}"); if(b>=0) v=v.slice(0,b); }
+  else if(/\\documentclass|\\usepackage/.test(v)) v=v.split("\n").filter(d=>!/^\s*\\(documentclass|usepackage|usetikzlibrary|geometry|newcommand|renewcommand|newenvironment|newcounter|setlength|pagestyle)/.test(d)).join("\n");
+  return v;
+}
+function laMaTex(v){ return /\\begin\{document\}|\\documentclass|\\begin\{ex\}/.test(v); }
+function tienXuLyVan(van){ const v=String(van).replace(/\r/g,""), tex=laMaTex(v); return latexVanBan(doiCauTrucEx(tex? layThanTex(v) : v), tex); }
+function timTikzTrongVan(v){ return v.match(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g)||[]; }
+
+async function taoTuVanBan(van, cheDo, chuan, veAnh){ const v=tienXuLyVan(van); const hinh=await chuanBiHinh(timTikzTrongVan(v), veAnh); return docxTuVanBan(v, cheDo, chuan, hinh); }
+const API = {tikzSangSvg, taoTuVanBan, tienXuLyVan, chuanBiHinh, docCongThuc, mml, omml, latex, latexChoMathType, thu, timCongThuc, docZip, ghiZip, suaTaiLieu, doiFileWord, docxTuVanBan};
+if(typeof module!=="undefined") module.exports=API;
+</script>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let fileGoc=null, tenGoc="", cheDoNguon="file";
+const QUY_DINH = `QUY ĐỊNH CÔNG THỨC (bắt buộc):
+- MỌI kí hiệu, biểu thức toán (kể cả một chữ x, một số mũ) đều viết bằng LaTeX, đặt giữa MỘT cặp dấu $...$ (không dùng $$...$$).
+- Dùng lệnh chuẩn: \\frac{a}{b}, \\sqrt{x}, \\sqrt[3]{x}, x^{2}, a_{1}, \\le, \\ge, \\ne, \\pm, \\Rightarrow, \\Leftrightarrow, \\in, \\notin, \\mathbb{R}, \\cdot, 90^\\circ.
+- Biệt thức viết \\Delta; tam giác viết \\triangle ABC; góc \\widehat{ABC}; vectơ \\overrightarrow{AB}; song song \\parallel; vuông góc \\perp.
+- Tập hợp viết \\{2; 3\\}; tập rỗng \\emptyset; hệ phương trình dùng \\begin{cases} ... \\\\ ... \\end{cases}.
+- Đơn vị đo viết bằng \\text, ví dụ $3\\text{ cm}$, $500\\text{ m}$.
+- KHÔNG dùng kí tự có sẵn như x², √, ≤, ½, △ ; KHÔNG dùng ảnh công thức; KHÔNG dùng dấu $ cho việc khác.
+- Hình vẽ: theo QUY ĐỊNH VẼ HÌNH bên dưới.
+- Tiêu đề dùng #, ## ; bảng dùng dấu | ; chữ đậm dùng ** **.
+- Đặt TOÀN BỘ phiếu trong MỘT khối mã markdown để sao chép nguyên văn.
+
+QUY ĐỊNH VẼ HÌNH (bắt buộc, dán vào cuối câu lệnh):
+- Mỗi hình viết bằng TikZ thuần trong \\begin{tikzpicture}[line join=round, line cap=round, >=stealth] ... \\end{tikzpicture}. KHÔNG bọc trong tcolorbox, KHÔNG dùng tkz-euclide, tkz-tab, pgfplots.
+- Chỉ dùng: \\draw, \\fill, \\filldraw, \\node, \\coordinate, \\foreach, \\pic, và các phép: -- , rectangle, circle, ellipse, arc, grid, plot, ($(A)!0.5!(B)$).
+- Bài toán THỰC TẾ (tháp, cây, cột điện, nhà, thang, tàu, diều, con dốc, bóng nắng…): vẽ minh hoạ vật thật bằng hình đơn giản tô màu nhạt (thân tháp hình thang có sọc, tán cây là các hình tròn xanh, tàu là hình thang xám, mặt nước có đường gợn sóng dùng plot với sin, mặt đất tô xanh nhạt, mặt trời là hình tròn cam). Phần toán học (tia nhìn, cạnh tam giác) vẽ nét đậm hoặc màu đỏ để nổi trên nền.
+- Góc đặt ĐÚNG chỗ đề nói: góc hạ (góc nhìn xuống) nằm tại mắt người quan sát, giữa đường nằm ngang (nét đứt) và tia nhìn; góc nâng (góc nhìn lên) nằm tại người quan sát hoặc đầu bóng, giữa mặt đất và tia nhìn.
+- Góc vẽ bằng \\pic[draw, "$30^\\circ$", angle radius=1cm, angle eccentricity=1.4] {angle = A--B--C} (đi ngược chiều kim đồng hồ từ BA sang BC); góc vuông vẽ bằng \\pic[draw, angle radius=0.3cm] {right angle = A--B--C}.
+- Kích thước (chiều cao h, khoảng cách 120 m…) ghi bằng mũi tên hai đầu <-> đặt BÊN NGOÀI hình, nối bằng nét đứt mảnh.
+- Hình đúng tỉ lệ số liệu (góc 30° vẽ đúng 30°, đoạn dài gấp đôi thì vẽ dài gấp đôi); rộng khoảng 6–10 cm.
+- Nhãn (tên điểm, số đo, chữ) không đè lên nét: đặt bằng above, below, left, right hoặc tách ra chỗ trống; chữ tiếng Việt viết thẳng, công thức trong $...$.`;
+const VI_DU = `# PHIẾU HỌC TẬP SỐ 1
+## ĐƯỜNG TRUNG BÌNH CỦA TAM GIÁC
+Nhóm: ................  Lớp: ........
+**Câu 1.** Cho $\\triangle ABC$, gọi $D$ là trung điểm của cạnh $AB$, $E$ là trung điểm của cạnh $AC$. Đoạn thẳng $DE$ được gọi là gì của $\\triangle ABC$?
+**Câu 2.** Cho $\\triangle ABC$ có $DE$ là đường trung bình ($D \\in AB, E \\in AC$). Viết công thức nêu mối quan hệ giữa $DE$ và $BC$.
+**Câu 3.** Cho $\\triangle DEF$ có $HK = 3\\text{ cm}$ là đường trung bình. Tính $DE$.
+**Câu 4.** Giải phương trình $\\frac{x+1}{2} = \\frac{2x-1}{3}$ và tính $\\sqrt{x^{2}+9}$.
+## ĐÁP ÁN
+- Câu 2: $DE \\parallel BC$ và $DE = \\frac{1}{2}BC$.
+- Câu 3: $DE = 2 \\cdot HK = 6\\text{ cm}$.
+- Câu 4: $x = 5$; $\\sqrt{5^{2}+9} = \\sqrt{34}$.
+| Kí hiệu | Viết bằng |
+|---|---|
+| Góc | $\\widehat{ABC} = 90^\\circ$ |
+| Vectơ | $\\overrightarrow{AB}$ |`;
+
+function thongBao(s, tot){ const t=$("thong"); t.textContent=s; t.className="thong hien "+(tot?"tot":"xau"); }
+function veXemTruoc(kq){
+  $("soOk").textContent=kq.tk.ok; $("soLoi").textContent=kq.tk.loi.length;
+  let html="";
+  for(const d of kq.xem){ if(d.raw){ html+=d.html; continue; } const lop = d.tieuDe===1? "h1" : d.tieuDe? "h2" : ""; html+=`<p class="${lop}">${d.html}</p>`; }
+  $("giay").innerHTML = html || '<div class="trong">File không có chữ nào để xem.</div>';
+  const ds=$("dsloi"); ds.innerHTML="";
+  kq.tk.loi.forEach((l,i)=>{ const d=document.createElement("div"); d.innerHTML=`⚠ <code>$${esc(l.src)}$</code> — ${esc(l.loi)}`; d.onclick=()=>{ const e=$("loi"+(i+1)); if(e){ e.scrollIntoView({behavior:"smooth",block:"center"}); e.classList.remove("nhay"); void e.offsetWidth; e.classList.add("nhay"); } }; ds.appendChild(d); });
+  const coLaTeX = /\\[A-Za-z]/.test($("giay").textContent + JSON.stringify(kq.tk.loi)) || kq.tk.ok>0;
+  const tong = kq.tk.ok+kq.tk.loi.length+(kq.tk.hinh||0);
+  $("soKieu").textContent = tong===0? "—" : kq.tk.hinh? kq.tk.hinh+" hình" : "LaTeX";
+  $("soKieu").nextElementSibling.textContent = kq.tk.hinh? "hình vẽ thành ảnh" : "kiểu mã";
+  $("nutWord").disabled = $("nutMT").disabled = (tong===0) && !(dsTep.filter(t=>t.loai!=="khong").length>1);
+}
+async function xemTruoc(){
+  try{
+    let kq;
+    if(cheDoNguon==="file"){ if(!fileGoc) return; kq=await doiFileWord(fileGoc.slice(0),"word",$("chuan13").checked,null); }
+    else { const v=$("vanban").value; if(!v.trim()){ veXemTruoc({tk:{ok:0,loi:[]},xem:[]}); return; } kq=await taoTuVanBan(v,"word",$("chuan13").checked,null); try{ localStorage.setItem("doiCT_van",v); }catch(e){} }
+    veXemTruoc(kq);
+    const soH = kq.tk.hinh? ` và ${kq.tk.hinh} hình` : "";
+    if(kq.tk.ok+kq.tk.loi.length+(kq.tk.hinh||0)===0) thongBao("Không thấy công thức nào dạng $...$ trong "+(cheDoNguon==="file"?"file":"văn bản")+". Nếu soạn bằng AI, thầy cô thêm phần «Quy định công thức» vào câu lệnh (nút 📋 bên trái).", false);
+    else if(kq.tk.loi.length) thongBao(`Đổi được ${kq.tk.ok} công thức${soH}. Còn ${kq.tk.loi.length} chỗ cần sửa (tô đỏ / vàng) — file tải về giữ nguyên các chỗ này để thầy cô sửa tay.`, false);
+    else thongBao(`Tuyệt! Đổi được cả ${kq.tk.ok} công thức${soH}. Bấm nút tải file bên trái.`, true);
+  }catch(e){ console.error(e); thongBao(e.message||String(e), false); }
+}
+async function veAnhPng(svg, rongCm, caoCm){
+  const k=4, w=Math.max(1,Math.ceil(rongCm*TK_S*k)), h=Math.max(1,Math.ceil(caoCm*TK_S*k));
+  const img=new Image(); img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  await img.decode();
+  const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d");
+  g.fillStyle="#fff"; g.fillRect(0,0,w,h); g.drawImage(img,0,0,w,h);
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+  return new Uint8Array(await blob.arrayBuffer());
+}
+function taiVe(blob, ten){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=ten; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000); }
+function phaoGiay(){ const mau=["#1e9e5a","#e8650a","#2f8ccc","#f6c453","#d62828"]; for(let i=0;i<40;i++){ const p=document.createElement("div"); p.className="phao"; p.style.left=Math.random()*100+"vw"; p.style.background=mau[i%5]; p.style.animationDelay=Math.random()*.5+"s"; document.body.appendChild(p); setTimeout(()=>p.remove(),2300);} }
+function ting(){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(); [880,1320].forEach((f,i)=>{ const o=c.createOscillator(), g=c.createGain(); o.frequency.value=f; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(.12,c.currentTime+i*.12); g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.12+.35); o.start(c.currentTime+i*.12); o.stop(c.currentTime+i*.12+.4); }); }catch(e){} }
+function tenRa(duoi){ const goc=(tenGoc||"tai-lieu").replace(/\.docx$/i,""); return `${goc} (${duoi}).docx`; }
+async function tai(cheDo){
+  $("vungKhac").hidden=false;
+  if(dsTep.filter(t=>t.loai!=="khong").length>1) return taiTatCa(cheDo);
+  try{
+    const kq = cheDoNguon==="file"? await doiFileWord(fileGoc.slice(0),cheDo,$("chuan13").checked,veAnhPng) : await taoTuVanBan($("vanban").value,cheDo,$("chuan13").checked,veAnhPng);
+    taiVe(kq.blob, tenRa(cheDo==="mathtype"?"MathType":"cong thuc"));
+    phaoGiay(); ting();
+    thongBao(cheDo==="mathtype"? "Đã tải file cho MathType. File đang là MÃ LaTeX — mở file → (Bật chỉnh sửa) → Ctrl + A → thẻ MathType → Toggle TeX là thành công thức." : "Đã tải file có công thức Toán. Mở bằng Word là thấy công thức, bấm vào sửa được. Đổi tiếp file khác: bấm 🔄 Đổi file khác.", true);
+  }catch(e){ console.error(e); thongBao(e.message||String(e), false); }
+}
+let dsTep=[], tepDang=0;
+async function docTep(f){
+  if(/\.(txt|md|markdown|tex)$/i.test(f.name) || (f.type||"").startsWith("text/")) return {ten:f.name, loai:"chu", van:await f.text()};
+  if(/\.docx$/i.test(f.name)) return {ten:f.name, loai:"docx", buf:await f.arrayBuffer()};
+  return {ten:f.name, loai:"khong", ly:/\.doc$/i.test(f.name)? "file .doc đời cũ — mở bằng Word, «Lưu thành» .docx" : "không phải .docx/.txt/.md/.tex"};
+}
+async function doiMot(t, cheDo, ve=veAnhPng){
+  return t.loai==="docx"? await doiFileWord(t.buf.slice(0),cheDo,$("chuan13").checked,ve) : await taoTuVanBan(t.van,cheDo,$("chuan13").checked,ve);
+}
+function veDanhSach(){
+  const ds=$("dsfile");
+  if(dsTep.length<2){ ds.hidden=true; ds.innerHTML=""; return; }
+  ds.hidden=false;
+  ds.innerHTML=`<div class="dau">📚 ${dsTep.length} file — bấm vào tên để xem trước</div>`+dsTep.map((t,i)=>`<div class="dong${i===tepDang?" dang":""}" data-i="${i}"><span class="ten">${i+1}. ${esc(t.ten)}</span><span class="tt ${t.loai==="khong"?"xau":(t.tk? (t.tk.loi.length?"xau":"tot"):"")}">${t.loai==="khong"? "⛔ "+esc(t.ly) : t.tk? (t.tk.ok+" công thức"+(t.tk.hinh? " · "+t.tk.hinh+" hình":"")+(t.tk.loi.length? " · "+t.tk.loi.length+" lỗi":" ✓")) : "…"}</span></div>`).join("");
+  ds.querySelectorAll(".dong").forEach(d=>d.onclick=()=>chonTep(+d.dataset.i));
+}
+function chonTep(i){
+  tepDang=i; const t=dsTep[i]; if(!t || t.loai==="khong"){ veDanhSach(); return; }
+  if(t.loai==="chu"){ $("vanban").value=t.van; tenGoc=t.ten.replace(/\.[^.]+$/,""); fileGoc=null; chuyenTab("dan"); tenGoc=t.ten.replace(/\.[^.]+$/,""); }
+  else { fileGoc=t.buf; chuyenTab("file"); tenGoc=t.ten; }
+  $("tenfile").textContent="📎 "+t.ten+(dsTep.length>1? `  (và ${dsTep.length-1} file khác)`:"");
+  veDanhSach(); xemTruoc();
+}
+async function nhanFile(ds){
+  const mang=[...(ds||[])]; if(!mang.length) return;
+  dsTep=[]; for(const f of mang) dsTep.push(await docTep(f));
+  const dung=dsTep.filter(t=>t.loai!=="khong");
+  $("vungKhac").hidden=false;
+  if(!dung.length){ veDanhSach(); thongBao(dsTep.length===1? "App nhận file Word .docx hoặc file chữ .txt, .md, .tex ạ. "+dsTep[0].ly+"." : "Không có file nào đổi được (chỉ nhận .docx, .txt, .md, .tex).", false); return; }
+  // đếm công thức từng file
+  for(const t of dung){ try{ t.tk=(await doiMot(t,"word",null)).tk; }catch(e){ t.loai="khong"; t.ly="file hỏng hoặc đang khoá"; } }
+  chonTep(dsTep.indexOf(dsTep.find(t=>t.loai!=="khong")));
+  doiNhan();
+}
+function doiNhan(){
+  const nhieu=dsTep.filter(t=>t.loai!=="khong").length>1;
+  $("nutWord").textContent = nhieu? "⬇ Tải TẤT CẢ file công thức Toán (Word)" : "⬇ Tải file công thức Toán (Word)";
+  $("nutMT").textContent = nhieu? "⬇ Tải TẤT CẢ file cho MathType" : "⬇ Tải file cho MathType (rồi bấm Toggle TeX)";
+  if(nhieu){ $("nutWord").disabled=$("nutMT").disabled=false; }
+}
+async function taiTatCa(cheDo){
+  const dung=dsTep.filter(t=>t.loai!=="khong"); let n=0;
+  for(const t of dung){
+    try{ const kq=await doiMot(t,cheDo); const goc=t.ten.replace(/\.(docx|txt|md|markdown|tex)$/i,"");
+      taiVe(kq.blob, `${goc} (${cheDo==="mathtype"?"MathType":"cong thuc"}).docx`); n++;
+      await new Promise(r=>setTimeout(r,500)); }catch(e){ console.error(e); }
+  }
+  phaoGiay(); ting();
+  thongBao(`Đã tải ${n}/${dung.length} file. Trình duyệt hỏi «Cho phép tải nhiều tệp» thì bấm Cho phép.`+(cheDo==="mathtype"? " Kéo CẢ các file MathType vừa tải, thả một lượt vào công cụ «Doi-sang-MathType» — máy đổi hết." : ""), true);
+}
+function doiFileKhac(){
+  dsTep=[]; tepDang=0; fileGoc=null; tenGoc=""; $("tenfile").textContent=""; $("chonfile").value="";
+  veDanhSach(); doiNhan(); $("vungKhac").hidden=true; $("thong").className="thong";
+  $("vanban").value=""; chuyenTab("file");
+  veXemTruoc({tk:{ok:0,loi:[]},xem:[]});
+  $("giay").innerHTML='<div class="trong"><div>Chọn file để xem công thức ở đây.</div></div>';
+  $("chonfile").click();
+}
+function chuyenTab(t){ cheDoNguon=t; $("tabFile").classList.toggle("chon",t==="file"); $("tabDan").classList.toggle("chon",t==="dan"); $("vungDan").hidden = t!=="dan"; if(t==="dan") tenGoc=""; else if(fileGoc) tenGoc=$("tenfile").textContent.replace(/^📎 /,"").replace(/  \(và \d+ file khác\)$/,""); }
+$("tha").onclick=()=>$("chonfile").click();
+$("tha").onkeydown=e=>{ if(e.key==="Enter"||e.key===" ") $("chonfile").click(); };
+$("chonfile").onchange=e=>nhanFile(e.target.files);
+["dragenter","dragover"].forEach(k=>$("tha").addEventListener(k,e=>{e.preventDefault(); $("tha").classList.add("keo");}));
+["dragleave","drop"].forEach(k=>$("tha").addEventListener(k,e=>{e.preventDefault(); $("tha").classList.remove("keo");}));
+$("tha").addEventListener("drop",e=>nhanFile(e.dataTransfer.files));
+$("nutKhac").onclick=doiFileKhac;
+$("tabFile").onclick=()=>{ chuyenTab("file"); xemTruoc(); };
+$("tabDan").onclick=()=>{ chuyenTab("dan"); xemTruoc(); };
+let hen; $("vanban").addEventListener("input",()=>{ clearTimeout(hen); hen=setTimeout(xemTruoc,350); });
+$("nutViDu").onclick=()=>{ $("vanban").value=VI_DU; xemTruoc(); };
+$("nutXoa").onclick=()=>{ $("vanban").value=""; xemTruoc(); };
+$("nutWord").onclick=()=>tai("word");
+$("nutMT").onclick=()=>tai("mathtype");
+$("nutQD").onclick=async()=>{ try{ await navigator.clipboard.writeText(QUY_DINH); thongBao("Đã chép quy định công thức — dán vào cuối câu lệnh AI.", true); }catch(e){ $("vanban").value=QUY_DINH; chuyenTab("dan"); thongBao("Máy chưa cho chép tự động — em đã đưa quy định vào ô Dán văn bản, thầy cô bôi đen và chép ạ.", false); } };
+try{ const v=localStorage.getItem("doiCT_van"); if(v) $("vanban").value=v; if(localStorage.getItem("doiCT_13")==="0") $("chuan13").checked=false; }catch(e){}
+$("chuan13").onchange=()=>{ try{ localStorage.setItem("doiCT_13",$("chuan13").checked?"1":"0"); }catch(e){} };
+// chế độ chụp: #vidu → mở sẵn ví dụ ở mục Dán văn bản
+if(location.hash.startsWith("#vidu")){ chuyenTab("dan"); $("vanban").value=VI_DU; xemTruoc(); }
+</script>
+</body>
+</html>
