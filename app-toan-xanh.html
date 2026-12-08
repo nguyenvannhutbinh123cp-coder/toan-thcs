@@ -292,7 +292,7 @@ body{zoom:1.12}
   </defs>
 </svg>
 
-<div class="ban-nhap">✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng · Số liệu môi trường trong app là <b>số giả định để học</b>, giáo viên thay bằng số đo thật của địa phương.</div>
+<div class="ban-nhap">Số liệu môi trường trong app là <b>số giả định để học</b>, giáo viên thay bằng số đo thật của địa phương.</div>
 <header>
   <div class="logo" onclick="di('trang-chu')">
     <svg width="50" height="50" viewBox="0 0 64 64" aria-hidden="true">
@@ -4963,8 +4963,7 @@ function sinhDe(cd) {
   });
   const n = chon.length, diem = n ? 10 / n : 0;
   $("#bao-de").textContent = canhBao.length ? "⚠ " + canhBao.join("; ") + " — giáo viên bổ sung câu vào ngân hàng." : "✔ Đã sinh đề " + n + " câu.";
-  $("#giay-de").innerHTML = `<p style="margin:0;font-size:13px;color:#92400e">✅ BẢN NHÁP — giáo viên duyệt trước khi dùng</p>
-    <h3>ĐỀ KIỂM TRA — Hàm số y = ax², phương trình bậc hai một ẩn (Toán 9)</h3>
+  $("#giay-de").innerHTML = `<h3>ĐỀ KIỂM TRA — Hàm số y = ax², phương trình bậc hai một ẩn (Toán 9)</h3>
     <p>Thời gian: 45 phút · Mỗi câu ${so(diem, 2)} điểm</p>
     <ol>${chon.map(q => `<li>${q.c} <i style="color:#555">(${q.m})</i></li>`).join("")}</ol>
     <h3>Hướng dẫn chấm (gợi ý)</h3><ol>${chon.map(q => `<li>${q.d}</li>`).join("")}</ol>

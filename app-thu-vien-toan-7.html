@@ -160,7 +160,6 @@ table.list td,table.list th{border-bottom:1px solid var(--line);padding:6px 4px;
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast"></div>
 <div class="wrap">
-<div class="draft">✅ BẢN NHÁP — thầy duyệt trước khi dùng · Thư viện bài tập Toán 7 (KNTT) · Thầy Bình</div>
 
 <!-- ============ ĐĂNG NHẬP ============ -->
 <section class="screen" id="s-login">
@@ -1000,7 +999,7 @@ async function exportWord(src, mode, title, withKey){
     }
     if(!isCv) h += P(`<i>Thang điểm của đề luyện tập này quy về 10 theo tổng điểm các câu.</i>`, "margin-top:4pt");
   }
-  h += P("<i>✅ BẢN NHÁP — thầy duyệt trước khi dùng. Soạn bằng Thư viện bài tập Toán THCS (KNTT).</i>", "margin-top:10pt;font-size:9pt;color:#666");
+  h += P("<i>Soạn bằng Thư viện bài tập Toán THCS (KNTT).</i>", "margin-top:10pt;font-size:9pt;color:#666");
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" ${OM_NS} xmlns="http://www.w3.org/TR/REC-html40">
 <head><meta charset="utf-8"><title>${esc(title)}</title>
 <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
@@ -1025,7 +1024,7 @@ function exportTex(src, mode, title){
   const L = [];
   const kt = src.type==="k" ? D.meta.kiemtra.find(x=>x.ma===src.kt) : null;
   let nf = 0; const hinh = f => f ? (++nf, `\n%% [Hình ${nf}: hình vẽ có trong bản Word xuất cùng đề — chèn \\includegraphics{hinh${nf}} nếu cần]\n`) : "";
-  L.push("% !TEX program = xelatex", "% " + title + " — Toán " + KHOI + " · Soạn bằng Thư viện bài tập Toán THCS (KNTT) · BẢN NHÁP — thầy duyệt trước khi dùng",
+  L.push("% !TEX program = xelatex", "% " + title + " — Toán " + KHOI + " · Soạn bằng Thư viện bài tập Toán THCS (KNTT)",
     "\\documentclass[12pt,a4paper]{article}", "\\usepackage[utf8]{vietnam}", "\\usepackage{amsmath,amssymb}", "\\usepackage[top=2cm,bottom=2cm,left=2cm,right=1.5cm]{geometry}",
     "\\usepackage[dethi]{ex_test}", "\\begin{document}",
     "\\begin{center}\\textbf{TRƯỜNG THCS VĨNH THẠNH TRUNG}\\\\ \\textbf{" + texPlain(kt ? kt.ten.toUpperCase() : title.toUpperCase()) + (src.de ? " — ĐỀ SỐ " + src.de : "") + " — Môn: TOÁN " + KHOI + "}\\end{center}", "");
