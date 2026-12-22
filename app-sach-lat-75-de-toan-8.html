@@ -67,6 +67,7 @@ body{display:flex;flex-direction:column}
 #bIn{display:none}
 #bar a.tai{border-radius:8px;background:#b45309;color:#fff;font-size:14px;padding:8px 11px;white-space:nowrap;text-decoration:none}
 @media (max-width:760px){#bar a.tai{font-size:12px;padding:6px 8px}}
+.st{position:absolute;bottom:8px;z-index:3;min-width:38px;padding:2px 9px;border-radius:13px;border:1.5px solid #8a1745;background:#fff;color:#8a1745;font:700 15px 'Segoe UI',Arial,sans-serif;text-align:center;pointer-events:none}.st.t{left:16px}.st.p{right:16px}
 </style>
 </head>
 <body>
@@ -216,6 +217,7 @@ function pageEl(i,side){
   else if(p.k==='da') d.innerHTML=`<img class="scan" src="${p.src}" data-to="${i}" alt="Đáp án đề số ${p.de+1}, trang ${p.j+1}">`+noi(p);
   else if(p.k==='mt') d.innerHTML=`<div class="pad mt" style="padding:30px 18px"><h2 style="font-size:18px">${p.j?'BẢN ĐẶC TẢ':'MA TRẬN'} ĐỀ KIỂM TRA CUỐI HỌC KÌ I</h2><div class="gach" style="margin-bottom:14px"></div><img src="${p.src}" data-to alt="${p.j?'Bản đặc tả':'Ma trận đề'}"><p style="text-align:center;font-size:12px;color:#777">Chạm vào bảng để phóng to</p></div><span class="so">${i}</span>`;
   else d.innerHTML=`<img class="scan" src="${p.src}" data-to="${i}" alt="Đề số ${p.de+1}, trang ${p.j+1}">`+noi(p);
+  if(i>0&&i<cuoi){const s=d.querySelector('.so'); if(s) s.remove(); d.insertAdjacentHTML('beforeend',`<span class="st ${i%2?'t':'p'}">${i}</span>`);}
   return d;
 }
 let at=0, one=false, busy=false;
