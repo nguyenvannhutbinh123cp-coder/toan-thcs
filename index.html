@@ -26,11 +26,14 @@ header svg.hoa-van{position:absolute;inset:0;width:100%;height:100%;opacity:.13;
 h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.5px}
 h1 span{color:#fde68a}
 .loi-mo{max-width:640px;font-size:clamp(16px,2vw,18px);opacity:.93;margin:0}
-.tac-gia{display:inline-flex;align-items:center;gap:14px;margin-top:20px;background:rgba(255,255,255,.95);color:var(--chu);border-radius:16px;padding:10px 18px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.15);max-width:100%}
-.tac-gia .chan-dung{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:800;font-size:19px;letter-spacing:.5px}
+.tac-gia{display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px;background:rgba(255,255,255,.95);color:var(--chu);border-radius:16px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.15);max-width:100%}
+.huy-chuong{display:flex;gap:6px}
+.huy-chuong figure{margin:0;width:104px;text-align:center}
+.huy-chuong svg{display:block;width:58px;height:58px;margin:0 auto 5px}
+.huy-chuong figcaption{font-size:11.5px;line-height:1.25;font-weight:700;color:#8c1d18}
 .tac-gia small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--cam);font-weight:700}
 .tac-gia b{display:block;font-size:19px;line-height:1.25}
-.tac-gia span:not(.chan-dung){display:block;font-size:14px;color:var(--phu)}
+.tac-gia span{display:block;font-size:14px;color:var(--phu)}
 .so-lieu{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .so-lieu div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 16px;min-width:120px}
 .so-lieu b{display:block;font-size:26px;line-height:1.1}
@@ -128,7 +131,11 @@ footer{padding:26px 0 40px;color:var(--phu);font-size:14px;text-align:center}
     <h1>Cổng app <span>Toán THCS</span></h1>
     <p class="loi-mo">Ứng dụng học Toán, công cụ cho giáo viên và phiếu học tập tương tác lớp 6–9. Bấm là mở, chạy trên máy tính, tivi và điện thoại, không cần cài đặt, không cần đăng nhập.</p>
     <div class="tac-gia">
-      <span class="chan-dung">NB</span>
+      <div class="huy-chuong">
+        <figure><svg viewBox='0 0 64 64' role='img' aria-label='Nhà giáo Ưu tú'><circle cx='32' cy='32' r='30' fill='#f6c453'/><circle cx='32' cy='32' r='26' fill='#b91c1c'/><polygon fill='#fde68a' points='32.0,11.0 34.5,17.6 41.5,17.9 36.0,22.3 37.9,29.1 32.0,25.2 26.1,29.1 28.0,22.3 22.5,17.9 29.5,17.6'/><path d='M13 34q10-4 19 3 9-7 19-3v13q-10-3-19 3-9-6-19-3z' fill='#fff'/><path d='M32 37v13' stroke='#b91c1c' stroke-width='1.6'/><path d='M17 39q6-1 11 2M17 43q6-1 11 2M36 41q5-3 11-2M36 45q5-3 11-2' stroke='#d6a33a' stroke-width='1.4' fill='none'/></svg><figcaption>Nhà giáo<br>Ưu tú</figcaption></figure>
+        <figure><svg viewBox='0 0 64 64' role='img' aria-label='Huân chương Lao động hạng Ba'><path d='M17 1h30v17L32 27 17 18z' fill='#c81e1e'/><path d='M24 1h4v23.6l-4-2.4zM36 1h4v21.2l-4 2.4z' fill='#f6c453'/><polygon fill='#e0a526' points='32.0,20.0 37.4,34.5 52.9,35.2 40.8,44.9 44.9,59.8 32.0,51.2 19.1,59.8 23.2,44.9 11.1,35.2 26.6,34.5'/><circle cx='32' cy='42' r='13.5' fill='#f6c453'/><circle cx='32' cy='42' r='11' fill='#b91c1c'/><polygon fill='#fde68a' points='32.0,33.5 33.6,37.8 38.2,38.0 34.6,40.8 35.8,45.3 32.0,42.7 28.2,45.3 29.4,40.8 25.8,38.0 30.4,37.8'/><text x='32' y='51' font-size='7' font-weight='700' text-anchor='middle' fill='#fde68a' font-family='Arial'>III</text></svg><figcaption>Huân chương<br>Lao động hạng Ba</figcaption></figure>
+        <figure><svg viewBox='0 0 64 64' role='img' aria-label='Chiến sĩ thi đua cấp tỉnh'><circle cx='32' cy='32' r='30' fill='#fff7e0' stroke='#e0a526' stroke-width='2.5'/><ellipse cx='28.2' cy='53.7' rx='4.6' ry='2' fill='#15803d' transform='rotate(165 28.2 53.7)'/><ellipse cx='19.7' cy='50.2' rx='4.6' ry='2' fill='#15803d' transform='rotate(189 19.7 50.2)'/><ellipse cx='13.3' cy='43.7' rx='4.6' ry='2' fill='#15803d' transform='rotate(213 13.3 43.7)'/><ellipse cx='10.2' cy='35.1' rx='4.6' ry='2' fill='#15803d' transform='rotate(237 10.2 35.1)'/><ellipse cx='10.9' cy='25.9' rx='4.6' ry='2' fill='#15803d' transform='rotate(261 10.9 25.9)'/><ellipse cx='15.1' cy='17.9' rx='4.6' ry='2' fill='#15803d' transform='rotate(285 15.1 17.9)'/><ellipse cx='35.8' cy='53.7' rx='4.6' ry='2' fill='#15803d' transform='rotate(195 35.8 53.7)'/><ellipse cx='44.3' cy='50.2' rx='4.6' ry='2' fill='#15803d' transform='rotate(171 44.3 50.2)'/><ellipse cx='50.7' cy='43.7' rx='4.6' ry='2' fill='#15803d' transform='rotate(147 50.7 43.7)'/><ellipse cx='53.8' cy='35.1' rx='4.6' ry='2' fill='#15803d' transform='rotate(123 53.8 35.1)'/><ellipse cx='53.1' cy='25.9' rx='4.6' ry='2' fill='#15803d' transform='rotate(99 53.1 25.9)'/><ellipse cx='48.9' cy='17.9' rx='4.6' ry='2' fill='#15803d' transform='rotate(75 48.9 17.9)'/><polygon fill='#dc2626' points='32.0,13.0 36.2,24.2 48.2,24.7 38.8,32.2 42.0,43.8 32.0,37.1 22.0,43.8 25.2,32.2 15.8,24.7 27.8,24.2'/><polygon fill='#fde047' points='32.0,22.0 34.0,27.3 39.6,27.5 35.2,31.0 36.7,36.5 32.0,33.4 27.3,36.5 28.8,31.0 24.4,27.5 30.0,27.3'/><rect x='21' y='48' width='22' height='7' rx='2' fill='#c81e1e'/></svg><figcaption>Chiến sĩ thi đua<br>cấp tỉnh</figcaption></figure>
+      </div>
       <div><small>Tác giả</small><b>Thầy Nguyễn Văn Nhựt Bình</b><span>Tổ trưởng Tổ Toán · Trường THCS Vĩnh Thạnh Trung · xã Vĩnh Thạnh Trung, tỉnh An Giang</span></div>
     </div>
     <div class="so-lieu" id="soLieu"></div>
