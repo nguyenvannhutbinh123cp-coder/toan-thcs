@@ -65,6 +65,8 @@ body{display:flex;flex-direction:column}
   #in img{width:210mm;height:296mm;object-fit:contain;display:block;break-after:page}
 }
 #bIn{display:none}
+#bar a.tai{border-radius:8px;background:#b45309;color:#fff;font-size:14px;padding:8px 11px;white-space:nowrap;text-decoration:none}
+@media (max-width:760px){#bar a.tai{font-size:12px;padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -86,6 +88,8 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==
   <span id="num"></span>
   <button id="bSau">Sau ▶</button>
   <select id="chon" aria-label="Chọn đề"></select>
+  <a class="tai" href="bo-30-de-toan-9-hki.pdf" download>⬇ Tải đề</a>
+  <a class="tai" href="dap-an-30-de-toan-9-hki.pdf" download>⬇ Tải đáp án</a>
   <button id="bIn">🖨 In đề đang xem</button>
   <button id="bFull">⛶ Toàn màn hình</button>
 </div>
