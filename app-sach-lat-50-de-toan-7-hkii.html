@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>50 đề kiểm tra cuối học kì II – Toán 7 – Nguyễn Văn Nhựt Bình</title>
+<title>10 đề kiểm tra cuối học kì II – Toán 7 – Nguyễn Văn Nhựt Bình</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#56748f,#22344a);font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#1d1d1f}
@@ -30,7 +30,7 @@ html,body{height:100%;overflow:hidden;background:radial-gradient(circle at 50% 3
 .pad{position:absolute;inset:0;padding:46px 46px 30px}
 .pad h2{font-family:Cambria,"Times New Roman",serif;color:#8a1745;text-align:center;font-size:25px;letter-spacing:1px}
 .gach{width:120px;height:4px;margin:10px auto 22px;border-radius:2px;background:linear-gradient(90deg,#e8a400,#ff9dbd,#e8a400)}
-.ml{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(13,1fr);gap:6px 18px;height:640px}
+.ml{display:grid;grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:repeat(10,1fr);gap:6px 18px;height:640px}
 .ml button{display:flex;align-items:center;gap:10px;border:0;background:none;border-bottom:1px dotted #e8c9a0;cursor:pointer;font-family:inherit;font-size:15px;color:#3d2430;text-align:left}
 .ml button:hover{background:#fff0f4}
 .ml b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#8a1745;color:#fff2b8;font-size:13px;flex:none}
@@ -76,7 +76,7 @@ function napAnh(img){
   const m=(img.getAttribute('src')||'').match(/^tai:(\w+):(\d)$/); if(!m) return;
   img.removeAttribute('src');
   const g=m[1]==='mt'?'mt':m[1][0]+String(Math.floor((+m[1].slice(1)-1)/5)).padStart(2,'0');
-  (KHO[g]??=fetch('sach50t7-'+g+'.json').then(r=>{if(!r.ok)throw 0;return r.json();}).catch(e=>{delete KHO[g];throw e;}))
+  (KHO[g]??=fetch('sach10t7hkii-'+g+'.json').then(r=>{if(!r.ok)throw 0;return r.json();}).catch(e=>{delete KHO[g];throw e;}))
    .then(ds=>{img.src=ds[m[1]][+m[2]];},()=>{img.alt='Chưa tải được trang này. Em kiểm tra mạng rồi lật lại.';});
 }
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return; if(n.tagName==='IMG')napAnh(n); n.querySelectorAll('img').forEach(napAnh);}))).observe(document.documentElement,{childList:true,subtree:true});
@@ -89,8 +89,8 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==
   <span id="num"></span>
   <button id="bSau">Sau ▶</button>
   <select id="chon" aria-label="Chọn đề"></select>
-  <a class="tai" href="bo-50-de-toan-7-hkii.pdf" download>⬇ Tải đề</a>
-  <a class="tai" href="dap-an-50-de-toan-7-hkii.pdf" download>⬇ Tải đáp án</a>
+  <a class="tai" href="bo-10-de-toan-7-cuoi-hkii.pdf" download>⬇ Tải đề</a>
+  <a class="tai" href="dap-an-10-de-toan-7-cuoi-hkii.pdf" download>⬇ Tải đáp án</a>
   <button id="bIn">🖨 In đề đang xem</button>
   <button id="bFull">⛶ Toàn màn hình</button>
 </div>
@@ -99,7 +99,7 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==
 <div id="modal"><button>✕ Đóng</button><div></div></div>
 <div id="in"></div>
 <script>
-const DE=[["tai:d01:0", "tai:d01:1", "tai:d01:2"], ["tai:d02:0", "tai:d02:1", "tai:d02:2"], ["tai:d03:0", "tai:d03:1", "tai:d03:2"], ["tai:d04:0", "tai:d04:1", "tai:d04:2"], ["tai:d05:0", "tai:d05:1", "tai:d05:2"], ["tai:d06:0", "tai:d06:1", "tai:d06:2"], ["tai:d07:0", "tai:d07:1", "tai:d07:2"], ["tai:d08:0", "tai:d08:1", "tai:d08:2"], ["tai:d09:0", "tai:d09:1", "tai:d09:2"], ["tai:d10:0", "tai:d10:1", "tai:d10:2"], ["tai:d11:0", "tai:d11:1", "tai:d11:2"], ["tai:d12:0", "tai:d12:1", "tai:d12:2"], ["tai:d13:0", "tai:d13:1", "tai:d13:2"], ["tai:d14:0", "tai:d14:1", "tai:d14:2"], ["tai:d15:0", "tai:d15:1", "tai:d15:2"], ["tai:d16:0", "tai:d16:1", "tai:d16:2"], ["tai:d17:0", "tai:d17:1", "tai:d17:2"], ["tai:d18:0", "tai:d18:1", "tai:d18:2"], ["tai:d19:0", "tai:d19:1", "tai:d19:2"], ["tai:d20:0", "tai:d20:1", "tai:d20:2"], ["tai:d21:0", "tai:d21:1", "tai:d21:2"], ["tai:d22:0", "tai:d22:1", "tai:d22:2"], ["tai:d23:0", "tai:d23:1", "tai:d23:2"], ["tai:d24:0", "tai:d24:1", "tai:d24:2"], ["tai:d25:0", "tai:d25:1", "tai:d25:2"], ["tai:d26:0", "tai:d26:1", "tai:d26:2"], ["tai:d27:0", "tai:d27:1", "tai:d27:2"], ["tai:d28:0", "tai:d28:1", "tai:d28:2"], ["tai:d29:0", "tai:d29:1", "tai:d29:2"], ["tai:d30:0", "tai:d30:1", "tai:d30:2"], ["tai:d31:0", "tai:d31:1", "tai:d31:2"], ["tai:d32:0", "tai:d32:1", "tai:d32:2"], ["tai:d33:0", "tai:d33:1", "tai:d33:2"], ["tai:d34:0", "tai:d34:1", "tai:d34:2"], ["tai:d35:0", "tai:d35:1", "tai:d35:2"], ["tai:d36:0", "tai:d36:1", "tai:d36:2"], ["tai:d37:0", "tai:d37:1", "tai:d37:2"], ["tai:d38:0", "tai:d38:1", "tai:d38:2"], ["tai:d39:0", "tai:d39:1", "tai:d39:2"], ["tai:d40:0", "tai:d40:1", "tai:d40:2"], ["tai:d41:0", "tai:d41:1", "tai:d41:2"], ["tai:d42:0", "tai:d42:1", "tai:d42:2"], ["tai:d43:0", "tai:d43:1", "tai:d43:2"], ["tai:d44:0", "tai:d44:1", "tai:d44:2"], ["tai:d45:0", "tai:d45:1", "tai:d45:2"], ["tai:d46:0", "tai:d46:1", "tai:d46:2"], ["tai:d47:0", "tai:d47:1", "tai:d47:2"], ["tai:d48:0", "tai:d48:1", "tai:d48:2"], ["tai:d49:0", "tai:d49:1", "tai:d49:2"], ["tai:d50:0", "tai:d50:1", "tai:d50:2"]], DA=[["tai:a01:0", "tai:a01:1", "tai:a01:2"], ["tai:a02:0", "tai:a02:1", "tai:a02:2"], ["tai:a03:0", "tai:a03:1", "tai:a03:2"], ["tai:a04:0", "tai:a04:1", "tai:a04:2"], ["tai:a05:0", "tai:a05:1", "tai:a05:2"], ["tai:a06:0", "tai:a06:1", "tai:a06:2"], ["tai:a07:0", "tai:a07:1", "tai:a07:2"], ["tai:a08:0", "tai:a08:1", "tai:a08:2"], ["tai:a09:0", "tai:a09:1", "tai:a09:2"], ["tai:a10:0", "tai:a10:1", "tai:a10:2"], ["tai:a11:0", "tai:a11:1", "tai:a11:2"], ["tai:a12:0", "tai:a12:1", "tai:a12:2"], ["tai:a13:0", "tai:a13:1", "tai:a13:2"], ["tai:a14:0", "tai:a14:1", "tai:a14:2"], ["tai:a15:0", "tai:a15:1", "tai:a15:2"], ["tai:a16:0", "tai:a16:1", "tai:a16:2"], ["tai:a17:0", "tai:a17:1", "tai:a17:2"], ["tai:a18:0", "tai:a18:1", "tai:a18:2"], ["tai:a19:0", "tai:a19:1", "tai:a19:2"], ["tai:a20:0", "tai:a20:1", "tai:a20:2"], ["tai:a21:0", "tai:a21:1", "tai:a21:2"], ["tai:a22:0", "tai:a22:1", "tai:a22:2"], ["tai:a23:0", "tai:a23:1", "tai:a23:2"], ["tai:a24:0", "tai:a24:1", "tai:a24:2"], ["tai:a25:0", "tai:a25:1", "tai:a25:2"], ["tai:a26:0", "tai:a26:1", "tai:a26:2"], ["tai:a27:0", "tai:a27:1", "tai:a27:2"], ["tai:a28:0", "tai:a28:1", "tai:a28:2"], ["tai:a29:0", "tai:a29:1", "tai:a29:2"], ["tai:a30:0", "tai:a30:1", "tai:a30:2"], ["tai:a31:0", "tai:a31:1", "tai:a31:2"], ["tai:a32:0", "tai:a32:1", "tai:a32:2"], ["tai:a33:0", "tai:a33:1", "tai:a33:2"], ["tai:a34:0", "tai:a34:1", "tai:a34:2"], ["tai:a35:0", "tai:a35:1", "tai:a35:2"], ["tai:a36:0", "tai:a36:1", "tai:a36:2"], ["tai:a37:0", "tai:a37:1", "tai:a37:2"], ["tai:a38:0", "tai:a38:1", "tai:a38:2"], ["tai:a39:0", "tai:a39:1", "tai:a39:2"], ["tai:a40:0", "tai:a40:1", "tai:a40:2"], ["tai:a41:0", "tai:a41:1", "tai:a41:2"], ["tai:a42:0", "tai:a42:1", "tai:a42:2"], ["tai:a43:0", "tai:a43:1", "tai:a43:2"], ["tai:a44:0", "tai:a44:1", "tai:a44:2"], ["tai:a45:0", "tai:a45:1", "tai:a45:2"], ["tai:a46:0", "tai:a46:1", "tai:a46:2"], ["tai:a47:0", "tai:a47:1", "tai:a47:2"], ["tai:a48:0", "tai:a48:1", "tai:a48:2"], ["tai:a49:0", "tai:a49:1", "tai:a49:2"], ["tai:a50:0", "tai:a50:1", "tai:a50:2"]], MT=["tai:mt:0", "tai:mt:1", "tai:mt:2"];
+const DE=[["tai:d01:0", "tai:d01:1"], ["tai:d02:0", "tai:d02:1"], ["tai:d03:0", "tai:d03:1"], ["tai:d04:0", "tai:d04:1"], ["tai:d05:0", "tai:d05:1"], ["tai:d06:0", "tai:d06:1"], ["tai:d07:0", "tai:d07:1"], ["tai:d08:0", "tai:d08:1"], ["tai:d09:0", "tai:d09:1"], ["tai:d10:0", "tai:d10:1"]], DA=[["tai:a01:0", "tai:a01:1"], ["tai:a02:0", "tai:a02:1"], ["tai:a03:0", "tai:a03:1"], ["tai:a04:0", "tai:a04:1"], ["tai:a05:0", "tai:a05:1"], ["tai:a06:0", "tai:a06:1"], ["tai:a07:0", "tai:a07:1"], ["tai:a08:0", "tai:a08:1"], ["tai:a09:0", "tai:a09:1"], ["tai:a10:0", "tai:a10:1"]], MT=["tai:mt:0", "tai:mt:1", "tai:mt:2"];
 const $=s=>document.querySelector(s), book=$('#book');
 
 function hoaXuan(x,y,r,loai,g){
@@ -141,7 +141,7 @@ ${canhXuan('dao')}
 ${canhHoaRoi()}${buom(92,452,'#ff9f43',-18)}${buom(535,438,'#7b8cff',20)}
 <g fill="#dbe9ff" font-size="14" letter-spacing="1"><text x="310" y="66">TRƯỜNG THCS</text><text x="310" y="86">VĨNH THẠNH TRUNG</text><text x="310" y="110" font-weight="800">TỔ TOÁN</text></g>
 <text x="310" y="164" fill="#e7cffc" font-size="24" font-weight="700" letter-spacing="7">TUYỂN TẬP</text>
-<text x="310" y="244" fill="url(#vang)" stroke="#06102e" stroke-width="7" paint-order="stroke" font-size="82" font-weight="800" font-family="Cambria,serif">50 ĐỀ</text>
+<text x="310" y="244" fill="url(#vang)" stroke="#06102e" stroke-width="7" paint-order="stroke" font-size="82" font-weight="800" font-family="Cambria,serif">10 ĐỀ</text>
 <text x="310" y="292" fill="#ffffff" font-weight="700" font-size="30" font-family="Cambria,serif">KIỂM TRA CUỐI HỌC KÌ II</text>
 <rect x="190" y="312" width="240" height="56" rx="28" fill="url(#do)" stroke="#ffd24a" stroke-width="3"/><text x="310" y="352" fill="#fff" font-size="33" font-weight="800">TOÁN 7</text>
 <circle cx="310" cy="505" r="165" fill="url(#sang)"/>
@@ -176,15 +176,15 @@ ${canhXuan('dao')}<g transform="translate(620 0) scale(-1 1)">${canhXuan('mai')}
 }
 const loiTua=`<div class="khung"></div><div class="pad ten" style="padding-top:120px">
 <p style="font-size:20px;letter-spacing:6px">TUYỂN TẬP</p>
-<p style="font-size:34px;font-weight:700;margin-top:18px;line-height:1.35">50 ĐỀ KIỂM TRA<br>CUỐI HỌC KÌ II<br>MÔN TOÁN LỚP 7</p>
+<p style="font-size:34px;font-weight:700;margin-top:18px;line-height:1.35">10 ĐỀ KIỂM TRA<br>CUỐI HỌC KÌ II<br>MÔN TOÁN LỚP 7</p>
 <div class="gach" style="margin-top:22px"></div>
 <p style="font-size:18px">Theo ma trận của Trường THCS Vĩnh Thạnh Trung<br>Năm học 2026 – 2027</p>
-<p style="font-size:14px;margin:46px 50px 0;line-height:1.7;color:#333">Mỗi đề làm trong <b>90 phút</b> (không kể thời gian phát đề), gồm trắc nghiệm nhiều lựa chọn, đúng – sai, trả lời ngắn và tự luận.<br><b>Đề 1–25</b>: mức chuẩn theo ma trận · <b>Đề 26–50</b>: nâng cao.</p>
+<p style="font-size:14px;margin:46px 50px 0;line-height:1.7;color:#333">Mỗi đề làm trong <b>90 phút</b> (không kể thời gian phát đề), gồm trắc nghiệm nhiều lựa chọn, đúng – sai, trả lời ngắn và tự luận.<br>Mười đề, câu hỏi không lặp nguyên văn giữa các đề.</p>
 <p style="margin-top:90px;font-size:15px">Tác giả</p><p style="font-size:26px;font-weight:700;margin-top:6px">Nguyễn Văn Nhựt Bình</p>
 <p style="font-size:15px;margin-top:6px">Tổ Toán – Trường THCS Vĩnh Thạnh Trung</p></div>`;
 
-// thứ tự trang: bìa, lời đầu, mục lục, ma trận, đặc tả, 50 đề, đáp án, bìa sau
-const NHOM=[0,25], MLDAU=2, MTDAU=MLDAU+NHOM.length;
+// thứ tự trang: bìa, lời đầu, mục lục, ma trận, đặc tả, 10 đề, đáp án, bìa sau
+const NHOM=[0], MLDAU=2, MTDAU=MLDAU+NHOM.length;
 const trang=[{k:'bia'},{k:'tua'},...NHOM.map(tu=>({k:'ml',tu})),...MT.map((src,j)=>({k:'mt',src,j}))], dau=[];
 DE.forEach((ds,i)=>{dau.push(trang.length); ds.forEach((src,j)=>trang.push({k:'de',de:i,j,src}));});
 const mdA=trang.length, dauDA=[];
