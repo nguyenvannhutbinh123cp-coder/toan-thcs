@@ -18,7 +18,24 @@
 .tai-de button[disabled]{opacity:.55;cursor:wait}
 #modal .tai-de{position:static;transform:none;width:max-content;max-width:100%;flex-wrap:wrap;justify-content:center;margin:12px auto 30px;font-size:15px;white-space:normal;padding:8px 12px}
 #modal .tai-de button{position:static;font-size:15px;padding:9px 14px}
-@media print{.tai-de{display:none}}`;
+/* điện thoại: trang sách bị thu nhỏ nên đưa nút xuống thanh lớn cuối màn hình */
+#thanhTai{display:none;flex:none;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#161b28;font-family:"Segoe UI",Arial,sans-serif}
+#thanhTai b{grid-column:1/-1;color:#fff;font-size:14px;text-align:center}
+#thanhTai button{border:0;border-radius:10px;min-height:44px;color:#fff;font:700 15px "Segoe UI",Arial,sans-serif;background:#1d5fbf}
+#thanhTai button.pdf,#tam .pdf{background:#b3261e}
+html.tai-nho #thanhTai.co{display:grid}
+html.tai-nho #book .tai-de{display:none}
+html.tai-nho #book .page:has(>.tai-de) .scan{height:100%}
+html.tai-nho #goiy{display:none}
+/* cầm ngang: gộp một hàng để trang sách còn đủ lớn */
+@media (max-height:500px){#thanhTai{grid-template-columns:repeat(4,1fr);padding:5px 8px}#thanhTai b{display:none}#thanhTai button{min-height:38px;font-size:14px}}
+#tam{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center;font-family:"Segoe UI",Arial,sans-serif}
+#tam>div{background:#fff;color:#1d1d1f;width:100%;max-width:460px;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));text-align:center;font-size:15px;line-height:1.45}
+#tam a,#tam button{display:block;box-sizing:border-box;width:100%;margin-top:10px;padding:13px;border:0;border-radius:10px;font:700 16px "Segoe UI",Arial,sans-serif;text-decoration:none;color:#fff;background:#1d5fbf;cursor:pointer}
+#tam .gui{background:#1b7f3b}
+#tam .dong{background:#e4e7ee;color:#1d1d1f}
+#tam .canh{background:#fff3cd;border-radius:10px;padding:10px;margin-bottom:8px;text-align:left}
+@media print{.tai-de,#thanhTai,#tam{display:none!important}}`;
   document.head.appendChild(css);
 
   const nut = (loai, kieu, i, chu) =>
@@ -38,7 +55,40 @@
   const tenTep = (loai, i, duoi) =>
     `${loai === 'de' ? 'De so' : 'Dap an de so'} ${String(i + 1).padStart(2, '0')} - ${TEN}.${duoi}`;
 
+  // Trình duyệt nằm trong Zalo, Facebook… thường không cho lưu tệp.
+  const TRONG_APP = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\//i.test(navigator.userAgent);
+  const laNho = () => matchMedia('(pointer:coarse)').matches || innerWidth < 700 || innerHeight < 500;
+
+  // Trên điện thoại: hiện bảng có liên kết thật để người dùng tự chạm, máy mới chịu lưu.
+  function bangLuu(blob, ten) {
+    document.getElementById('tam')?.remove();
+    const url = URL.createObjectURL(blob), tam = document.createElement('div');
+    tam.id = 'tam';
+    tam.innerHTML = '<div>' + (TRONG_APP
+      ? '<div class="canh"><b>Đang mở trong Zalo/Facebook nên máy có thể không lưu được.</b><br>Thầy cô bấm dấu ⋮ hoặc ⋯ ở góc trên → <b>Mở bằng trình duyệt</b> (Chrome, Safari) rồi tải lại.</div>'
+      : '') + '<div>Đã tạo xong tệp<br><b></b></div><a class="luu">⬇ Lưu vào máy</a></div>';
+    const hop = tam.firstChild;
+    hop.querySelector('div:not(.canh) b').textContent = ten;
+    const a = hop.querySelector('a');
+    a.href = url; a.download = ten;
+    const them = (lop, chu, lam) => {
+      const n = document.createElement('button');
+      n.type = 'button'; n.className = lop; n.textContent = chu; n.onclick = () => lam(n);
+      hop.appendChild(n);
+    };
+    const tep = new File([blob], ten, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [tep] }))
+      them('gui', '📤 Gửi Zalo / Lưu vào Tệp', () => navigator.share({ files: [tep] }).catch(() => {}));
+    if (TRONG_APP && navigator.clipboard)
+      them('chep', '🔗 Chép địa chỉ sách', n => navigator.clipboard.writeText(location.href)
+        .then(() => { n.textContent = '✓ Đã chép, dán vào Chrome/Safari'; }, () => {}));
+    them('dong', 'Đóng', () => { tam.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); });
+    ['touchstart', 'touchend', 'click'].forEach(k => tam.addEventListener(k, e => e.stopPropagation()));
+    document.body.appendChild(tam);
+  }
+
   function luu(blob, ten) {
+    if (laNho() || TRONG_APP) return bangLuu(blob, ten);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = ten;
     document.body.appendChild(a); a.click(); a.remove();
@@ -133,10 +183,33 @@
     if (b.disabled) return;
     const [loai, kieu, i] = b.dataset.tai.split(':'), chu = b.textContent;
     b.disabled = true; b.textContent = 'Đang tạo…';
-    try { await (kieu === 'word' ? taiWord : taiPdf)(loai, +i); b.textContent = '✓ Đã tải'; }
+    try { await (kieu === 'word' ? taiWord : taiPdf)(loai, +i); b.textContent = laNho() ? '✓ Xong' : '✓ Đã tải'; }
     catch (_) { b.textContent = 'Lỗi, bấm lại'; }
     setTimeout(() => { b.textContent = chu; b.disabled = false; }, 2000);
   }, true);
+
+  // Thanh nút lớn cho điện thoại, theo đề đang xem (trang nào của đề cũng có).
+  const thanh = document.createElement('div');
+  thanh.id = 'thanhTai';
+  document.getElementById('stage').after(thanh);
+  ['touchstart', 'touchend'].forEach(k => thanh.addEventListener(k, e => e.stopPropagation()));
+  let dangHien = '';
+  function capNhat() {
+    const nho = laNho(), m = nho ? deDangXem() : null;
+    document.documentElement.classList.toggle('tai-nho', nho);
+    const khoa = m === null ? '' : String(+m.slice(1));
+    if (khoa !== dangHien) {
+      dangHien = khoa;
+      const i = +khoa;
+      thanh.innerHTML = khoa === '' ? '' : `<b>⬇ Tải đề số ${i + 1}</b>` +
+        nut('de', 'word', i, 'Đề Word') + nut('de', 'pdf', i, 'Đề PDF') +
+        nut('da', 'word', i, 'Đáp án Word') + nut('da', 'pdf', i, 'Đáp án PDF');
+      thanh.classList.toggle('co', khoa !== '');
+    }
+    fit();
+  }
+  const renderCu = render;
+  render = () => { renderCu(); capNhat(); };
 
   render();
 })();
