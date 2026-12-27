@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi" translate="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="google" content="notranslate">
+<title>Kiểm tra</title>
+<link rel="icon" href="kt-bieu-tuong-192.png">
+<link rel="apple-touch-icon" href="kt-bieu-tuong-180.png">
+<link rel="manifest" href="kt.webmanifest">
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:32px 20px;background:#eef3fb;color:#123}
+img{width:120px;border-radius:26px}a{display:block;margin:24px auto;max-width:320px;padding:16px;border-radius:14px;background:#1558c9;color:#fff;font-size:20px;text-decoration:none}p{line-height:1.6}</style>
+</head><body>
+<img src="kt-bieu-tuong-192.png" alt=""><h2>Kiểm tra trực tuyến</h2>
+<a id="mo" rel="noreferrer">Mở trang thầy</a>
+<p id="ghi"></p>
+<script>
+var APP="https://script.google.com/macros/s/AKfycbx6t1pSh9TBgWmFXODjVZeDRcq6rBpADuAIKTM7SZt78QPvm-mBGj4cOXxdEhEaOfQ/exec",h=location.hash.match(/k=([A-Za-z0-9]{1,64})/),k=h?h[1]:"";
+try{if(k)localStorage.setItem("ktKhoa",k);else k=localStorage.getItem("ktKhoa")||""}catch(e){}
+var mo=document.getElementById("mo"),ghi=document.getElementById("ghi");
+if(k){mo.href=APP+"?trang=thay&k="+k;
+ghi.innerHTML="Thêm vào màn hình chính: bấm <b>⋮</b> rồi chọn <b>Thêm vào màn hình chính</b>.";
+if(location.search.indexOf("m=1")>=0)location.replace(mo.href)}
+else{mo.style.display="none";ghi.textContent="Máy này chưa có khoá. Hãy quét mã QR riêng một lần."}
+</script></body></html>
