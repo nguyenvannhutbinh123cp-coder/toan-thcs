@@ -315,7 +315,7 @@ function menu(){
     const ds = HOC.filter(a=>a.khoi.includes(k));
     h += nut("lop-"+k, "Toán "+k, MUC.map(([m,t])=>dem(["#/lop-"+k+"/"+m,t], m==="phieu"?DL.phieu.filter(p=>p.khoi===k).length:ds.filter(a=>a.muc===m).length)).join(""), k>10?"phai":"");
   });
-  h += dem(["#/khbd",tenMuc.khbd], HOC.filter(a=>a.muc==="khbd").length).replace("<li>",'<li data-m="khbd">');
+  h += dem(["#/khbd",tenMuc.khbd], HOC.filter(a=>a.muc==="khbd").length).replace(/<em>\d+<\/em>/,"").replace("<li>",'<li data-m="khbd">');
   h += nut("thi","Đề thi", ["ts10","tn","hsg"].map(m=>dem(["#/"+m,tenMuc[m]], HOC.filter(a=>a.muc===m).length)).join("")+dem(["#/songngu",tenMuc.songngu],HOC.filter(a=>a.muc==="songngu").length), "phai");
   h += `<li data-m="giao-vien"><a href="#/giao-vien">Giáo viên</a></li>`;
   h += `<li><a href="app-ho-so-iso-9001.html">ISO 9001</a></li>`;
