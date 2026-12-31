@@ -153,38 +153,66 @@ html.khoa #cuaKhoa{display:flex;position:fixed;inset:0;z-index:99999;align-items
 </main>
 <!-- DEM-LUOT -->
 <style>
-#demLuot{display:none;justify-content:center;flex-wrap:wrap;gap:12px;padding:16px 12px 18px;background:#fff;border-top:3px solid var(--do)}
-#demLuot.hien{display:flex}
-#demLuot div{min-width:130px;text-align:center;padding:10px 16px;border:1px solid var(--vien);border-radius:12px;background:var(--nen)}
-#demLuot b{display:block;font-size:26px;line-height:1.2;color:var(--den);font-variant-numeric:tabular-nums}
+#demLuot{text-align:center;padding:10px 12px;background:#fff;border-top:1px solid var(--vien);font-size:14px}
+#demLuot button{font:inherit;cursor:pointer;border-radius:8px;padding:6px 12px;border:1px solid var(--vien);background:var(--nen);color:var(--den)}
+#demLuot input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid #999;width:150px;text-align:center}
+#demLuot form{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+#demLuot p{margin:6px 0 0;color:#b00020}
+#demLuot .so{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+#demLuot .so div{min-width:130px;padding:10px 16px;border:1px solid var(--vien);border-radius:12px;background:var(--nen)}
+#demLuot b{display:block;font-size:26px;line-height:1.2;color:var(--den)}
 #demLuot span{font-size:13px;color:var(--phu)}
+#demLuot [hidden]{display:none}
 @media print{#demLuot{display:none}}
 </style>
-<div id="demLuot" aria-label="Số lượt ghé trang">
-  <div><b data-o="ngay">–</b><span>👣 Lượt ghé hôm nay</span></div>
-  <div><b data-o="thang">–</b><span>📅 Trong tháng này</span></div>
-  <div><b data-o="tong">–</b><span>🌸 Tổng từ 31/12/2026</span></div>
+<div id="demLuot">
+  <button type="button" id="demMo">🔒 Xem lượt ghé</button>
+  <form hidden><input type="password" inputmode="numeric" autocomplete="off" placeholder="Mật khẩu" aria-label="Mật khẩu xem lượt ghé" required><button>Xem</button></form>
+  <p></p>
+  <div class="so" hidden>
+    <div><b data-o="ngay">–</b><span>👣 Lượt ghé hôm nay</span></div>
+    <div><b data-o="thang">–</b><span>📅 Trong tháng này</span></div>
+    <div><b data-o="tong">–</b><span>🌸 Tổng từ 31/12/2026</span></div>
+  </div>
 </div>
 <script>
-/* Đếm lượt ghé trang chủ: mỗi lần mở trang tính 1 lượt (bấm tải lại trong cùng thẻ không tính thêm). Chỉ lưu con số, không lưu thông tin người xem. */
+/* Đếm lượt ghé trang chủ: mỗi lần mở trang tính 1 lượt (tải lại trong cùng thẻ không tính thêm). Con số chỉ hiện khi gõ đúng mật khẩu. */
 (function(){
   var goc = "https://abacus.jasoncameron.dev/";
   var kho = /\.github\.io$/.test(location.hostname) ? "toanthaybinh-vtt" : "toanthaybinh-thu";
-  var d = new Date(Date.now() + 7*3600e3).toISOString().slice(0,10);   /* giờ Việt Nam */
-  var cac = {ngay:"ngay-"+d, thang:"thang-"+d.slice(0,7), tong:"tong"};
-  var khung = document.getElementById("demLuot");
-  Object.keys(cac).forEach(function(o){
-    var khoa = "dem:" + cac[o], daDem = false;
-    try{ daDem = !!sessionStorage.getItem(khoa); }catch(e){}
-    fetch(goc + (daDem ? "get/" : "hit/") + kho + "/" + cac[o], {cache:"no-store"})
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(j){
-        if(typeof j.value !== "number") return;
-        try{ sessionStorage.setItem(khoa, "1"); }catch(e){}
-        khung.querySelector('[data-o="'+o+'"]').textContent = j.value.toLocaleString("vi-VN");
-        khung.classList.add("hien");
-      })
-      .catch(function(){});   /* dịch vụ đếm trục trặc thì trang vẫn chạy bình thường */
+  function cac(){
+    var d = new Date(Date.now() + 7*3600e3).toISOString().slice(0,10);   /* giờ Việt Nam */
+    return {ngay:"ngay-"+d, thang:"thang-"+d.slice(0,7), tong:"tong"};
+  }
+  var c = cac();
+  Object.keys(c).forEach(function(o){
+    var khoa = "dem:" + c[o];
+    try{ if(sessionStorage.getItem(khoa)) return; }catch(e){}
+    fetch(goc + "hit/" + kho + "/" + c[o], {cache:"no-store"})
+      .then(function(r){ if(r.ok) try{ sessionStorage.setItem(khoa, "1"); }catch(e){} })
+      .catch(function(){});
+  });
+  var khung = document.getElementById("demLuot"), nut = document.getElementById("demMo"),
+      mau = khung.querySelector("form"), o_go = mau.querySelector("input"), loi = khung.querySelector("p"), so = khung.querySelector(".so");
+  nut.addEventListener("click", function(){
+    if(!so.hidden){ so.hidden = true; nut.textContent = "🔒 Xem lượt ghé"; return; }
+    mau.hidden = false; nut.hidden = true; o_go.focus();
+  });
+  mau.addEventListener("submit", async function(e){
+    e.preventDefault();
+    var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(o_go.value.trim()));
+    var h = Array.from(new Uint8Array(b), function(x){ return x.toString(16).padStart(2,"0"); }).join("");
+    o_go.value = "";
+    if(h !== "07802747a243e8246da7219d1ae6935e07de1f0b185b345220b0cd58958ec627"){ loi.textContent = "Chưa đúng mật khẩu."; return; }
+    loi.textContent = ""; mau.hidden = true; nut.hidden = false; nut.textContent = "Ẩn lượt ghé"; so.hidden = false;
+    var c = cac();
+    Object.keys(c).forEach(function(o){
+      var cho = khung.querySelector('[data-o="'+o+'"]');
+      fetch(goc + "get/" + kho + "/" + c[o], {cache:"no-store"})
+        .then(function(r){ return r.status===404 ? {value:0} : r.json(); })
+        .then(function(j){ cho.textContent = typeof j.value==="number" ? j.value.toLocaleString("vi-VN") : "–"; })
+        .catch(function(){ cho.textContent = "–"; loi.textContent = "Chưa lấy được số, thử lại sau."; });
+    });
   });
 })();
 </script>
