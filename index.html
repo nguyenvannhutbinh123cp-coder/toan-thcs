@@ -228,13 +228,14 @@ const boDau = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").repla
 const KT = "https://script.google.com/macros/s/AKfycbx6t1pSh9TBgWmFXODjVZeDRcq6rBpADuAIKTM7SZt78QPvm-mBGj4cOXxdEhEaOfQ/exec?trang=ds";
 
 /* Xếp mục theo tên tài liệu: thẻ mới thêm vào DL tự vào đúng mục */
-const MUC = [["khbd","HĐTNHN"],["tailieu","Sách – chuyên đề"],["gk1","Đề giữa HK1"],["hk1","Đề HK1"],["gk2","Đề giữa HK2"],["hk2","Đề HK2"],
+const MUC = [["khbd","Kế hoạch bài dạy"],["hdtn","HĐTNHN"],["tailieu","Sách – chuyên đề"],["gk1","Đề giữa HK1"],["hk1","Đề HK1"],["gk2","Đề giữa HK2"],["hk2","Đề HK2"],
   ["hsg","Học sinh giỏi"],["ts10","Thi vào lớp 10"],["tn","Thi tốt nghiệp THPT"],["songngu","Toán song ngữ"],["monkhac","Môn khác"],["app","Ứng dụng học tập"],["phieu","Phiếu học tập"]];
 const tenMuc = Object.fromEntries(MUC);
 function mucCua(a){
   const t = boDau(a.ten);
   if(a.loai==="gv") return "gv";
   if(/ngu van|tieng anh/.test(t)) return "monkhac";
+  if(/hdtn|hoat dong trai nghiem/.test(t)) return "hdtn";
   if(/ke hoach bai day|\bkhbd\b|giao an/.test(t)) return "khbd";
   if(/song ngu/.test(t)) return "songngu";
   if(/\bhsg\b|hoc sinh gioi/.test(t)) return "hsg";
@@ -316,6 +317,7 @@ function menu(){
     h += nut("lop-"+k, "Toán "+k, MUC.map(([m,t])=>dem(["#/lop-"+k+"/"+m,t], m==="phieu"?DL.phieu.filter(p=>p.khoi===k).length:ds.filter(a=>a.muc===m).length)).join(""), k>10?"phai":"");
   });
   h += dem(["#/khbd",tenMuc.khbd], HOC.filter(a=>a.muc==="khbd").length).replace(/<em>\d+<\/em>/,"").replace("<li>",'<li data-m="khbd">');
+  h += dem(["#/hdtn",tenMuc.hdtn], HOC.filter(a=>a.muc==="hdtn").length).replace(/<em>\d+<\/em>/,"").replace("<li>",'<li data-m="hdtn">');
   h += nut("thi","Đề thi", ["ts10","tn","hsg"].map(m=>dem(["#/"+m,tenMuc[m]], HOC.filter(a=>a.muc===m).length)).join("")+dem(["#/songngu",tenMuc.songngu],HOC.filter(a=>a.muc==="songngu").length), "phai");
   h += `<li data-m="giao-vien"><a href="#/giao-vien">Giáo viên</a></li>`;
   h += `<li><a href="app-ho-so-iso-9001.html">ISO 9001</a></li>`;
